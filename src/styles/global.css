@@ -152,7 +152,7 @@ h3, .h3 { font-size: var(--fs-h3); letter-spacing: -0.02em; line-height: 1.1; }
 .icon { display: inline-block; flex: none; vertical-align: -0.125em; }
 
 /* ── Marquee rows (used on several pages) ── */
-.marquee { overflow: clip; }
+.marquee { overflow: clip; min-width: 0; }
 .marquee__track { display: flex; width: max-content; will-change: transform; }
 
 /* ── Cards / media ────────────────────────────────────── */
