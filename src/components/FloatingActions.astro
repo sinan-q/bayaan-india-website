@@ -4,10 +4,10 @@ import Icon from './Icon.astro';
 ---
 
 <div class="fab">
-  <a class="fab__btn fab__call" href={site.phoneHref} aria-label={`Call Bayaan India on ${site.phone}`}>
+  <a class="fab__btn fab__call" data-magnetic href={site.phoneHref} aria-label={`Call Bayaan India on ${site.phone}`}>
     <Icon name="phone" size="24" />
   </a>
-  <a class="fab__btn fab__wa" href={whatsappLink()} target="_blank" rel="noopener" aria-label="Chat with Bayaan India on WhatsApp" data-wa>
+  <a class="fab__btn fab__wa" data-magnetic href={whatsappLink()} target="_blank" rel="noopener" aria-label="Chat with Bayaan India on WhatsApp" data-wa>
     <Icon name="whatsapp" size="28" />
   </a>
 </div>

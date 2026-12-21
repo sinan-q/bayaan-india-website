@@ -95,7 +95,7 @@ const reasons = [
         <a href="/services/" class="link-arrow">All marketing services <Icon name="arrow-right" /></a>
       </header>
       {services.map((s, i) => (
-        <a href={`/services/${s.slug}/`} class:list={['svc__card', `svc__card--${i % 3}`]} data-hcard>
+        <a href={`/services/${s.slug}/`} class:list={['svc__card', `svc__card--${i % 3}`]} data-hcard data-cursor="Explore">
           <span class="svc__num" data-hcard-num aria-hidden="true">0{i + 1}</span>
           <span class="svc__icon" aria-hidden="true"><Icon name={s.icon} /></span>
           <h3>{s.name}</h3>
@@ -124,7 +124,7 @@ const reasons = [
         const cover = coverFor(w);
         return (
           <article class="stack__card" style={`--i:${i}`} data-stack-card>
-            <a href={`/portfolio/${w.id}/`} class="stack__link">
+            <a href={`/portfolio/${w.id}/`} class="stack__link" data-cursor="View">
               <div class="stack__media">{cover && <Image src={cover} alt={`${w.data.client}: ${w.data.summary}`} widths={[640, 1024, 1600, 2000]} sizes="(max-width: 960px) 100vw, 1360px" loading={i === 0 ? 'eager' : 'lazy'} style={focus(cover)} />}</div>
               <div class="stack__meta">
                 <div>

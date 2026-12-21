@@ -99,7 +99,7 @@ const schema = [{
     )}
   </article>
 
-  <a href={`/portfolio/${next.id}/`} class="pj__next">
+  <a href={`/portfolio/${next.id}/`} class="pj__next" data-cursor="Next">
     <div class="pj__next-media" aria-hidden="true">{nextCover ? <Image src={nextCover} alt="" widths={[800, 1600]} sizes="100vw" loading="lazy" style={focus(nextCover)} /> : next.data.preview && <img src={next.data.preview.poster} alt="" loading="lazy" />}</div>
     <div class="wrap pj__next-inner">
       <p class="eyebrow">Next project</p>

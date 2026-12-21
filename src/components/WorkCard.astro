@@ -13,7 +13,7 @@ const previewSrc = cover ? (await getImage({ src: cover, width: 720 })).src : vi
 const previewPos = focus(cover)?.replace('object-position: ', '');
 ---
 
-<a href={`/portfolio/${entry.id}/`} class:list={['wc', `wc--${size}`]} data-work-item data-discipline={entry.data.discipline} data-preview-src={previewSrc} data-preview-pos={previewPos}>
+<a href={`/portfolio/${entry.id}/`} class:list={['wc', `wc--${size}`]} data-cursor="View" data-work-item data-discipline={entry.data.discipline} data-preview-src={previewSrc} data-preview-pos={previewPos}>
   <div class="wc__media" data-media-in>
     {cover ? (
       <Image src={cover} alt={`${entry.data.client}: ${entry.data.summary}`} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} style={focus(cover)} />

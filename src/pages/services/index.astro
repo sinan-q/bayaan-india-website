@@ -17,7 +17,7 @@ import { services } from '../../data/services';
 
   <section class="wrap sl" aria-label="Services list">
     {services.map((s) => (
-      <a href={`/services/${s.slug}/`} class="sl__row" data-reveal>
+      <a href={`/services/${s.slug}/`} class="sl__row" data-reveal data-cursor="Open">
         <div class="sl__main">
           <h2 class="sl__name">{s.name}</h2>
           <p class="sl__short">{s.short}</p>

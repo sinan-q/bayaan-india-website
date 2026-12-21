@@ -192,6 +192,7 @@ const remeasure = () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); };
 if (document.querySelector('[data-hero-gl]')) import('./hero-gl').then((m) => m.init(reduced));
 if (document.querySelector('[data-hscroll]')) import('./hscroll').then((m) => { m.init(reduced); remeasure(); });
 if (document.querySelector('[data-work-list]')) import('./portfolio').then((m) => m.init(reduced, finePointer));
+if (finePointer && !reduced) import('./cursor').then((m) => m.init());
 if (document.querySelector('[data-form]')) import('./forms').then((m) => m.init());
 if (document.querySelector('[data-scrub-text]')) import('./scrub-text').then((m) => m.init(reduced));
 
