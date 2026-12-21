@@ -1,7 +1,7 @@
 // Copy for the services hub and the six service pages.
 // Layout follows the brief: intro, what we do, process, who it is for, our work,
-// why Bayaan India, FAQs, call to action. Items marked TODO need facts only
-// Bayaan India holds (numbers, years, proof) before launch.
+// why Bayaan, FAQs, call to action. Items marked TODO need facts only
+// Bayaan holds (numbers, years, proof) before launch.
 
 export type ServiceIcon = 'pen-tool' | 'megaphone' | 'clapperboard' | 'building-2' | 'signpost' | 'code-xml';
 
@@ -47,7 +47,7 @@ export const services: Service[] = [
     keyword: 'logo design Calicut',
     accent: 'yellow',
     intro: [
-      'Bayaan India is a branding and packaging studio in Calicut that helps businesses look as good as the work they do. We design the logo, identity system, packaging and rules that hold them together.',
+      'Bayaan is a branding and packaging studio in Calicut that helps businesses look as good as the work they do. We design the logo, identity system, packaging and rules that hold them together.',
       'Our clients are founders launching something new, family businesses ready for a modern face, and established names that have outgrown an old logo.',
     ],
     deliverables: [
@@ -86,13 +86,13 @@ export const services: Service[] = [
     name: 'Digital Marketing',
     icon: 'megaphone',
     short: 'Social media, Meta and Google ads and SEO built around enquiries, not likes.',
-    title: 'Digital Marketing Agency in Calicut | Bayaan India',
+    title: 'Digital Marketing Agency in Calicut | Bayaan',
     description: 'Social media, Meta and Google ads, SEO and lead generation campaigns built around enquiries, not likes.',
     h1: 'Digital Marketing and Lead Generation',
     keyword: 'digital marketing agency Calicut',
     accent: 'purple',
     intro: [
-      'Bayaan India is a digital marketing agency in Calicut that measures success in enquiries, calls and sales. We plan your content, run your ads and report results in plain language.',
+      'Bayaan is a digital marketing agency in Calicut that measures success in enquiries, calls and sales. We plan your content, run your ads and report results in plain language.',
       'We work with clinics, restaurants, retailers, travel agencies and real estate firms across Kerala and India that want marketing they can count.',
     ],
     deliverables: [
@@ -138,7 +138,7 @@ export const services: Service[] = [
     keyword: 'video production Calicut',
     accent: 'yellow',
     intro: [
-      'Bayaan India offers video production in Calicut, from scripted reels to ad films and 3D walkthroughs. We handle the idea, the script, the shoot and the edit.',
+      'Bayaan offers video production in Calicut, from scripted reels to ad films and 3D walkthroughs. We handle the idea, the script, the shoot and the edit.',
       'Our videos are made for the places people actually watch: Instagram, YouTube, WhatsApp and the screen in your showroom.',
     ],
     deliverables: [
@@ -177,13 +177,13 @@ export const services: Service[] = [
     name: 'Real Estate Marketing',
     icon: 'building-2',
     short: 'Project launches and lead generation for builders, brokers and landowners.',
-    title: 'Real Estate Marketing Services in Kerala | Bayaan India',
+    title: 'Real Estate Marketing Services in Kerala | Bayaan',
     description: '360 marketing for builders, brokers and landowners: project launches, lead generation, outdoor and digital campaigns that sell faster.',
     h1: 'Real Estate Marketing for Builders, Brokers and Landowners',
     keyword: 'real estate marketing Kerala',
     accent: 'purple',
     intro: [
-      'Bayaan India provides real estate marketing in Kerala for builders, brokers and landowners. We take a project from name and logo to brochure, walkthrough, hoardings and lead campaigns.',
+      'Bayaan provides real estate marketing in Kerala for builders, brokers and landowners. We take a project from name and logo to brochure, walkthrough, hoardings and lead campaigns.',
       'Everything is planned around one number: qualified buyers who call, visit and book.',
     ],
     deliverables: [
@@ -206,7 +206,7 @@ export const services: Service[] = [
     extra: {
       heading: 'For brokers and landowners',
       body: [
-        'Not every sale needs a full launch campaign. If you are a broker with several listings, or a landowner with a single plot, we can market your property to buyers through Bayaan India’s network and targeted ads.',
+        'Not every sale needs a full launch campaign. If you are a broker with several listings, or a landowner with a single plot, we can market your property to buyers through Bayaan’s network and targeted ads.',
         'We photograph the property, write a clear listing, run local and NRI-focused campaigns and pass every enquiry to you the same day. You pay for the marketing you need, nothing more.', // TODO: confirm how the network offer works commercially
       ],
     },
@@ -235,7 +235,7 @@ export const services: Service[] = [
     keyword: 'outdoor advertising Calicut',
     accent: 'yellow',
     intro: [
-      'Bayaan India plans and manages outdoor advertising in Calicut and across Kerala: hoardings, unipoles, transit media and on-ground activations.',
+      'Bayaan plans and manages outdoor advertising in Calicut and across Kerala: hoardings, unipoles, transit media and on-ground activations.',
       'We choose locations by where your buyers actually travel, design for a three-second glance and handle printing, mounting and monitoring.',
     ],
     deliverables: [
@@ -276,12 +276,12 @@ export const services: Service[] = [
     icon: 'code-xml',
     short: 'Fast, mobile-friendly, SEO-ready websites built to turn visitors into enquiries.',
     title: 'Web Development & Design in Calicut | Bayaan',
-    description: 'Fast, mobile-friendly, SEO-ready websites for businesses that want enquiries, built by Bayaan India.',
+    description: 'Fast, mobile-friendly, SEO-ready websites for businesses that want enquiries, built by Bayaan.',
     h1: 'Web Development and Design',
     keyword: 'website design Calicut',
     accent: 'purple',
     intro: [
-      'Bayaan India offers website design in Calicut for businesses that want more than an online brochure. We design and build fast, mobile-first websites that rank on Google and turn visitors into enquiries.',
+      'Bayaan offers website design in Calicut for businesses that want more than an online brochure. We design and build fast, mobile-first websites that rank on Google and turn visitors into enquiries.',
       'From a five-page company site to a product catalogue, every site is built to be easy for you to update.',
     ],
     deliverables: [

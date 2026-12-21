@@ -41,7 +41,7 @@ const schema = [
       {s.intro.map((p, i) => <p class:list={[i === 0 ? 'lead' : 'sv__muted']}>{p}</p>)}
       <div class="sv__btns">
         <a href="/get-a-quote/" class="btn">Get a Quote <Icon name="arrow-right" /></a>
-        <a href={whatsappLink(`Hi Bayaan India, I am interested in ${s.name}.`)} class="btn btn--ghost" target="_blank" rel="noopener" data-wa>WhatsApp us</a>
+        <a href={whatsappLink(`Hi Bayaan, I am interested in ${s.name}.`)} class="btn btn--ghost" target="_blank" rel="noopener" data-wa>WhatsApp us</a>
       </div>
     </div>
   </PageHero>
@@ -103,7 +103,7 @@ const schema = [
 
   <!-- Why -->
   <section class="wrap section" aria-labelledby="why-title">
-    <h2 data-wipe id="why-title" class="sv__h2">Why choose Bayaan India for {s.name.toLowerCase()}</h2>
+    <h2 data-wipe id="why-title" class="sv__h2">Why choose Bayaan for {s.name.toLowerCase()}</h2>
     <ul class="sv__why" role="list" data-stagger>
       {s.why.map((w) => <li><h3>{w.name}</h3><p>{w.text}</p></li>)}
     </ul>

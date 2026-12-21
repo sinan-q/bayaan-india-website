@@ -1,6 +1,6 @@
-# Bayaan India website
+# Bayaan website
 
-The website of Bayaan India, an advertising and marketing agency in Calicut, Kerala. It is a static site built with [Astro](https://astro.build), with GSAP and Lenis for animation and a hand-written WebGL shader for the home page hero. Production builds go to Hostinger.
+The website of Bayaan, an advertising and marketing agency in Calicut, Kerala. It is a static site built with [Astro](https://astro.build), with GSAP and Lenis for animation and a hand-written WebGL shader for the home page hero. Production builds go to Hostinger.
 
 ## Run it locally
 

@@ -10,8 +10,8 @@ featured: true
 order: 1
 cover: 6
 deliverables: [Logo refinement, Brand applications, Staff uniforms, Sales brochure, Villa floor-plan pages, Location map, 3D walkthrough]
-seoTitle: "AVP Ayush Real Estate & Brand Campaign | Bayaan India"
-seoDescription: "How Bayaan India branded and marketed AVP Ayush, an Ayurvedic hospital and villa investment project in Valanchery, Kerala."
+seoTitle: "AVP Ayush Real Estate & Brand Campaign | Bayaan"
+seoDescription: "How Bayaan branded and marketed AVP Ayush, an Ayurvedic hospital and villa investment project in Valanchery, Kerala."
 ---
 
 ## The brief

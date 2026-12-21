@@ -1,4 +1,4 @@
-# Bayaan India — Apache/LiteSpeed rules for Hostinger
+# Bayaan — Apache/LiteSpeed rules for Hostinger
 Options -Indexes
 ErrorDocument 404 /404.html
 

@@ -1,6 +1,6 @@
 <?php
 // Enquiry handler for Hostinger shared hosting.
-// Sends quote/contact form submissions to the Bayaan India inbox.
+// Sends quote/contact form submissions to the Bayaan inbox.
 // TODO(before launch): set ENQUIRY_TO to the real inbox and make sure FROM uses a mailbox on the site's own domain
 // (create it in hPanel > Emails), otherwise messages may land in spam.
 
@@ -68,7 +68,7 @@ $lines[] = 'Consent given: yes · ' . date('c') . ' · IP ' . $ip;
 
 $subject = "=?UTF-8?B?" . base64_encode(($stage ? '[STAGE] ' : '') . "{$form} enquiry: {$name}") . "?=";
 $headers = [
-    'From: Bayaan India Website <' . FROM . '>',
+    'From: Bayaan Website <' . FROM . '>',
     'Content-Type: text/plain; charset=UTF-8',
 ];
 if ($email !== '') $headers[] = 'Reply-To: ' . $email;

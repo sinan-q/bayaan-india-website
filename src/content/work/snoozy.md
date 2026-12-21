@@ -10,8 +10,8 @@ order: 2
 cover: 1
 tone: light
 deliverables: [Logo concept & construction, Colour palette, Typography, Brand pattern, Packaging, Stationery, Outdoor & vehicle branding]
-seoTitle: "Snoozy Mattress Brand Identity | Bayaan India"
-seoDescription: "Brand identity for Snoozy, a premium mattress brand: logo, colour, pattern, packaging and outdoor applications designed by Bayaan India."
+seoTitle: "Snoozy Mattress Brand Identity | Bayaan"
+seoDescription: "Brand identity for Snoozy, a premium mattress brand: logo, colour, pattern, packaging and outdoor applications designed by Bayaan."
 ---
 
 ## The brief

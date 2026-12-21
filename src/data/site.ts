@@ -1,12 +1,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Business details used across the site (header, footer, contact, schema).
 // TODO(before launch): every value marked PLACEHOLDER is made up and must be
-// replaced with Bayaan India's real details.
+// replaced with Bayaan's real details.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const site = {
-  name: 'Bayaan India',
-  legalName: 'Bayaan India', // TODO: add registered name once registration is complete
+  name: 'Bayaan',
+  legalName: 'Bayaan', // TODO: add registered name once registration is complete
   url: 'https://bayaan.co.in',
   tagline: 'Advertising & Marketing Agency in Calicut',
 
@@ -39,7 +39,7 @@ export const site = {
   },
 } as const;
 
-export const whatsappLink = (text = 'Hi Bayaan India, I would like to discuss a project.') =>
+export const whatsappLink = (text = 'Hi Bayaan, I would like to discuss a project.') =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const nav = [

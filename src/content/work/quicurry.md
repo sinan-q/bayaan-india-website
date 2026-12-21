@@ -10,8 +10,8 @@ order: 3
 cover: 1
 tone: light
 deliverables: [Packaging system, Eight flavour cartons, Jar label, Back-of-pack layouts, 3D mock-ups]
-seoTitle: "Quicurry Packaging Design | Bayaan India"
-seoDescription: "Packaging design for Quicurry ready-to-cook curry pastes: a colour-coded carton system and jar labels by Bayaan India."
+seoTitle: "Quicurry Packaging Design | Bayaan"
+seoDescription: "Packaging design for Quicurry ready-to-cook curry pastes: a colour-coded carton system and jar labels by Bayaan."
 ---
 
 ## The brief

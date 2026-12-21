@@ -46,7 +46,7 @@ export function init() {
         button?.removeAttribute('disabled');
         if (!status) return;
         const reason = err instanceof Error && !(err instanceof TypeError) ? err.message : '';
-        const msg = `Hi Bayaan India, I tried to send an enquiry from your website. Name: ${data.get('name')}. ${data.get('message') ?? ''}`;
+        const msg = `Hi Bayaan, I tried to send an enquiry from your website. Name: ${data.get('name')}. ${data.get('message') ?? ''}`;
         status.textContent = reason ? `${reason} ` : 'Sorry, the message did not send. Please try again or ';
         const wa = Object.assign(document.createElement('a'), { href: whatsappLink(msg), target: '_blank', rel: 'noopener', textContent: reason ? 'Or send it on WhatsApp' : 'send it on WhatsApp' });
         wa.dataset.wa = '';
