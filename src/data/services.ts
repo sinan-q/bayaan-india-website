@@ -3,9 +3,12 @@
 // why Bayaan India, FAQs, call to action. Items marked TODO need facts only
 // Bayaan India holds (numbers, years, proof) before launch.
 
+export type ServiceIcon = 'pen-tool' | 'megaphone' | 'clapperboard' | 'building-2' | 'signpost' | 'code-xml';
+
 export interface Service {
   slug: string;
   name: string;
+  icon: ServiceIcon; // shown on the home page cards
   short: string; // one line, used on cards
   title: string; // <title>
   description: string; // meta description
@@ -36,6 +39,7 @@ export const services: Service[] = [
   {
     slug: 'branding',
     name: 'Logo & Brand Identity',
+    icon: 'pen-tool',
     short: 'Logos, brand guidelines and identity systems that make you look established.',
     title: 'Logo & Brand Identity Design in Calicut | Bayaan',
     description: 'Logos, brand guidelines and visual identity systems that make your business look credible and stay consistent across every channel.',
@@ -80,6 +84,7 @@ export const services: Service[] = [
   {
     slug: 'digital-marketing',
     name: 'Digital Marketing',
+    icon: 'megaphone',
     short: 'Social media, Meta and Google ads and SEO built around enquiries, not likes.',
     title: 'Digital Marketing Agency in Calicut | Bayaan India',
     description: 'Social media, Meta and Google ads, SEO and lead generation campaigns built around enquiries, not likes.',
@@ -125,6 +130,7 @@ export const services: Service[] = [
   {
     slug: 'video-production',
     name: 'Video Production',
+    icon: 'clapperboard',
     short: 'Ad films, corporate videos, product shoots and reels, planned, shot and edited.',
     title: 'Video Production & Ad Films in Calicut | Bayaan',
     description: 'Ad films, corporate videos, product shoots and reels, planned, shot and edited for you.',
@@ -169,6 +175,7 @@ export const services: Service[] = [
   {
     slug: 'real-estate-marketing',
     name: 'Real Estate Marketing',
+    icon: 'building-2',
     short: 'Project launches and lead generation for builders, brokers and landowners.',
     title: 'Real Estate Marketing Services in Kerala | Bayaan India',
     description: '360 marketing for builders, brokers and landowners: project launches, lead generation, outdoor and digital campaigns that sell faster.',
@@ -220,6 +227,7 @@ export const services: Service[] = [
   {
     slug: 'outdoor-advertising',
     name: 'Outdoor Advertising',
+    icon: 'signpost',
     short: 'Hoardings, unipoles, transit and on-ground campaigns where your buyers travel.',
     title: 'Outdoor Advertising & Hoardings in Calicut | Bayaan',
     description: 'Hoardings, unipoles, transit and on-ground campaigns planned and managed end to end for maximum local visibility.',
@@ -265,6 +273,7 @@ export const services: Service[] = [
   {
     slug: 'web-development',
     name: 'Web Design & Development',
+    icon: 'code-xml',
     short: 'Fast, mobile-friendly, SEO-ready websites built to turn visitors into enquiries.',
     title: 'Website Design & Development in Calicut | Bayaan',
     description: 'Fast, mobile-friendly, SEO-ready websites for businesses that want enquiries, built by Bayaan India.',
