@@ -9,7 +9,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uGlow;
 // Brand colours. Yellow is left to the headline accent, so the field stays ink and purple.
 const vec3 INK = vec3(0.055,0.039,0.078);
 const vec3 INK3 = vec3(0.145,0.114,0.200);
@@ -26,7 +26,7 @@ void main(){
   vec2 p=(gl_FragCoord.xy-.5*uRes.xy)/uRes.y;
   vec2 m=(uMouse-.5*uRes.xy)/uRes.y;
   float t=uTime*.035;
-  // Cursor gently pushes the fluid (no glow)
+  // Cursor gently pushes the fluid
   float md=length(p-m);
   p+=(p-m)*.1*exp(-md*3.5);
   // One level of domain warp: three fbm calls a pixel
@@ -39,7 +39,13 @@ void main(){
   col+=PURPLE2*pow(folds*smoothstep(.5,.95,f+q.x*.3),3.)*.3;
   // Motion lives top right; the bottom band and left edge, where the text sits, stay near ink
   float calm=smoothstep(.05,.85,uv.y*.75+uv.x*.45)*smoothstep(1.35,.35,length(uv-vec2(.72,.62)));
-  gl_FragColor=vec4(mix(INK,col,calm),1.);
+  // Cursor light: brightens the ink folds under the pointer instead of painting a flat blob.
+  // Purple only, and held back over the calm text area.
+  float g=exp(-md*md*6.)*uGlow;
+  vec3 lit=col*1.6+PURPLE*.24;
+  vec3 base=mix(INK,col,calm);
+  vec3 litArea=mix(INK,lit,max(calm,.45));
+  gl_FragColor=vec4(mix(base,litArea,g*.7),1.);
 }`;
 
 export function init(reduced: boolean) {
@@ -71,10 +77,12 @@ export function init(reduced: boolean) {
   const uRes = gl.getUniformLocation(prog, 'uRes');
   const uTime = gl.getUniformLocation(prog, 'uTime');
   const uMouse = gl.getUniformLocation(prog, 'uMouse');
+  const uGlow = gl.getUniformLocation(prog, 'uGlow');
 
   // Render below native resolution: the image is soft by design, and it keeps phones cool.
   const scale = Math.min(devicePixelRatio, 1.5) * (innerWidth < 760 ? 0.5 : 0.6);
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  // glow fades in while a mouse moves and out after it rests or leaves; touch never lights it
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0, glow: 0, glowTo: 0, last: 0 };
   const resize = () => {
     canvas.width = Math.round(canvas.clientWidth * scale);
     canvas.height = Math.round(canvas.clientHeight * scale);
@@ -90,9 +98,11 @@ export function init(reduced: boolean) {
 
   addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
+    if (e.pointerType === 'mouse') { mouse.glowTo = 1; mouse.last = performance.now(); }
     mouse.tx = (e.clientX - r.left) * scale;
     mouse.ty = (r.bottom - e.clientY) * scale;
   }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { mouse.glowTo = 0; });
 
   let onScreen = true, raf = 0, lost = false;
   const running = () => onScreen && !document.hidden && !reduced && !lost;
@@ -101,8 +111,11 @@ export function init(reduced: boolean) {
   const frame = (now: number) => {
     mouse.x += (mouse.tx - mouse.x) * 0.05;
     mouse.y += (mouse.ty - mouse.y) * 0.05;
+    if (now - mouse.last > 3000) mouse.glowTo = 0;
+    mouse.glow += (mouse.glowTo - mouse.glow) * 0.03;
     gl.uniform1f(uTime, (now - start) / 1000);
     gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.uniform1f(uGlow, mouse.glow);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (running()) raf = requestAnimationFrame(frame);
   };
