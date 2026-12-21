@@ -1,19 +1,20 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { coverFor } from '../lib/work';
+import { coverFor, focus } from '../lib/work';
 interface Props { entry: CollectionEntry<'work'>; size?: 'lg' | 'md'; eager?: boolean }
 const { entry, size = 'md', eager = false } = Astro.props;
 const cover = coverFor(entry);
-const video = entry.data.videos[0];
+// Without a cover, show the short preview loop, or else the first video.
+const video = entry.data.preview ?? entry.data.videos[0];
 ---
 
 <a href={`/portfolio/${entry.id}/`} class:list={['wc', `wc--${size}`]} data-work-item data-discipline={entry.data.discipline}>
   <div class="wc__media" data-media-in>
     {cover ? (
-      <Image src={cover} alt={`${entry.data.client}: ${entry.data.summary}`} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} />
+      <Image src={cover} alt={`${entry.data.client}: ${entry.data.summary}`} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} style={focus(cover)} />
     ) : video ? (
-      <video src={video.src} muted loop playsinline preload="metadata" aria-label={video.label} data-hover-play></video>
+      <video src={video.src} poster={video.poster} muted loop playsinline preload="none" aria-label={`${entry.data.client}: ${entry.data.title}`} data-hover-play></video>
     ) : null}
   </div>
   <div class="wc__body">
@@ -26,11 +27,21 @@ const video = entry.data.videos[0];
 </a>
 
 <script>
-  document.querySelectorAll<HTMLVideoElement>('[data-hover-play]').forEach((v) => {
-    const card = v.closest('a');
-    card?.addEventListener('pointerenter', () => v.play().catch(() => {}));
-    card?.addEventListener('pointerleave', () => v.pause());
-  });
+  // Mouse: play while hovered. Touch screens have no hover, so play while the card is on screen.
+  // Nothing plays with reduced motion; the poster stays.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const hover = matchMedia('(hover: hover)').matches;
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+    }), { threshold: 0.6 });
+    document.querySelectorAll<HTMLVideoElement>('[data-hover-play]').forEach((v) => {
+      if (!hover) return seen.observe(v);
+      const card = v.closest('a');
+      card?.addEventListener('pointerenter', () => v.play().catch(() => {}));
+      card?.addEventListener('pointerleave', () => v.pause());
+    });
+  }
 </script>
 
 <style>

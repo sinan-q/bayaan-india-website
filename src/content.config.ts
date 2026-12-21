@@ -18,7 +18,9 @@ const work = defineCollection({
     order: z.number().default(99),
     cover: z.number().default(1), // which image is the cover
     tone: z.enum(['dark', 'light']).default('dark'), // card text colour over the cover
-    videos: z.array(z.object({ src: z.string(), label: z.string() })).default([]),
+    videos: z.array(z.object({ src: z.string(), label: z.string(), poster: z.string().optional() })).default([]),
+    // Short silent loop shown on the portfolio card when the project has no cover image (made by npm run assets).
+    preview: z.object({ src: z.string(), poster: z.string() }).optional(),
     links: z.array(z.object({ href: z.string(), label: z.string() })).default([]),
     deliverables: z.array(z.string()).default([]),
     seoTitle: z.string().optional(),

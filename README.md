@@ -33,6 +33,8 @@ Forms don't send anything on localhost. The submission is logged to the browser 
 
 1. Put the images in `src/assets/work/<slug>/` as `01.webp`, `02.webp` and so on, about 2,000 px wide.
    - Or add the project to `scripts/build-assets.mjs` and run `PORTFOLIO_DIR=/path/to/Portfolio npm run assets`. This script renders PDF pages and needs `pdftoppm`.
+   - Then run `npm run focus` (`npm run assets` does it for you). It finds where the subject sits in each image and saves it to `src/data/image-focus.json`, so cards and covers crop around the subject instead of the centre. Add `--preview /some/folder` to get contact sheets of the crops. If one looks wrong, set the point by hand in `OVERRIDES` in `scripts/analyse-images.mjs`.
+   - Videos: list them in `VIDEOS` in `scripts/build-assets.mjs` with a `poster` time (seconds, a frame with no half-finished caption), and `npm run assets videos` writes the poster next to each video in `public/media/`. `CARD_PREVIEW` sets the short silent loop on the Reels card.
 2. Copy an existing file in `src/content/work/` to `<slug>.md` and edit the front matter.
 3. Set `featured: true` to show it on the home page with the full brief, what we did and result story. Set `cover: N` to choose which image is the cover.
 

@@ -71,8 +71,8 @@ export function init(reduced: boolean, finePointer: boolean) {
   items.forEach((item) => {
     item.addEventListener('pointerenter', () => {
       if (list.dataset.mode !== 'list') return;
-      const src = item.querySelector('img')?.currentSrc;
-      if (src) img.src = src;
+      const card = item.querySelector('img');
+      if (card?.currentSrc) { img.src = card.currentSrc; img.style.objectPosition = card.style.objectPosition; }
       gsap.to(preview, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'expo.out' });
     });
   });

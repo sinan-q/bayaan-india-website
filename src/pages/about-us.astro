@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { services } from '../data/services';
-import { allWork, coverFor } from '../lib/work';
+import { allWork, coverFor, focus } from '../lib/work';
 const work = await allWork();
 const strip = work.filter((w) => coverFor(w)).slice(0, 8);
 const values = [
@@ -27,7 +27,7 @@ const values = [
   <section class="ab__strip" aria-hidden="true">
     <div class="marquee" data-marquee>
       <div class="marquee__track ab__row" data-marquee-track>
-        {strip.map((w) => <div class="ab__img"><Image src={coverFor(w)!} alt="" widths={[400, 700]} sizes="30vw" loading="lazy" /></div>)}
+        {strip.map((w) => <div class="ab__img"><Image src={coverFor(w)!} alt="" widths={[400, 700]} sizes="30vw" loading="lazy" style={focus(coverFor(w))} /></div>)}
       </div>
     </div>
   </section>

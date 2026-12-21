@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { allWork, imagesFor, coverFor } from '../../lib/work';
+import { allWork, imagesFor, coverFor, focus } from '../../lib/work';
 import { serviceBySlug } from '../../data/services';
 
 export async function getStaticPaths() {
@@ -42,7 +42,7 @@ const schema = [{
     {cover && (
       <div class="pj__cover wrap">
         <div class="media pj__cover-media" data-media-in>
-          <Image src={cover} alt={`${d.client}: ${d.summary}`} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" data-parallax="0.08" class="pj__cover-img" />
+          <Image src={cover} alt={`${d.client}: ${d.summary}`} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" data-parallax="0.08" class="pj__cover-img" style={focus(cover)} />
         </div>
       </div>
     )}
@@ -70,7 +70,7 @@ const schema = [{
       <section class="pj__videos wrap" aria-label="Videos">
         {d.videos.map((v) => (
           <figure class="pj__video" data-reveal>
-            <video src={v.src} controls muted playsinline preload="metadata"></video>
+            <video src={v.src} poster={v.poster} controls playsinline preload={v.poster ? 'none' : 'metadata'}></video>
             <figcaption>{v.label}</figcaption>
           </figure>
         ))}
@@ -98,7 +98,7 @@ const schema = [{
   </article>
 
   <a href={`/portfolio/${next.id}/`} class="pj__next">
-    <div class="pj__next-media" aria-hidden="true">{nextCover && <Image src={nextCover} alt="" widths={[800, 1600]} sizes="100vw" loading="lazy" />}</div>
+    <div class="pj__next-media" aria-hidden="true">{nextCover ? <Image src={nextCover} alt="" widths={[800, 1600]} sizes="100vw" loading="lazy" style={focus(nextCover)} /> : next.data.preview && <img src={next.data.preview.poster} alt="" loading="lazy" />}</div>
     <div class="wrap pj__next-inner">
       <p class="eyebrow">Next project</p>
       <p class="pj__next-title">{next.data.client}</p>

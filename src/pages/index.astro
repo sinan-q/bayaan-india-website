@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { services } from '../data/services';
 import { whatsappLink } from '../data/site';
-import { allWork, coverFor, imagesFor } from '../lib/work';
+import { allWork, coverFor, focus, imagesFor } from '../lib/work';
 
 const work = await allWork();
 const featured = work.filter((w) => w.data.featured).slice(0, 3);
@@ -14,7 +14,7 @@ const brandCount = Math.floor(clients.length / 5) * 5; // shown as "15+"
 // Two rows of images for the moving gallery
 const pick = (slug: string, idx: number[]) => idx.map((i) => imagesFor(slug)[i - 1]).filter(Boolean);
 const rowA = [...pick('snoozy', [10]), ...pick('nims-cafe', [4]), ...pick('quicurry', [2]), ...pick('mouzy-avil-milk', [6]), ...pick('avp-ayush', [4]), ...pick('togito', [1]), ...pick('clear-fresh', [1])];
-const rowB = [...pick('tegfly', [5]), ...pick('salty-fresh', [2]), ...pick('avp-ayush', [13]), ...pick('astra', [6]), ...pick('social-creatives', [1]), ...pick('helora-coteria', [4]), ...pick('snoozy', [16])];
+const rowB = [...pick('tegfly', [5]), ...pick('salty-fresh', [2]), ...pick('avp-ayush', [13]), ...pick('astra', [6]), ...pick('social-creatives', [1]), ...pick('helora-coteria', [1]), ...pick('snoozy', [12])];
 
 const steps = [
   { name: 'Listen', text: 'We start with your goal, budget and customer, not with a template.' },
@@ -123,7 +123,7 @@ const reasons = [
         return (
           <article class="stack__card" style={`--i:${i}`} data-stack-card>
             <a href={`/portfolio/${w.id}/`} class="stack__link">
-              <div class="stack__media">{cover && <Image src={cover} alt={`${w.data.client}: ${w.data.summary}`} widths={[640, 1024, 1600, 2000]} sizes="(max-width: 960px) 100vw, 1360px" loading={i === 0 ? 'eager' : 'lazy'} />}</div>
+              <div class="stack__media">{cover && <Image src={cover} alt={`${w.data.client}: ${w.data.summary}`} widths={[640, 1024, 1600, 2000]} sizes="(max-width: 960px) 100vw, 1360px" loading={i === 0 ? 'eager' : 'lazy'} style={focus(cover)} />}</div>
               <div class="stack__meta">
                 <div>
                   <p class="stack__client">{w.data.client} · {w.data.discipline}</p>
@@ -142,12 +142,12 @@ const reasons = [
   <section class="gallery" aria-label="More of our work">
     <div class="marquee" data-marquee>
       <div class="marquee__track gallery__row" data-marquee-track>
-        {rowA.map((img) => <div class="gallery__item"><Image src={img} alt="" widths={[480, 800]} sizes="40vw" loading="lazy" /></div>)}
+        {rowA.map((img) => <div class="gallery__item"><Image src={img} alt="" widths={[480, 800]} sizes="40vw" loading="lazy" style={focus(img)} /></div>)}
       </div>
     </div>
     <div class="marquee" data-marquee="right">
       <div class="marquee__track gallery__row" data-marquee-track>
-        {rowB.map((img) => <div class="gallery__item"><Image src={img} alt="" widths={[480, 800]} sizes="40vw" loading="lazy" /></div>)}
+        {rowB.map((img) => <div class="gallery__item"><Image src={img} alt="" widths={[480, 800]} sizes="40vw" loading="lazy" style={focus(img)} /></div>)}
       </div>
     </div>
   </section>
