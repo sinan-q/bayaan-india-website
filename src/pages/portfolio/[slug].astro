@@ -19,8 +19,10 @@ const cover = coverFor(entry);
 const gallery = images.filter((img) => img !== cover);
 const nextCover = coverFor(next);
 const services = d.services.map(serviceBySlug).filter(Boolean);
-const title = d.seoTitle ?? `${d.client}: ${d.discipline} | Bayaan India`.slice(0, 60);
-const description = d.seoDescription ?? `${d.summary} A ${d.discipline.toLowerCase()} project by Bayaan India, Calicut.`.slice(0, 155);
+// Fallbacks for projects without SEO text: add the longer wording only where it fits, never cut mid-word.
+const fit = (long: string, short: string, max: number) => (long.length <= max ? long : short);
+const title = d.seoTitle ?? fit(`${d.client}: ${d.discipline} | Bayaan India`, `${d.client} | Bayaan India`, 60);
+const description = d.seoDescription ?? fit(`${d.summary} A ${d.discipline.toLowerCase()} project by Bayaan India, Calicut.`, d.summary, 155);
 
 // Editorial rhythm for the gallery: wide, pair, wide, pair...
 const pattern = ['full', 'half', 'half', 'wide', 'third', 'third', 'third'];
