@@ -32,7 +32,10 @@ if (count($hits) >= 5) fail(429, 'Too many requests, please try again later.');
 $hits[] = time();
 @file_put_contents($bucket, json_encode(array_values($hits)));
 
-$clean = fn(string $k, int $max = 200) => trim(mb_substr(strip_tags((string)($_POST[$k] ?? '')), 0, $max));
+// The email is plain text, so nothing needs HTML escaping (strip_tags would cut "budget <50k" short).
+// Only control characters are dropped, keeping newlines and tabs; Malayalam joiners (ZWJ/ZWNJ) are not controls and stay.
+$text  = fn($v) => (string)preg_replace('/[^\P{Cc}\n\t]/u', '', is_string($v) ? $v : '');
+$clean = fn(string $k, int $max = 200) => trim(mb_substr($text($_POST[$k] ?? ''), 0, $max));
 $name    = $clean('name');
 $phone   = $clean('phone', 40);
 $email   = $clean('email');
@@ -40,7 +43,7 @@ $company = $clean('company');
 $budget  = $clean('budget', 60);
 $message = $clean('message', 4000);
 $form    = $clean('form', 20) === 'contact' ? 'Contact' : 'Quote';
-$services = array_map(fn($s) => mb_substr(strip_tags((string)$s), 0, 60), (array)($_POST['services'] ?? []));
+$services = array_map(fn($s) => trim(mb_substr($text($s), 0, 60)), (array)($_POST['services'] ?? []));
 
 if ($name === '' || !preg_match('/^[0-9+()\- ]{8,}$/', $phone) || mb_strlen($message) < 10) fail(422, 'Please fill in the required fields.');
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) fail(422, 'Invalid email address.');
