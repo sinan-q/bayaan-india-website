@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import { services } from '../data/services';
 import { allWork, coverFor } from '../lib/work';
 const work = await allWork();
-const strip = work.filter((w) => coverFor(w)).slice(0, 4);
+const strip = work.filter((w) => coverFor(w)).slice(0, 8);
 const values = [
   { name: 'We start with your customer', text: 'Before any design, we find out who buys from you and why. The logo, reel or ad is built around that answer.' },
   { name: 'You talk to the people doing the work', text: 'The designer, editor or media buyer on your project is the person on the call, not an account manager passing notes.' },
@@ -24,8 +24,12 @@ const values = [
     crumbs={[{ label: 'About', href: '/about-us/' }]}
   />
 
-  <section class="ab__strip wrap" aria-hidden="true">
-    {strip.map((w, i) => <div class="ab__img" data-media-in="load" data-parallax={[0.04, 0.1, 0.06, 0.12][i % 4]}><Image src={coverFor(w)!} alt="" widths={[400, 700]} sizes="(max-width: 760px) 50vw, 25vw" loading="lazy" /></div>)}
+  <section class="ab__strip" aria-hidden="true">
+    <div class="marquee" data-marquee>
+      <div class="marquee__track ab__row" data-marquee-track>
+        {strip.map((w) => <div class="ab__img"><Image src={coverFor(w)!} alt="" widths={[400, 700]} sizes="30vw" loading="lazy" /></div>)}
+      </div>
+    </div>
   </section>
 
   <section class="wrap section ab__story">
@@ -73,8 +77,9 @@ const values = [
 </Base>
 
 <style>
-  .ab__strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding-bottom: 2rem; }
-  .ab__img { aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: var(--ink-3); }
+  .ab__strip { padding-block: 1rem 2rem; }
+  .ab__row { gap: 1rem; padding-right: 1rem; }
+  .ab__img { width: clamp(220px, 24vw, 360px); aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: var(--ink-3); }
   .ab__img img { width: 100%; height: 100%; object-fit: cover; }
   .ab__story { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 6vw, 6rem); }
   .ab__story h2 { font-size: clamp(2rem, 4.2vw, 3.8rem); }
@@ -88,5 +93,4 @@ const values = [
   .ab__svc a:hover { color: var(--yellow); padding-left: 0.8rem; }
   .ab__team-card { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 2rem; padding: clamp(2rem, 5vw, 4rem); border-radius: 28px; background: var(--purple); color: #fff; }
   @media (max-width: 960px) { .ab__story { grid-template-columns: 1fr; } .ab__values { grid-template-columns: 1fr; } }
-  @media (max-width: 760px) { .ab__strip { grid-template-columns: 1fr 1fr; } }
 </style>

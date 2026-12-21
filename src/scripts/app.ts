@@ -123,18 +123,9 @@ if (!reduced) {
   $$('[data-stagger]').forEach((el) => { if (!onScreen(el)) arrive([...el.children], el); });
 
   // Images and videos open from the centre with a slight zoom, once loaded and seen.
-  // data-media-in="load" plays on page load instead, one image after another.
-  const loadGroup = new Map<Element, number>();
   $$('[data-media-in]').forEach((frame) => {
     const media = frame.querySelector<HTMLImageElement | HTMLVideoElement>('img, video');
     if (!media) return;
-    if (frame.dataset.mediaIn === 'load') {
-      const i = loadGroup.get(frame.parentElement!) ?? 0;
-      loadGroup.set(frame.parentElement!, i + 1);
-      gsap.set(media, { autoAlpha: 0, scale: 1.08 });
-      mediaReady(media).then(() => gsap.to(media, { autoAlpha: 1, scale: 1, duration: 1.2, ease: 'expo.out', delay: 0.2 + i * 0.12 }));
-      return;
-    }
     if (onScreen(frame)) {
       // In the first screen: leave it if it has already painted, otherwise fade in when loaded.
       const loaded = media instanceof HTMLImageElement ? media.complete && media.naturalWidth > 0 : media.readyState >= 2;

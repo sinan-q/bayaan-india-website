@@ -104,13 +104,7 @@ h3, .h3 { font-size: var(--fs-h3); letter-spacing: -0.02em; line-height: 1.1; }
    The delayed animation shows them anyway if the script fails to run. */
 .js [data-split-now] { visibility: hidden; animation: show-title 0s 2.5s forwards; }
 @keyframes show-title { to { visibility: visible; } }
-/* Images that animate on load (About strip) start hidden for the same reason. */
-.js [data-media-in='load'] :is(img, video) { opacity: 0; animation: show-media 0s 3s forwards; }
-@keyframes show-media { to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .js [data-split-now] { visibility: visible; animation: none; }
-  .js [data-media-in='load'] :is(img, video) { opacity: 1; animation: none; }
-}
+@media (prefers-reduced-motion: reduce) { .js [data-split-now] { visibility: visible; animation: none; } }
 
 /* ── Buttons ──────────────────────────────────────────── */
 .btn {
