@@ -1,5 +1,5 @@
 ---
-title: "Pickles with personality"
+title: "Pouches and jar labels for a pickle range"
 client: "Salty Fresh"
 sector: "Snacks & pickles"
 services: [branding]

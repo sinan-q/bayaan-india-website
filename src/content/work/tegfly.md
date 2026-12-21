@@ -1,5 +1,5 @@
 ---
-title: "Rebranding a tech academy"
+title: "Rebrand for a tech training academy"
 client: "Tegfly"
 sector: "Tech education"
 services: [branding, outdoor-advertising]

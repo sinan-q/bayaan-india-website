@@ -1,5 +1,5 @@
 ---
-title: "An arrow, a building, a letter L"
+title: "Brand identity for a construction company"
 client: "Luxeline"
 sector: "Construction"
 services: [branding, real-estate-marketing]

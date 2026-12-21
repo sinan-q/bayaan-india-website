@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/bayaan-logo-white-yellow.png';
+import logoDark from '../assets/brand/bayaan-logo-dark-purple.png';
 import { nav, site, whatsappLink } from '../data/site';
 import { services } from '../data/services';
 const path = Astro.url.pathname;
@@ -10,11 +11,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class="hdr" data-header>
   <div class="hdr__bar wrap">
     <a href="/" class="hdr__logo" aria-label="Bayaan India home">
-      <Image src={logo} alt="Bayaan India" width={140} height={44} loading="eager" />
+      <Image src={logo} alt="Bayaan India" width={140} height={44} loading="eager" class="hdr__logo-light" />
+      <Image src={logoDark} alt="" width={140} height={44} loading="eager" class="hdr__logo-dark" aria-hidden="true" />
     </a>
     <nav class="hdr__nav" aria-label="Main">
       <ul role="list">
-        {nav.slice(1).map((item) => (
+        {nav.map((item) => (
           <li><a href={item.href} class:list={['hdr__link', { 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}><span data-text={item.label}>{item.label}</span></a></li>
         ))}
       </ul>
@@ -58,7 +60,22 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .hdr.is-hidden { transform: translateY(-110%); }
   :global(html.menu-open) .hdr { background: transparent; box-shadow: none; backdrop-filter: none; transform: none; }
   .hdr__bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-  .hdr__logo img { width: clamp(108px, 10vw, 136px); height: auto; }
+  .hdr__logo { display: grid; }
+  .hdr__logo img { grid-area: 1 / 1; width: clamp(108px, 10vw, 136px); height: auto; transition: opacity 0.4s; }
+  .hdr__logo :global(.hdr__logo-dark) { opacity: 0; }
+  /* Over cream ("paper") sections the header turns light and uses the purple logo */
+  .hdr.is-light { color: var(--ink); }
+  .hdr.is-light.is-scrolled { background: rgb(243 239 230 / 0.82); box-shadow: 0 1px 0 rgb(14 10 20 / 0.1); }
+  .hdr.is-light :global(.hdr__logo-light) { opacity: 0; }
+  .hdr.is-light :global(.hdr__logo-dark) { opacity: 1; }
+  .hdr.is-light .hdr__link span::after { color: var(--purple); }
+  .hdr.is-light .hdr__link.is-active::before { background: var(--purple); }
+  .hdr.is-light .hdr__burger { background: rgb(243 239 230 / 0.6); box-shadow: inset 0 0 0 1px rgb(14 10 20 / 0.2); }
+  .hdr.is-light .hdr__burger i { background: var(--ink); }
+  :global(html.menu-open) .hdr.is-light { color: var(--text); }
+  :global(html.menu-open) .hdr.is-light :global(.hdr__logo-light) { opacity: 1; }
+  :global(html.menu-open) .hdr.is-light :global(.hdr__logo-dark) { opacity: 0; }
+  :global(html.menu-open) .hdr.is-light .hdr__burger i { background: var(--text); }
   .hdr__nav ul { display: flex; gap: clamp(1.2rem, 2.4vw, 2.6rem); }
   .hdr__link { position: relative; display: block; overflow: hidden; font-weight: 500; font-size: 0.98rem; }
   .hdr__link span { display: block; transition: transform 0.5s var(--ease); }

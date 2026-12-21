@@ -1,5 +1,5 @@
 ---
-title: "Knowledge, Inspiration, Mastery, Success"
+title: "Brand identity for an academy"
 client: "KIMS Academy"
 sector: "Education"
 services: [branding]

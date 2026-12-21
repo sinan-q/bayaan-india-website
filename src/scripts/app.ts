@@ -34,6 +34,13 @@ if (header) {
   onScroll();
 }
 
+/* Header switches to its light version (purple logo) over cream sections */
+if (header) {
+  $$('.paper').forEach((section) => {
+    ScrollTrigger.create({ trigger: section, start: 'top 40px', end: 'bottom 40px', onToggle: (self) => header.classList.toggle('is-light', self.isActive) });
+  });
+}
+
 /* ── Menu ─────────────────────────────────────────────── */
 const menu = document.querySelector<HTMLElement>('[data-menu]');
 const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
@@ -146,11 +153,32 @@ if (finePointer && !reduced) {
 
   const cursor = document.querySelector<HTMLElement>('.cursor');
   if (cursor) {
-    html.classList.add('has-cursor');
     const label = cursor.querySelector<HTMLElement>('.cursor__label')!;
+    // Start where the mouse was on the previous page, hidden until the mouse actually moves,
+    // so it never sits in the top-left corner after a page change.
+    const saved = JSON.parse(sessionStorage.getItem('cursor') ?? 'null') as { x: number; y: number } | null;
+    gsap.set(cursor, { x: saved?.x ?? innerWidth / 2, y: saved?.y ?? innerHeight / 2, autoAlpha: 0 });
     const cx = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3' });
     const cy = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3' });
-    addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); });
+    let shown = false;
+    const show = (on: boolean) => {
+      if (on === shown) return;
+      shown = on;
+      html.classList.toggle('has-cursor', on); // native cursor stays visible until ours is on screen
+      gsap.to(cursor, { autoAlpha: on ? 1 : 0, duration: 0.2 });
+    };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (!shown) gsap.set(cursor, { x: e.clientX, y: e.clientY });
+      cx(e.clientX); cy(e.clientY);
+      show(true);
+    }, { passive: true });
+    // Hide when the mouse leaves the window instead of parking at the edge
+    document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) show(false); });
+    addEventListener('blur', () => show(false));
+    addEventListener('pagehide', () => {
+      sessionStorage.setItem('cursor', JSON.stringify({ x: gsap.getProperty(cursor, 'x'), y: gsap.getProperty(cursor, 'y') }));
+    });
     document.addEventListener('pointerover', (e) => {
       const t = e.target as HTMLElement;
       const labelled = t.closest<HTMLElement>('[data-cursor]');
@@ -158,8 +186,6 @@ if (finePointer && !reduced) {
       label.textContent = labelled?.dataset.cursor ?? '';
       cursor.classList.toggle('is-hover', !labelled && !!t.closest('a, button, [role="button"], label, summary'));
     });
-    document.addEventListener('pointerleave', () => gsap.to(cursor, { autoAlpha: 0, duration: 0.2 }));
-    document.addEventListener('pointerenter', () => gsap.to(cursor, { autoAlpha: 1, duration: 0.2 }));
   }
 }
 
@@ -170,10 +196,12 @@ document.addEventListener('click', (e) => {
 });
 
 /* ── Page modules, loaded only where needed ───────────── */
+// Pinned sections add scroll length, so triggers created earlier must be re-sorted and re-measured.
+const remeasure = () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); };
 if (document.querySelector('[data-hero-gl]')) import('./hero-gl').then((m) => m.init(reduced));
-if (document.querySelector('[data-hscroll]')) import('./hscroll').then((m) => m.init(reduced));
+if (document.querySelector('[data-hscroll]')) import('./hscroll').then((m) => { m.init(reduced); remeasure(); });
 if (document.querySelector('[data-work-list]')) import('./portfolio').then((m) => m.init(reduced, finePointer));
 if (document.querySelector('[data-form]')) import('./forms').then((m) => m.init());
 if (document.querySelector('[data-scrub-text]')) import('./scrub-text').then((m) => m.init(reduced));
 
-addEventListener('load', () => ScrollTrigger.refresh());
+addEventListener('load', remeasure);

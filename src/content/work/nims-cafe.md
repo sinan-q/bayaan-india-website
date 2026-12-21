@@ -1,5 +1,5 @@
 ---
-title: "Food that sells from the feed"
+title: "Food photography and posters for a café"
 client: "Nims Cafe"
 sector: "Café & quick service"
 services: [digital-marketing, video-production]

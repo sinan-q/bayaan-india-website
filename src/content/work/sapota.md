@@ -1,5 +1,5 @@
 ---
-title: "Clean, by design"
+title: "Brand identity for a laundry service"
 client: "Sapota"
 sector: "Laundry service"
 services: [branding]

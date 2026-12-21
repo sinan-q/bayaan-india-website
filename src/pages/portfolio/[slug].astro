@@ -17,7 +17,7 @@ const cover = coverFor(entry);
 const gallery = images.filter((img) => img !== cover);
 const nextCover = coverFor(next);
 const services = d.services.map(serviceBySlug).filter(Boolean);
-const title = d.seoTitle ?? `${d.client} — ${d.discipline} | Bayaan India`.slice(0, 60);
+const title = d.seoTitle ?? `${d.client}: ${d.discipline} | Bayaan India`.slice(0, 60);
 const description = d.seoDescription ?? `${d.summary} A ${d.discipline.toLowerCase()} project by Bayaan India, Calicut.`.slice(0, 155);
 
 // Editorial rhythm for the gallery: wide, pair, wide, pair...

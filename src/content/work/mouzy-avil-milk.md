@@ -1,5 +1,5 @@
 ---
-title: "A pattern that tastes like banana"
+title: "Brand guidelines for an avil milk brand"
 client: "Mouzy Avil Milk"
 sector: "Food & beverage"
 services: [branding]

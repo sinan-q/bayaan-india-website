@@ -1,5 +1,5 @@
 ---
-title: "Justice in a single letter"
+title: "Bilingual identity for a law firm"
 client: "Abdul Rahman Al Mutawa"
 sector: "Advocates & legal consultants"
 services: [branding]

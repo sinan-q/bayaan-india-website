@@ -1,5 +1,5 @@
 ---
-title: "Threads, knit into a T"
+title: "Brand identity for an apparel label"
 client: "Togito"
 sector: "Apparel"
 services: [branding]

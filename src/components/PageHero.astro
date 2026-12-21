@@ -13,7 +13,6 @@ const { eyebrow, title, lead, crumbs = [] } = Astro.props;
   <h1 class="ph__title" data-split data-split-now>{title}</h1>
   {lead && <p class="lead ph__lead" data-reveal data-delay="0.3">{lead}</p>}
   <slot />
-  <div class="ph__glow" aria-hidden="true"></div>
 </section>
 
 <style>

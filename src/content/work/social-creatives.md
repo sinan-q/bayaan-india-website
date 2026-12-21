@@ -1,5 +1,5 @@
 ---
-title: "Social creatives for local brands"
+title: "Social media posts for local brands"
 client: "Various clients"
 sector: "Retail, cafés & services"
 services: [digital-marketing]

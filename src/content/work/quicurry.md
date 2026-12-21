@@ -1,5 +1,5 @@
 ---
-title: "Eight curries, one shelf-stopping system"
+title: "Packaging for eight ready-to-cook curry pastes"
 client: "Quicurry"
 sector: "Ready-to-cook food"
 services: [branding]
@@ -16,14 +16,14 @@ seoDescription: "Packaging design for Quicurry ready-to-cook curry pastes: a col
 
 ## The brief
 
-Quicurry makes ready-to-cook pastes for Kerala favourites: chicken curry, beef, fish curry, sambar, channa, egg curry, stew and more. On a crowded supermarket shelf, every carton had a few seconds to say what it was and why it tasted like home.
+Quicurry makes ready-to-cook pastes for Kerala favourites: chicken curry, beef, fish curry, sambar, channa, egg curry, stew and more. Each carton had to be easy to spot on a crowded supermarket shelf and show the flavour at a glance.
 
 ## What we did
 
-We built one carton system and gave each flavour its own colour, from deep purple for beef to green for sambar and blue for vegetable stew. A large, appetising dish photograph does the selling on the front, while the Quicurry logo and the flavour name sit in the same place on every pack so the range reads as a family.
+We built one carton system and gave each flavour its own colour, from deep purple for beef to green for sambar and blue for vegetable stew. A large photo of the finished dish fills the front, while the Quicurry logo and the flavour name sit in the same place on every pack so the range reads as a family.
 
 Back panels follow a consistent grid for ingredients, cooking steps and nutrition. The system extends to jars, like the Inchipuli paste.
 
 ## The result
 
-A range that stands out as one brand on the shelf, with packaging the client can extend to new flavours without redesigning. <!-- TODO: add a result (stores listed, sales) if Quicurry can share one -->
+One consistent range on the shelf, with a system the client can extend to new flavours without a redesign. <!-- TODO: add a result (stores listed, sales) if Quicurry can share one -->

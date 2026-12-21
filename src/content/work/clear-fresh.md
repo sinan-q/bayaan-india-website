@@ -1,5 +1,5 @@
 ---
-title: "Home care that looks fresh on the shelf"
+title: "Packaging for a home-care range"
 client: "Clear Fresh"
 sector: "Home & personal care"
 services: [branding]

@@ -1,5 +1,5 @@
 ---
-title: "A club built around wellbeing"
+title: "Emblem and identity for a sports club"
 client: "Helora Coteria"
 sector: "Sports & recreation club"
 services: [branding]

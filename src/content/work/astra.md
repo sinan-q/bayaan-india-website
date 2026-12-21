@@ -1,5 +1,5 @@
 ---
-title: "A friendly face for diagnostics"
+title: "Logo and stationery for a diagnostic centre"
 client: "Astra"
 sector: "Diagnostic centre & pharmacy"
 services: [branding]
