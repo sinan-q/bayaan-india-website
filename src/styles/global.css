@@ -4,11 +4,11 @@
 
 /* Subset to the three letters of بيان (public/fonts, OFL licence alongside) */
 @font-face {
-  font-family: 'Noto Kufi Arabic';
+  font-family: 'Noto Naskh Arabic Bayaan';
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400;
   font-display: swap;
-  src: url(/fonts/noto-kufi-arabic-bayaan.woff2) format('woff2');
+  src: url(/fonts/noto-naskh-arabic-bayaan.woff2) format('woff2');
   unicode-range: U+0627, U+0628, U+0646, U+064A;
 }
 
@@ -29,7 +29,7 @@
   --f-display: 'Bricolage Grotesque Variable', 'Arial Black', sans-serif;
   --f-body: 'Inter Tight Variable', system-ui, sans-serif;
   --f-script: 'Caveat Brush', cursive;
-  --f-arabic: 'Noto Kufi Arabic', 'Noto Naskh Arabic', sans-serif;
+  --f-arabic: 'Noto Naskh Arabic Bayaan', 'Noto Naskh Arabic', serif;
 
   --fs-mega: clamp(3.4rem, 11.5vw, 13rem);
   --fs-h1: clamp(2.6rem, 7vw, 7rem);
