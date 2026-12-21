@@ -33,15 +33,15 @@ const schema = [{
 <Base title={title} description={description} schema={schema} image={cover?.src}>
   <article>
     <header class="pj__head wrap">
-      <div data-reveal><Breadcrumbs crumbs={[{ label: 'Portfolio', href: '/portfolio/' }, { label: d.client }]} /></div>
-      <p class="eyebrow" data-reveal>{d.client} · {d.discipline}</p>
+      <div><Breadcrumbs crumbs={[{ label: 'Portfolio', href: '/portfolio/' }, { label: d.client }]} /></div>
+      <p class="eyebrow">{d.client} · {d.discipline}</p>
       <h1 class="pj__title" data-split data-split-now>{d.title}</h1>
-      <p class="lead" data-reveal data-delay="0.3">{d.summary}</p>
+      <p class="lead">{d.summary}</p>
     </header>
 
     {cover && (
       <div class="pj__cover wrap">
-        <div class="media pj__cover-media" data-curtain>
+        <div class="media pj__cover-media" data-media-in>
           <Image src={cover} alt={`${d.client}: ${d.summary}`} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" data-parallax="0.08" class="pj__cover-img" />
         </div>
       </div>
@@ -56,9 +56,9 @@ const schema = [{
 
     {d.featured && (
       <section class="pj__story wrap">
-        <div class="prose" data-reveal><Content /></div>
+        <div class="prose" data-fade><Content /></div>
         {d.deliverables.length > 0 && (
-          <aside class="pj__deliver" data-reveal>
+          <aside class="pj__deliver" data-fade>
             <p class="eyebrow">Deliverables</p>
             <ul role="list">{d.deliverables.map((x) => <li>{x}</li>)}</ul>
           </aside>
@@ -81,7 +81,7 @@ const schema = [{
       <section class="pj__gallery wrap" aria-label="Project images">
         {gallery.map((img, i) => (
           <figure class:list={['pj__fig', `pj__fig--${pattern[i % pattern.length]}`]}>
-            <div class="media" data-curtain>
+            <div class="media" data-media-in>
               <Image src={img} alt={`${d.client} ${d.discipline.toLowerCase()} work, image ${i + 2}`} widths={[600, 1000, 1600, 2000]} sizes="(max-width: 760px) 100vw, 80vw" loading="lazy" />
             </div>
           </figure>

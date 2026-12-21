@@ -43,10 +43,10 @@ const reasons = [
         <span class="hero__statement" data-split data-split-now data-delay="0.25">Ideas, said <em class="script">clearly.</em></span>
       </h1>
       <div class="hero__foot">
-        <p class="hero__lead" data-reveal data-delay="0.6">
+        <p class="hero__lead">
           Bayaan India plans, designs and runs marketing campaigns that bring businesses enquiries, not just attention.
         </p>
-        <div class="hero__btns" data-reveal data-delay="0.75">
+        <div class="hero__btns">
           <a href="/get-a-quote/" class="btn">Get a Quote <Icon name="arrow-right" /></a>
           <a href="/portfolio/" class="btn btn--ghost">View Our Work</a>
         </div>
@@ -90,7 +90,7 @@ const reasons = [
   <section class="svc" data-hscroll aria-labelledby="svc-title">
     <div class="svc__track" data-hscroll-track>
       <header class="svc__intro">
-        <h2 id="svc-title" data-split>What we do</h2>
+        <h2 data-wipe id="svc-title">What we do</h2>
         <p class="lead">Hire us for a single service, or for the whole campaign.</p>
         <a href="/services/" class="link-arrow">All marketing services <Icon name="arrow-right" /></a>
       </header>
@@ -113,7 +113,7 @@ const reasons = [
   <!-- ── Featured work: stacking cards ────────────────── -->
   <section class="work section" aria-labelledby="work-title">
     <div class="wrap work__head">
-      <h2 id="work-title" data-split>Featured projects</h2>
+      <h2 data-wipe id="work-title">Featured projects</h2>
       <p class="lead work__lead">Three projects in depth. More in the portfolio.</p>
       <a href="/portfolio/" class="btn btn--ghost">All projects ({work.length})</a>
     </div>
@@ -156,7 +156,7 @@ const reasons = [
   <section class="process paper section" aria-labelledby="process-title">
     <div class="wrap process__grid">
       <div class="process__head">
-        <h2 id="process-title" data-split>How we work</h2>
+        <h2 data-wipe id="process-title">How we work</h2>
         <p class="lead">You approve every stage, from the first call to the final report.</p>
       </div>
       <ol class="process__steps" role="list" data-process>
@@ -174,7 +174,7 @@ const reasons = [
   <!-- ── Why Bayaan India ─────────────────────────────── -->
   <section class="why section" aria-labelledby="why-title">
     <div class="wrap">
-      <h2 id="why-title" class="why__title" data-split>Why Bayaan India</h2>
+      <h2 data-wipe id="why-title" class="why__title">Why Bayaan India</h2>
       <ul class="why__grid" role="list" data-stagger>
         {reasons.map((r) => (
           <li class="why__card">

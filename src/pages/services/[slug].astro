@@ -37,7 +37,7 @@ const schema = [
 
 <Base title={s.title} description={s.description} schema={schema}>
   <PageHero title={s.h1} crumbs={[{ label: 'Services', href: '/services/' }, { label: s.name }]}>
-    <div class="sv__intro" data-reveal data-delay="0.3">
+    <div class="sv__intro">
       {s.intro.map((p, i) => <p class:list={[i === 0 ? 'lead' : 'sv__muted']}>{p}</p>)}
       <div class="sv__btns">
         <a href="/get-a-quote/" class="btn">Get a Quote <Icon name="arrow-right" /></a>
@@ -48,7 +48,7 @@ const schema = [
 
   <!-- What we do -->
   <section class="wrap section--tight" aria-labelledby="do-title">
-    <h2 id="do-title" class="sv__h2" data-split>What our {s.name.toLowerCase()} team does</h2>
+    <h2 data-wipe id="do-title" class="sv__h2">What our {s.name.toLowerCase()} team does</h2>
     <ul class="sv__deliver" role="list" data-stagger>
       {s.deliverables.map((d, i) => (
         <li class:list={['sv__card', { 'is-accent': i === 0 }]} data-accent={s.accent}>
@@ -62,7 +62,7 @@ const schema = [
   <!-- Process -->
   <section class="paper section" aria-labelledby="proc-title">
     <div class="wrap">
-      <h2 id="proc-title" class="sv__h2" data-split>From brief to delivery in five steps</h2>
+      <h2 data-wipe id="proc-title" class="sv__h2">From brief to delivery in five steps</h2>
       <ol class="sv__proc" role="list" data-stagger>
         {s.process.map((p, i) => (
           <li><span class="sv__pn">0{i + 1}</span><h3>{p.name}</h3><p>{p.text}</p></li>
@@ -75,14 +75,14 @@ const schema = [
   <section class="wrap section" aria-labelledby="for-title">
     <div class="sv__split">
       <div>
-        <h2 id="for-title" class="sv__h2" data-split>Who it is for</h2>
+        <h2 data-wipe id="for-title" class="sv__h2">Who it is for</h2>
       </div>
       <ul class="sv__aud" role="list" data-stagger>
         {s.audience.map((a) => <li><strong>{a.name}</strong> {a.text}</li>)}
       </ul>
     </div>
     {s.extra && (
-      <div class="sv__extra" data-reveal>
+      <div class="sv__extra" data-fade>
         <h2 class="h3">{s.extra.heading}</h2>
         {s.extra.body.map((p) => <p>{p}</p>)}
       </div>
@@ -93,7 +93,7 @@ const schema = [
   {(work.length > 0 || s.workNote) && (
     <section class="wrap section--tight" aria-labelledby="work-title">
       <div class="sv__workhead">
-        <h2 id="work-title" class="sv__h2" data-split>Our work</h2>
+        <h2 data-wipe id="work-title" class="sv__h2">Our work</h2>
         <a href="/portfolio/" class="link-arrow">See the full portfolio <Icon name="arrow-right" /></a>
       </div>
       {s.workNote && <p class="sv__muted sv__note">{s.workNote}</p>}
@@ -103,7 +103,7 @@ const schema = [
 
   <!-- Why -->
   <section class="wrap section" aria-labelledby="why-title">
-    <h2 id="why-title" class="sv__h2" data-split>Why choose Bayaan India for {s.name.toLowerCase()}</h2>
+    <h2 data-wipe id="why-title" class="sv__h2">Why choose Bayaan India for {s.name.toLowerCase()}</h2>
     <ul class="sv__why" role="list" data-stagger>
       {s.why.map((w) => <li><h3>{w.name}</h3><p>{w.text}</p></li>)}
     </ul>

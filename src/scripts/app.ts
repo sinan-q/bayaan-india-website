@@ -57,10 +57,16 @@ toggle?.addEventListener('click', () => setMenu(!menu?.classList.contains('is-op
 addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
 menu?.addEventListener('click', (e) => (e.target as HTMLElement).closest('a') && setMenu(false));
 
-/* ── Text + block reveals ─────────────────────────────── */
+/* ── Reveals ──────────────────────────────────────────────
+   Motion is kept for a few moments: the page title on load, and a short fade for
+   cards and images as they come near. Text and buttons are simply there.
+   Anything already on screen when the page loads is left alone, so nothing flashes. */
+const onScreen = (el: Element) => el.getBoundingClientRect().top < innerHeight;
+
+// Page titles: lines rise out of a mask once, on load. CSS hides them until split.
 document.fonts.ready.then(() => {
-  $$('[data-split]').forEach((el) => {
-    if (reduced) return;
+  $$('[data-split-now]').forEach((el) => {
+    if (reduced) return void (el.style.visibility = 'visible');
     const delay = parseFloat(el.dataset.delay ?? '0');
     SplitText.create(el, {
       type: 'lines',
@@ -68,34 +74,82 @@ document.fonts.ready.then(() => {
       linesClass: 'split-line',
       autoSplit: true,
       onSplit(self) {
-        return gsap.from(self.lines, {
-          yPercent: 110,
-          rotate: 2,
-          duration: 1.1,
-          ease: 'expo.out',
-          stagger: 0.09,
-          delay,
-          scrollTrigger: el.hasAttribute('data-split-now') ? undefined : { trigger: el, start: 'top 88%', once: true },
-        });
+        el.style.visibility = 'visible';
+        return gsap.from(self.lines, { yPercent: 105, duration: 0.9, ease: 'expo.out', stagger: 0.08, delay });
       },
     });
   });
   ScrollTrigger.refresh();
 });
 
+// Fires once the element is about 15% of the way up the screen, so the motion plays
+// where it can be seen. Uses position rather than scroll events, so it also works
+// for cards that a portfolio filter moves into view.
+const whenSeen = (el: Element, run: () => void) => {
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); run(); }
+  }, { rootMargin: '0px 0px -15% 0px' });
+  io.observe(el);
+};
+const delayOf = (el: HTMLElement, fallback = 0) => parseFloat(el.dataset.delay ?? String(fallback));
+const mediaReady = (media: HTMLImageElement | HTMLVideoElement) => {
+  const loaded = media instanceof HTMLImageElement ? media.complete && media.naturalWidth > 0 : media.readyState >= 2;
+  if (loaded) return Promise.resolve();
+  return new Promise<void>((res) => {
+    media.addEventListener(media instanceof HTMLImageElement ? 'load' : 'loadeddata', () => res(), { once: true });
+    media.addEventListener('error', () => res(), { once: true });
+  });
+};
+
 if (!reduced) {
-  $$('[data-reveal]').forEach((el) => {
-    gsap.from(el, { y: 40, autoAlpha: 0, duration: 1.1, ease: 'expo.out', delay: parseFloat(el.dataset.delay ?? '0'), scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+  // Section headings: a quick left-to-right wipe.
+  $$('[data-wipe]').forEach((el) => {
+    if (onScreen(el)) return;
+    gsap.set(el, { clipPath: 'inset(-10% 100% -20% 0%)' });
+    whenSeen(el, () => gsap.to(el, { clipPath: 'inset(-10% 0% -20% 0%)', duration: 0.9, ease: 'expo.out', delay: delayOf(el), clearProps: 'clipPath' }));
   });
-  $$('[data-stagger]').forEach((el) => {
-    gsap.from(el.children, { y: 50, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+  // Text blocks: fade in just after their heading, no movement.
+  $$('[data-fade]').forEach((el) => {
+    if (onScreen(el)) return;
+    gsap.set(el, { autoAlpha: 0 });
+    whenSeen(el, () => gsap.to(el, { autoAlpha: 1, duration: 0.8, ease: 'power1.out', delay: delayOf(el, 0.15) }));
   });
-  // Image curtain reveal
-  $$('[data-curtain]').forEach((el) => {
-    const img = el.querySelector('img, video');
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
-    tl.from(el, { clipPath: 'inset(100% 0% 0% 0% round 22px)', duration: 1.3, ease: 'expo.inOut' });
-    if (img) tl.from(img, { scale: 1.35, duration: 1.6, ease: 'expo.out' }, 0.1);
+  // Cards, list items and single blocks: fade with a slight scale, not a slide.
+  const arrive = (targets: Element[], trigger: Element) => {
+    gsap.set(targets, { autoAlpha: 0, scale: 0.97 });
+    whenSeen(trigger, () => gsap.to(targets, { autoAlpha: 1, scale: 1, duration: 0.75, ease: 'power2.out', stagger: 0.08, clearProps: 'transform' }));
+  };
+  $$('[data-reveal]').forEach((el) => { if (!onScreen(el)) arrive([el], el); });
+  $$('[data-stagger]').forEach((el) => { if (!onScreen(el)) arrive([...el.children], el); });
+
+  // Images and videos open from the centre with a slight zoom, once loaded and seen.
+  // data-media-in="load" plays on page load instead, one image after another.
+  const loadGroup = new Map<Element, number>();
+  $$('[data-media-in]').forEach((frame) => {
+    const media = frame.querySelector<HTMLImageElement | HTMLVideoElement>('img, video');
+    if (!media) return;
+    if (frame.dataset.mediaIn === 'load') {
+      const i = loadGroup.get(frame.parentElement!) ?? 0;
+      loadGroup.set(frame.parentElement!, i + 1);
+      gsap.set(media, { autoAlpha: 0, scale: 1.08 });
+      mediaReady(media).then(() => gsap.to(media, { autoAlpha: 1, scale: 1, duration: 1.2, ease: 'expo.out', delay: 0.2 + i * 0.12 }));
+      return;
+    }
+    if (onScreen(frame)) {
+      // In the first screen: leave it if it has already painted, otherwise fade in when loaded.
+      const loaded = media instanceof HTMLImageElement ? media.complete && media.naturalWidth > 0 : media.readyState >= 2;
+      if (loaded) return;
+      gsap.set(media, { autoAlpha: 0 });
+      mediaReady(media).then(() => gsap.to(media, { autoAlpha: 1, duration: 0.6, ease: 'power1.out' }));
+      return;
+    }
+    const r = parseFloat(getComputedStyle(frame).borderTopLeftRadius) || 0;
+    gsap.set(frame, { clipPath: `inset(12% 12% 12% 12% round ${r}px)` });
+    gsap.set(media, { scale: 1.15 });
+    whenSeen(frame, () => mediaReady(media).then(() => {
+      gsap.to(frame, { clipPath: `inset(0% 0% 0% 0% round ${r}px)`, duration: 1.1, ease: 'expo.out', clearProps: 'clipPath' });
+      gsap.to(media, { scale: 1, duration: 1.4, ease: 'expo.out' }); // no clearProps: the cover image also carries a parallax transform
+    }));
   });
   // Parallax
   $$('[data-parallax]').forEach((el) => {

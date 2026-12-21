@@ -14,11 +14,11 @@ const year = new Date().getFullYear();
   {cta && (
     <section class="ftr__cta wrap" aria-labelledby="ftr-cta">
       <p class="eyebrow">Start a project</p>
-      <h2 id="ftr-cta" class="ftr__big" data-split>Tell us what you’re planning.</h2>
-      <p class="lead" data-reveal>
+      <h2 data-wipe id="ftr-cta" class="ftr__big">Tell us what you’re planning.</h2>
+      <p class="lead" data-fade>
         Share your goal and budget. We reply within {site.replyTime} with next steps and a quote.
       </p>
-      <div class="ftr__btns" data-reveal>
+      <div class="ftr__btns" data-fade data-delay="0.3">
         <a class="btn" href="/get-a-quote/">Get a Quote <Icon name="arrow-right" /></a>
         <a class="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noopener" data-wa>WhatsApp us</a>
       </div>

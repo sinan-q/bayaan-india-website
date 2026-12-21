@@ -38,6 +38,8 @@
 
 /* ── Reset ────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
+/* Components set their own display, which would otherwise override the hidden attribute */
+[hidden] { display: none !important; }
 * { margin: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
@@ -98,9 +100,17 @@ h3, .h3 { font-size: var(--fs-h3); letter-spacing: -0.02em; line-height: 1.1; }
 
 /* SplitText line masks: padding keeps descenders and script swashes from clipping */
 [data-split] .split-line-mask, [data-split] > div[style*='overflow'] { padding-block: 0.08em 0.16em; margin-block: -0.08em -0.16em; padding-right: 0.12em; }
-/* Split-line reveal (JS adds .is-in). Padding keeps descenders from clipping. */
-.line-mask { display: block; overflow: clip; padding-block: 0.06em 0.12em; margin-block: -0.06em -0.12em; }
-.line-mask > span { display: inline-block; will-change: transform; }
+/* Page titles stay hidden until app.ts splits them, so the text never shows then jumps.
+   The delayed animation shows them anyway if the script fails to run. */
+.js [data-split-now] { visibility: hidden; animation: show-title 0s 2.5s forwards; }
+@keyframes show-title { to { visibility: visible; } }
+/* Images that animate on load (About strip) start hidden for the same reason. */
+.js [data-media-in='load'] :is(img, video) { opacity: 0; animation: show-media 0s 3s forwards; }
+@keyframes show-media { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-split-now] { visibility: visible; animation: none; }
+  .js [data-media-in='load'] :is(img, video) { opacity: 1; animation: none; }
+}
 
 /* ── Buttons ──────────────────────────────────────────── */
 .btn {

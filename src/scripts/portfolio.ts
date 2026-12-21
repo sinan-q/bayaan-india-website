@@ -10,6 +10,15 @@ export function init(reduced: boolean, finePointer: boolean) {
   const items = [...list.querySelectorAll<HTMLElement>('[data-work-item]')];
   const count = document.querySelector('[data-work-count]');
 
+  // Every second visible card drops lower in the grid. Done here rather than with :nth-child,
+  // which also counts the hidden cards and breaks the pattern once a filter is on.
+  const markOffsets = () => {
+    let n = 0;
+    items.forEach((item) => item.classList.toggle('is-offset', !item.hidden && n++ % 2 === 1));
+  };
+  markOffsets();
+  list.dataset.ready = '';
+
   const apply = (filter: string, viewChange?: () => void) => {
     const state = Flip.getState(items);
     viewChange?.();
@@ -19,7 +28,8 @@ export function init(reduced: boolean, finePointer: boolean) {
       item.hidden = !show;
       if (show) n++;
     });
-    if (count) count.textContent = String(n);
+    markOffsets();
+    if (count) count.textContent = `Showing ${n} project${n === 1 ? '' : 's'}`;
     if (reduced) return;
     Flip.from(state, {
       duration: 0.8, ease: 'expo.inOut', scale: true, absolute: true, stagger: 0.02,

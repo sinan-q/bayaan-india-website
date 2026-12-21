@@ -6,11 +6,11 @@ const { eyebrow, title, lead, crumbs = [] } = Astro.props;
 
 <section class="ph wrap">
   {crumbs.length > 0 && (
-    <div data-reveal><Breadcrumbs crumbs={crumbs} /></div>
+    <div><Breadcrumbs crumbs={crumbs} /></div>
   )}
-  {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
   <h1 class="ph__title" data-split data-split-now>{title}</h1>
-  {lead && <p class="lead ph__lead" data-reveal data-delay="0.3">{lead}</p>}
+  {lead && <p class="lead ph__lead">{lead}</p>}
   <slot />
 </section>
 

@@ -4,7 +4,7 @@ const { items, title = 'Common questions' } = Astro.props;
 ---
 
 <section class="faq wrap section--tight" aria-labelledby="faq-title">
-  <h2 id="faq-title" class="faq__title" data-split>{title}</h2>
+  <h2 data-wipe id="faq-title" class="faq__title">{title}</h2>
   <div class="faq__list">
     {items.map((f, i) => (
       <details class="faq__item" open={i === 0}>
