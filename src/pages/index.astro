@@ -31,8 +31,8 @@ const reasons = [
 ---
 
 <Base
-  title="Bayaan India | Ad & Digital Marketing Agency, Calicut"
-  description="Bayaan India is an advertising agency in Calicut, Kerala: branding & packaging, digital marketing, video, real estate, outdoor and web development."
+  title="Bayaan | Ad & Digital Marketing Agency, Calicut"
+  description="Bayaan is an advertising agency in Calicut, Kerala: branding & packaging, digital marketing, video, real estate, outdoor and web development."
 >
   <!-- ── Hero ─────────────────────────────────────────── -->
   <section class="hero" aria-labelledby="hero-title">
@@ -44,7 +44,7 @@ const reasons = [
       </h1>
       <div class="hero__foot">
         <p class="hero__lead">
-          Bayaan India plans, designs and runs marketing campaigns that bring businesses enquiries, not just attention.
+          Bayaan plans, designs and runs marketing campaigns that bring businesses enquiries, not just attention.
         </p>
         <div class="hero__btns">
           <a href="/get-a-quote/" class="btn">Get a Quote <Icon name="arrow-right" /></a>
@@ -79,9 +79,15 @@ const reasons = [
         <p class="intro__text" data-scrub-text>
           We turn messy marketing into one clear plan. Strategy, branding, video, web, digital, and outdoor—built by one team in Kozhikode for brands across Kerala and beyond.
         </p>
-        <dl class="stats">
-          <div><dt>Brands in our portfolio</dt><dd><span data-count={brandCount}>{brandCount}</span>+</dd></div>
-        </dl>
+        <div class="intro__proof">
+          <dl class="stats">
+            <div><dt>Brands in our portfolio</dt><dd><span data-count={brandCount}>{brandCount}</span>+</dd></div>
+          </dl>
+          <div class="intro__proof-side">
+            <p>Clinics, cafés, FMCG brands, academies, and villa projects across Kerala and beyond.</p>
+            <a href="/portfolio/" class="link-arrow">Explore our work <Icon name="arrow-right" /></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -106,7 +112,7 @@ const reasons = [
       ))}
       <div class="svc__end">
         <p class="h3">Not sure where to start?</p>
-        <a href={whatsappLink('Hi Bayaan India, I am not sure which service I need. Can we talk?')} class="btn" target="_blank" rel="noopener" data-wa>Ask us on WhatsApp</a>
+        <a href={whatsappLink('Hi Bayaan, I am not sure which service I need. Can we talk?')} class="btn" target="_blank" rel="noopener" data-wa>Ask us on WhatsApp</a>
       </div>
     </div>
     <div class="svc__progress" aria-hidden="true"><span data-hscroll-bar></span></div>
@@ -173,10 +179,10 @@ const reasons = [
     </div>
   </section>
 
-  <!-- ── Why Bayaan India ─────────────────────────────── -->
+  <!-- ── Why Bayaan ─────────────────────────────── -->
   <section class="why section" aria-labelledby="why-title">
     <div class="wrap">
-      <h2 data-wipe id="why-title" class="why__title">Why Bayaan India</h2>
+      <h2 data-wipe id="why-title" class="why__title">Why Bayaan</h2>
       <ul class="why__grid" role="list" data-stagger>
         {reasons.map((r) => (
           <li class="why__card">
@@ -244,11 +250,13 @@ const reasons = [
   .intro__arabic { font: 400 clamp(4rem, 9vw, 8rem)/1 'Noto Naskh Arabic', 'Amiri', serif; color: var(--yellow); margin-block: 1.5rem 0.6rem; }
   .intro__note { color: var(--muted); font-size: 0.95rem; }
   .intro__text { font: 600 clamp(1.7rem, 3.4vw, 3.3rem)/1.12 var(--f-display); letter-spacing: -0.03em; }
-  .stats { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line); padding-top: 2rem; }
-  .stats dt { color: var(--muted); font-size: 0.9rem; order: 2; }
+  .intro__proof { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: clamp(1.5rem, 4vw, 4rem); margin-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line); padding-top: 2rem; }
+  .stats dt { color: var(--muted); font-size: 0.9rem; order: 2; white-space: nowrap; }
   .stats div { display: flex; flex-direction: column-reverse; gap: 0.4rem; }
   .stats dd { font: 700 clamp(3rem, 6vw, 5.5rem)/1 var(--f-display); letter-spacing: -0.05em; color: var(--yellow); }
-  @media (max-width: 760px) { .intro__grid { grid-template-columns: 1fr; } }
+  .intro__proof-side { display: grid; gap: 0.9rem; justify-items: start; max-width: 44ch; padding-bottom: 0.15rem; }
+  .intro__proof-side p { color: var(--muted); font-size: 1.05rem; line-height: 1.5; }
+  @media (max-width: 760px) { .intro__grid, .intro__proof { grid-template-columns: 1fr; } .intro__proof { align-items: start; } }
 
   /* Services horizontal */
   .svc { position: relative; overflow: clip; padding-block: clamp(4rem, 8vw, 6rem); }
