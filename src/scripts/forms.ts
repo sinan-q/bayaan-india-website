@@ -36,15 +36,21 @@ export function init() {
         } else {
           const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
           const json = await res.json().catch(() => ({}));
-          if (!res.ok || !json.ok) throw new Error(json.error || 'Send failed');
+          // A 4xx means the server read the form and refused it (a bad field, or too many tries): show its reason.
+          if (!res.ok || !json.ok) throw new Error(res.status >= 400 && res.status < 500 && json.error ? json.error : '');
         }
         (window as any).dataLayer?.push({ event: 'generate_lead', form: form.dataset.form });
         location.href = '/thank-you/';
-      } catch {
+      } catch (err) {
         form.classList.remove('is-sending');
         button?.removeAttribute('disabled');
+        if (!status) return;
+        const reason = err instanceof Error && !(err instanceof TypeError) ? err.message : '';
         const msg = `Hi Bayaan India, I tried to send an enquiry from your website. Name: ${data.get('name')}. ${data.get('message') ?? ''}`;
-        if (status) status.innerHTML = `Sorry, the message did not send. Please try again or <a href="${whatsappLink(msg)}" target="_blank" rel="noopener" data-wa>send it on WhatsApp</a>.`;
+        status.textContent = reason ? `${reason} ` : 'Sorry, the message did not send. Please try again or ';
+        const wa = Object.assign(document.createElement('a'), { href: whatsappLink(msg), target: '_blank', rel: 'noopener', textContent: reason ? 'Or send it on WhatsApp' : 'send it on WhatsApp' });
+        wa.dataset.wa = '';
+        status.append(wa, '.');
       }
     });
   });
