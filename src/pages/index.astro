@@ -40,7 +40,7 @@ const reasons = [
     <div class="hero__inner wrap">
       <h1 id="hero-title" class="hero__title">
         <span class="hero__kicker" data-split data-split-now>Advertising & Marketing Agency in Calicut</span>
-        <span class="hero__statement" data-split data-split-now data-delay="0.25">Ideas, said <em class="accent">clearly.</em></span>
+        <span class="hero__statement" data-split data-split-now data-delay="0.25">Ideas, said <em class="script">clearly.</em></span>
       </h1>
       <div class="hero__foot">
         <p class="hero__lead">
@@ -232,6 +232,7 @@ const reasons = [
   .hero__title { display: grid; gap: clamp(0.8rem, 2vw, 1.6rem); }
   .hero__kicker { font: 500 clamp(1rem, 1.6vw, 1.35rem)/1.2 var(--f-body); letter-spacing: 0.02em; color: var(--text); display: block; max-width: 44ch; }
   .hero__statement { display: block; font-size: var(--fs-mega); line-height: 0.86; letter-spacing: -0.055em; font-weight: 750; }
+  .hero__statement em { font-style: normal; font-size: 1.08em; display: inline-block; transform: rotate(-3deg); line-height: 0.8; padding-right: 0.1em; }
   .hero__foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem; margin-top: clamp(1.5rem, 4vw, 3rem); }
   .hero__lead { max-width: 38ch; font-size: var(--fs-lead); line-height: 1.4; color: var(--muted); }
   .hero__btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
