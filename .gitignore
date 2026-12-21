@@ -4,3 +4,6 @@ dist/
 .env
 .env.*
 .DS_Store
+
+# Local Hostinger deploy link (holds the account username)
+.hostinger/

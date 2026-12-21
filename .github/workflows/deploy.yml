@@ -1,0 +1,54 @@
+# Builds the site and publishes dist/ to a deploy branch that Hostinger auto-deploys.
+#   push to main         -> deploy-stage      -> https://stage.bayaan.co.in
+#   Run workflow (manual) -> deploy-production -> https://bayaan.co.in
+# Manual production deploy from a terminal:  gh workflow run deploy.yml -f target=production
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to deploy
+        type: choice
+        options: [production, stage]
+        default: production
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-${{ github.event.inputs.target || 'stage' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.target || 'stage' }}
+    env:
+      TARGET: ${{ github.event.inputs.target || 'stage' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Publish dist/ to the deploy branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="deploy-$TARGET"
+          cd dist
+          git init -q -b "$BRANCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA::7} to $TARGET" -m "Built from $GITHUB_REPOSITORY@$GITHUB_SHA"
+          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+          echo "Published ${GITHUB_SHA::7} to $BRANCH" >> "$GITHUB_STEP_SUMMARY"

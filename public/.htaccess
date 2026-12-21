@@ -3,10 +3,17 @@ Options -Indexes
 ErrorDocument 404 /404.html
 
 RewriteEngine On
-# Force HTTPS and the bare domain
+# Force HTTPS and drop www., keeping the host (bayaan.co.in or stage.bayaan.co.in)
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
-RewriteRule ^ https://bayaan.co.in%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# Staging: keep it out of search engines
+RewriteCond %{HTTP_HOST} ^stage\. [NC]
+RewriteRule ^robots\.txt$ /robots-stage.txt [L]
+RewriteCond %{HTTP_HOST} ^stage\. [NC]
+RewriteRule ^ - [E=BAYAAN_STAGE:1]
 
 # Old WordPress demo pages (per the brief) → closest new page
 RewriteRule ^(shop|cart|checkout|wishlist|product|pricing|service-plus)(/.*)?$ / [L,R=301]
@@ -26,6 +33,8 @@ RewriteRule ^(.*)$ /$1/ [L,R=301]
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Robots-Tag "noindex, nofollow" env=BAYAAN_STAGE
+  Header always set X-Robots-Tag "noindex, nofollow" env=REDIRECT_BAYAAN_STAGE
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"

@@ -9,7 +9,11 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
 const ENQUIRY_TO = 'hello@bayaan.co.in';     // PLACEHOLDER inbox
-const FROM       = 'website@bayaan.co.in';   // PLACEHOLDER sender on own domain
+const FROM       = 'hello@bayaan.co.in';     // sender: must be a mailbox that exists on the domain
+
+// Submissions from stage.bayaan.co.in are tagged so they're not mistaken for real leads.
+$host  = preg_replace('/[^a-z0-9.-]/', '', strtolower((string)($_SERVER['HTTP_HOST'] ?? 'bayaan.co.in')));
+$stage = str_starts_with($host, 'stage.');
 
 function fail(int $code, string $msg): never {
     http_response_code($code);
@@ -43,7 +47,7 @@ if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) fail(422, 'Inva
 if (($_POST['consent'] ?? '') !== 'yes') fail(422, 'Consent is required.');
 
 $lines = [
-    "New {$form} enquiry from bayaan.co.in",
+    "New {$form} enquiry from {$host}",
     '',
     "Name:     {$name}",
     "Phone:    {$phone}",
@@ -59,7 +63,7 @@ $lines[] = $message;
 $lines[] = '';
 $lines[] = 'Consent given: yes · ' . date('c') . ' · IP ' . $ip;
 
-$subject = "=?UTF-8?B?" . base64_encode("{$form} enquiry: {$name}") . "?=";
+$subject = "=?UTF-8?B?" . base64_encode(($stage ? '[STAGE] ' : '') . "{$form} enquiry: {$name}") . "?=";
 $headers = [
     'From: Bayaan India Website <' . FROM . '>',
     'Content-Type: text/plain; charset=UTF-8',

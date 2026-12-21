@@ -42,7 +42,16 @@ Forms don't send anything on localhost. The submission is logged to the browser 
 
 ## Deploy to Hostinger
 
-`dist/` is plain static files plus `api/enquiry.php`. Upload its contents to `public_html`, or connect this repo through Hostinger's Git deployment with build command `npm run build` and output directory `dist`.
+Both sites are plain static files plus `api/enquiry.php` on Hostinger web hosting (not Node.js: the PHP form and `.htaccess` need Apache/LiteSpeed). GitHub Actions builds the site (`.github/workflows/deploy.yml`) and publishes `dist/` to a deploy branch. Hostinger auto-deploys that branch.
+
+| Site | How it updates | Branch |
+|---|---|---|
+| https://stage.bayaan.co.in | every push to `main` | `deploy-stage` |
+| https://bayaan.co.in | manual: Actions → Deploy → Run workflow → `production`, or `gh workflow run deploy.yml -f target=production` | `deploy-production` |
+
+A production deploy builds the latest `main`, so check it on staging first. Never commit to the `deploy-*` branches; each deploy overwrites them.
+
+Staging is kept out of search engines (an `X-Robots-Tag` header and `robots-stage.txt`, both set in `public/.htaccess`). Form emails sent from staging have `[STAGE]` in the subject.
 
 ## Before launch
 
