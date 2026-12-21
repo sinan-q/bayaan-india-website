@@ -25,8 +25,13 @@ export function init(reduced: boolean) {
           onUpdate: (self) => bar && gsap.set(bar, { scaleX: self.progress }),
         },
       });
-      // Cards rise slightly as they enter
+      // Cards rise slightly as they enter; their numbers drift as they cross the viewport
       track.querySelectorAll<HTMLElement>('[data-hcard]').forEach((card) => {
+        const num = card.querySelector('[data-hcard-num]');
+        if (num) gsap.fromTo(num, { xPercent: 40 }, {
+          xPercent: -40, ease: 'none',
+          scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true },
+        });
         gsap.from(card, {
           y: 40, ease: 'none',
           scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'left 60%', scrub: true },
