@@ -15,7 +15,7 @@ const vec3 YELLOW = vec3(0.996,0.874,0.133);
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
-float fbm(vec2 p){float v=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*noise(p);p=r*p*2.02;a*=.5;}return v;}
+float fbm(vec2 p){float v=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<3;i++){v+=a*noise(p);p=r*p*2.02;a*=.5;}return v;}
 
 void main(){
   vec2 uv=gl_FragCoord.xy/uRes.xy;
@@ -76,7 +76,7 @@ export function init(reduced: boolean) {
   const uIntro = gl.getUniformLocation(prog, 'uIntro');
 
   // Render below native resolution: the image is soft by design, and it keeps phones cool.
-  const scale = Math.min(devicePixelRatio, 1.5) * (innerWidth < 760 ? 0.5 : 0.75);
+  const scale = Math.min(devicePixelRatio, 1.5) * (innerWidth < 760 ? 0.5 : 0.6);
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   const resize = () => {
     canvas.width = Math.round(canvas.clientWidth * scale);
@@ -96,25 +96,25 @@ export function init(reduced: boolean) {
     mouse.ty = (r.bottom - e.clientY) * scale;
   }, { passive: true });
 
-  let visible = true, raf = 0, intro = 0;
+  let visible = true, raf = 0;
   const start = performance.now() - 20000 * Math.random();
   const frame = (now: number) => {
     mouse.x += (mouse.tx - mouse.x) * 0.05;
     mouse.y += (mouse.ty - mouse.y) * 0.05;
-    intro = Math.min(1, intro + 0.02);
     gl.uniform1f(uTime, (now - start) / 1000);
     gl.uniform2f(uMouse, mouse.x, mouse.y);
-    gl.uniform1f(uIntro, 1 - Math.pow(1 - intro, 3));
+    gl.uniform1f(uIntro, 1);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (visible && !reduced) raf = requestAnimationFrame(frame);
   };
 
   if (reduced) {
-    intro = 1;
     frame(start + 8000);
     canvas.classList.add('is-ready');
     return;
   }
+  frame(performance.now());
+  canvas.classList.add('is-ready');
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting && !document.hidden;
     cancelAnimationFrame(raf);
@@ -125,5 +125,4 @@ export function init(reduced: boolean) {
     cancelAnimationFrame(raf);
     if (visible) raf = requestAnimationFrame(frame);
   });
-  canvas.classList.add('is-ready');
 }

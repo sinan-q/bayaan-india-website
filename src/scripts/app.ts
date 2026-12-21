@@ -1,9 +1,8 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger);
 
 const html = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,29 +57,9 @@ addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
 menu?.addEventListener('click', (e) => (e.target as HTMLElement).closest('a') && setMenu(false));
 
 /* ── Reveals ──────────────────────────────────────────────
-   Motion is kept for a few moments: the page title on load, and a short fade for
-   cards and images as they come near. Text and buttons are simply there.
-   Anything already on screen when the page loads is left alone, so nothing flashes. */
+   Motion is kept for a few moments: page titles animate in with CSS on first paint,
+   and cards/images fade softly as they come near. Anything already on screen is left alone. */
 const onScreen = (el: Element) => el.getBoundingClientRect().top < innerHeight;
-
-// Page titles: lines rise out of a mask once, on load. CSS hides them until split.
-document.fonts.ready.then(() => {
-  $$('[data-split-now]').forEach((el) => {
-    if (reduced) return void (el.style.visibility = 'visible');
-    const delay = parseFloat(el.dataset.delay ?? '0');
-    SplitText.create(el, {
-      type: 'lines',
-      mask: 'lines',
-      linesClass: 'split-line',
-      autoSplit: true,
-      onSplit(self) {
-        el.style.visibility = 'visible';
-        return gsap.from(self.lines, { yPercent: 105, duration: 0.9, ease: 'expo.out', stagger: 0.08, delay });
-      },
-    });
-  });
-  ScrollTrigger.refresh();
-});
 
 // Fires once the element is about 15% of the way up the screen, so the motion plays
 // where it can be seen. Uses position rather than scroll events, so it also works
@@ -161,23 +140,37 @@ $$('[data-count]').forEach((el) => {
   gsap.to(obj, { v: end, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true }, onUpdate: () => (el.textContent = String(Math.round(obj.v))) });
 });
 
-/* ── Marquees: scrolling speeds them up a little ───────── */
+/* ── Marquees: clone near viewport, pause offscreen, scrolling speeds them up ── */
 $$('[data-marquee]').forEach((el) => {
   const track = el.querySelector<HTMLElement>('[data-marquee-track]');
   if (!track || reduced) return;
-  track.append(...[...track.children].map((c) => { const n = c.cloneNode(true) as HTMLElement; n.setAttribute('aria-hidden', 'true'); return n; }));
   const dir = el.dataset.marquee === 'right' ? 1 : -1;
-  let x = 0, boost = 0;
+  let x = 0, boost = 0, half = 0, cloned = false, active = false;
   const setX = gsap.quickSetter(track, 'x', 'px');
+  const measure = () => { half = track.scrollWidth / 2; };
+  const ro = new ResizeObserver(measure);
+
   ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onUpdate: (self) => { boost = gsap.utils.clamp(-4, 4, self.getVelocity() / 400); } });
-  gsap.ticker.add((_, dt) => {
-    const half = track.scrollWidth / 2;
+
+  const tick = (_: number, dt: number) => {
+    if (!active || !half) return;
     x += (dir * (0.06 * dt) * (1 + Math.abs(boost))) * (boost < 0 ? -1 : 1);
     if (x <= -half) x += half;
     if (x > 0) x -= half;
     boost *= 0.92;
     setX(x);
-  });
+  };
+
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !cloned) {
+      cloned = true;
+      track.append(...[...track.children].map((c) => { const n = c.cloneNode(true) as HTMLElement; n.setAttribute('aria-hidden', 'true'); return n; }));
+      measure();
+      ro.observe(track);
+      gsap.ticker.add(tick);
+    }
+    active = entry.isIntersecting;
+  }, { rootMargin: '400px 0px' }).observe(el);
 });
 
 /* ── Analytics hooks (GA4 picks these up once installed) ─ */

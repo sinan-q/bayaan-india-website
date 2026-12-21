@@ -124,26 +124,47 @@ export function init() {
   addEventListener('pagehide', () => sessionStorage.setItem('cursor', JSON.stringify(mouse)));
 
   /* ── Every frame: magnets, then the cursor ─────────── */
+  const cache = new Map<Magnet, { left: number; top: number; width: number; height: number; radius: number }>();
+  let cacheDirty = true;
+  const markDirty = () => { cacheDirty = true; };
+  addEventListener('scroll', markDirty, { passive: true });
+  addEventListener('resize', markDirty, { passive: true });
+  const refreshCache = () => {
+    for (const m of magnets) {
+      const r = m.el.getBoundingClientRect();
+      const ox = (gsap.getProperty(m.el, 'x') as number) || 0;
+      const oy = (gsap.getProperty(m.el, 'y') as number) || 0;
+      cache.set(m, {
+        left: r.left - ox,
+        top: r.top - oy,
+        width: r.width,
+        height: r.height,
+        radius: parseFloat(getComputedStyle(m.el).borderTopLeftRadius) || 0,
+      });
+    }
+    cacheDirty = false;
+  };
+
   gsap.ticker.add((_, dt) => {
     if (!moved) return;
+    if (cacheDirty) refreshCache();
     const k = 1 - Math.pow(0.8, dt / 16.7); // frame-rate independent easing
 
     stuck = null;
     for (const m of magnets) {
-      // Measure without the magnet's own offset, so the zone does not move with it
-      const r = m.el.getBoundingClientRect();
-      const ox = gsap.getProperty(m.el, 'x') as number, oy = gsap.getProperty(m.el, 'y') as number;
-      const left = r.left - ox, top = r.top - oy;
-      const cx = left + r.width / 2, cy = top + r.height / 2;
-      const inZone = shown && r.width > 0
-        && mouse.x > left - MAGNET_ZONE && mouse.x < left + r.width + MAGNET_ZONE
-        && mouse.y > top - MAGNET_ZONE && mouse.y < top + r.height + MAGNET_ZONE;
+      const box = cache.get(m);
+      if (!box || box.width === 0) continue;
+      const { left, top, width, height } = box;
+      const cx = left + width / 2, cy = top + height / 2;
+      const inZone = shown
+        && mouse.x > left - MAGNET_ZONE && mouse.x < left + width + MAGNET_ZONE
+        && mouse.y > top - MAGNET_ZONE && mouse.y < top + height + MAGNET_ZONE;
       if (inZone) {
         const dx = mouse.x - cx, dy = mouse.y - cy;
         m.x(dx * MAGNET_PULL); m.y(dy * MAGNET_PULL);
         m.ix(dx * INNER_PULL); m.iy(dy * INNER_PULL);
         m.active = true;
-        if (mouse.x >= left && mouse.x <= left + r.width && mouse.y >= top && mouse.y <= top + r.height) stuck = m;
+        if (mouse.x >= left && mouse.x <= left + width && mouse.y >= top && mouse.y <= top + height) stuck = m;
       } else if (m.active) {
         m.x(0); m.y(0); m.ix(0); m.iy(0);
         m.active = false;
@@ -155,14 +176,15 @@ export function init() {
 
     if (stuck) {
       // Wrap the element: follow its live position and take its size and corners
-      const r = stuck.el.getBoundingClientRect();
-      const tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+      const box = cache.get(stuck)!;
+      const ox = (gsap.getProperty(stuck.el, 'x') as number) || 0;
+      const oy = (gsap.getProperty(stuck.el, 'y') as number) || 0;
+      const tx = box.left + ox + box.width / 2, ty = box.top + oy + box.height / 2;
       pos.x += (tx - pos.x) * Math.min(1, k * 1.6);
       pos.y += (ty - pos.y) * Math.min(1, k * 1.6);
-      const radius = parseFloat(getComputedStyle(stuck.el).borderTopLeftRadius) || 0;
-      shape.style.setProperty('--sw', `${r.width + 14}px`);
-      shape.style.setProperty('--sh', `${r.height + 14}px`);
-      shape.style.setProperty('--sr', `${Math.min(radius + 7, (r.height + 14) / 2)}px`);
+      shape.style.setProperty('--sw', `${box.width + 14}px`);
+      shape.style.setProperty('--sh', `${box.height + 14}px`);
+      shape.style.setProperty('--sr', `${Math.min(box.radius + 7, (box.height + 14) / 2)}px`);
       stretch += (0 - stretch) * k;
       angle = 0; // a wrapped button stays level
     } else {
