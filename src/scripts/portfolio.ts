@@ -71,8 +71,11 @@ export function init(reduced: boolean, finePointer: boolean) {
   items.forEach((item) => {
     item.addEventListener('pointerenter', () => {
       if (list.dataset.mode !== 'list') return;
-      const card = item.querySelector('img');
-      if (card?.currentSrc) { img.src = card.currentSrc; img.style.objectPosition = card.style.objectPosition; }
+      const { previewSrc, previewPos } = item.dataset;
+      // No image for this project: hide the preview rather than leave the last project's picture up.
+      if (!previewSrc) return void gsap.to(preview, { autoAlpha: 0, scale: 0.6, duration: 0.4 });
+      img.src = previewSrc;
+      img.style.objectPosition = previewPos ?? '';
       gsap.to(preview, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'expo.out' });
     });
   });

@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { coverFor, focus } from '../lib/work';
 interface Props { entry: CollectionEntry<'work'>; size?: 'lg' | 'md'; eager?: boolean }
@@ -7,9 +7,13 @@ const { entry, size = 'md', eager = false } = Astro.props;
 const cover = coverFor(entry);
 // Without a cover, show the short preview loop, or else the first video.
 const video = entry.data.preview ?? entry.data.videos[0];
+// Image for the floating preview in the portfolio's list view. The card's own image is hidden in that
+// view, so a lazy one may never have loaded; give the preview its own small file.
+const previewSrc = cover ? (await getImage({ src: cover, width: 720 })).src : video?.poster;
+const previewPos = focus(cover)?.replace('object-position: ', '');
 ---
 
-<a href={`/portfolio/${entry.id}/`} class:list={['wc', `wc--${size}`]} data-work-item data-discipline={entry.data.discipline}>
+<a href={`/portfolio/${entry.id}/`} class:list={['wc', `wc--${size}`]} data-work-item data-discipline={entry.data.discipline} data-preview-src={previewSrc} data-preview-pos={previewPos}>
   <div class="wc__media" data-media-in>
     {cover ? (
       <Image src={cover} alt={`${entry.data.client}: ${entry.data.summary}`} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} style={focus(cover)} />
