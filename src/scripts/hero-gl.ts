@@ -1,0 +1,128 @@
+// Full-screen "liquid ink" shader for the home hero. Raw WebGL, no library.
+// Pauses offscreen, renders a single still frame for reduced motion,
+// and falls back to the CSS gradient behind the canvas if WebGL is unavailable.
+
+const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+
+const FRAG = `precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uIntro;
+// Brand colours
+const vec3 INK = vec3(0.055,0.039,0.078);
+const vec3 INK2 = vec3(0.102,0.078,0.141);
+const vec3 PURPLE = vec3(0.482,0.306,0.624);
+const vec3 YELLOW = vec3(0.996,0.874,0.133);
+
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
+float fbm(vec2 p){float v=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*noise(p);p=r*p*2.02;a*=.5;}return v;}
+
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes.xy;
+  vec2 p=(gl_FragCoord.xy-.5*uRes.xy)/uRes.y;
+  vec2 m=(uMouse-.5*uRes.xy)/uRes.y;
+  float t=uTime*.06;
+  // Cursor pushes the fluid
+  float md=length(p-m);
+  p+= (p-m)*.18*exp(-md*3.5);
+  // Domain-warped flow
+  vec2 q=vec2(fbm(p*1.6+vec2(0.,t)),fbm(p*1.6+vec2(5.2,1.3)-t));
+  vec2 r=vec2(fbm(p*1.4+3.*q+vec2(1.7,9.2)+t*1.4),fbm(p*1.4+3.*q+vec2(8.3,2.8)-t));
+  float f=fbm(p*1.2+3.5*r);
+  // Silk bands
+  float bands=smoothstep(.35,.95,sin((f*6.+r.x*4.)+t*3.)*.5+.5);
+  vec3 col=mix(INK,INK2,smoothstep(.2,.8,f));
+  col=mix(col,PURPLE,smoothstep(.45,1.,f*r.y*1.9)*.85);
+  col+=YELLOW*pow(bands*smoothstep(.55,.95,f+q.x*.3),3.)*.55;
+  // Glow that follows the cursor
+  col+=mix(PURPLE,YELLOW,.35)*exp(-md*5.)*.22;
+  // Vignette + keep the left side calmer for the headline
+  float vig=smoothstep(1.25,.25,length(uv-vec2(.62,.5))*1.2);
+  col=mix(INK,col,vig*(.55+.45*smoothstep(0.,.7,uv.x)));
+  // Film grain
+  col+=(hash(gl_FragCoord.xy+fract(uTime))-.5)*.035;
+  gl_FragColor=vec4(col*uIntro,1.);
+}`;
+
+export function init(reduced: boolean) {
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-gl]');
+  if (!canvas) return;
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+  if (!gl) return;
+
+  const compile = (type: number, src: string) => {
+    const s = gl.createShader(type)!;
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  };
+  const prog = gl.createProgram()!;
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(prog, 'uRes');
+  const uTime = gl.getUniformLocation(prog, 'uTime');
+  const uMouse = gl.getUniformLocation(prog, 'uMouse');
+  const uIntro = gl.getUniformLocation(prog, 'uIntro');
+
+  // Render below native resolution: the image is soft by design, and it keeps phones cool.
+  const scale = Math.min(devicePixelRatio, 1.5) * (innerWidth < 760 ? 0.5 : 0.75);
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  const resize = () => {
+    canvas.width = Math.round(canvas.clientWidth * scale);
+    canvas.height = Math.round(canvas.clientHeight * scale);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    mouse.x = mouse.tx = canvas.width * 0.7;
+    mouse.y = mouse.ty = canvas.height * 0.5;
+  };
+  resize();
+  new ResizeObserver(resize).observe(canvas);
+
+  addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    mouse.tx = (e.clientX - r.left) * scale;
+    mouse.ty = (r.bottom - e.clientY) * scale;
+  }, { passive: true });
+
+  let visible = true, raf = 0, intro = 0;
+  const start = performance.now() - 20000 * Math.random();
+  const frame = (now: number) => {
+    mouse.x += (mouse.tx - mouse.x) * 0.05;
+    mouse.y += (mouse.ty - mouse.y) * 0.05;
+    intro = Math.min(1, intro + 0.02);
+    gl.uniform1f(uTime, (now - start) / 1000);
+    gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.uniform1f(uIntro, 1 - Math.pow(1 - intro, 3));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (visible && !reduced) raf = requestAnimationFrame(frame);
+  };
+
+  if (reduced) {
+    intro = 1;
+    frame(start + 8000);
+    canvas.classList.add('is-ready');
+    return;
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && !document.hidden;
+    cancelAnimationFrame(raf);
+    if (visible) raf = requestAnimationFrame(frame);
+  }).observe(canvas);
+  document.addEventListener('visibilitychange', () => {
+    visible = !document.hidden;
+    cancelAnimationFrame(raf);
+    if (visible) raf = requestAnimationFrame(frame);
+  });
+  canvas.classList.add('is-ready');
+}

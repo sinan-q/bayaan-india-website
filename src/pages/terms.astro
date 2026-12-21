@@ -1,0 +1,29 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+
+<Legal title="Terms of Use | Bayaan India" description="The terms that apply when you use the Bayaan India website." h1="Terms of Use" updated="December 2026">
+  <p>These terms apply to your use of bayaan.co.in, the website of {site.name}. By using the site, you agree to them. If you do not agree, please do not use the site.</p>
+
+  <h2>About the content</h2>
+  <p>The information on this website is general. It describes our services and past work, and is not an offer or a binding quote. Every project is agreed separately in a written proposal or contract, which takes priority over anything on this site.</p>
+
+  <h2>Our work and intellectual property</h2>
+  <p>The text, design and code of this website belong to {site.name}. Portfolio items are shown with the permission of our clients, and their logos, brand names and designs remain the property of those clients. You may not copy, reuse or republish any part of this site without written permission.</p>
+
+  <h2>Quotes and enquiries</h2>
+  <p>Submitting a form does not create a contract. We will reply with a written plan and quote, and work begins only after both sides agree to it in writing.</p>
+
+  <h2>Links to other sites</h2>
+  <p>We link to services such as WhatsApp, Instagram and YouTube. We are not responsible for their content or privacy practices.</p>
+
+  <h2>Liability</h2>
+  <p>We work to keep this site accurate and available, but we do not guarantee that it is error-free or always online. To the extent the law allows, {site.name} is not liable for any loss arising from use of this website.</p>
+
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of India. Any dispute will be handled by the courts of Kozhikode, Kerala.</p>
+
+  <h2>Changes and contact</h2>
+  <p>We may update these terms at any time; the date above shows the latest version. Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a> or call {site.phone}.</p>
+</Legal>

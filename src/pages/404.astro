@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found | Bayaan India" description="This page does not exist." noindex footerCta={false}>
+  <section class="nf wrap">
+    <p class="nf__code" aria-hidden="true">4<span class="script">0</span>4</p>
+    <h1 class="h2">This page said nothing clearly.</h1>
+    <p class="lead">It may have moved or never existed. Try the home page or our latest work.</p>
+    <div class="nf__btns"><a href="/" class="btn">Go home</a><a href="/portfolio/" class="btn btn--ghost">See our work</a></div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 92svh; display: grid; align-content: center; justify-items: start; gap: 1.4rem; padding-top: 7rem; }
+  .nf__code { font: 800 clamp(8rem, 30vw, 24rem)/0.8 var(--f-display); letter-spacing: -0.08em; }
+  .nf__code .script { font-size: 1.1em; display: inline-block; animation: wob 3s ease-in-out infinite; }
+  @keyframes wob { 50% { transform: rotate(-12deg) translateY(-4%); } }
+  .nf__btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+</style>

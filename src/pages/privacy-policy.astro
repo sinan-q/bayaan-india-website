@@ -1,0 +1,43 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+const a = site.address;
+---
+
+<Legal title="Privacy Policy | Bayaan India" description="How Bayaan India collects, uses and protects the personal information you share through this website." h1="Privacy Policy" updated="December 2026">
+  <p>This policy explains what personal information {site.name} (“we”, “us”) collects through bayaan.co.in, why we collect it and how we look after it. It is written to follow India’s Digital Personal Data Protection Act, 2023.</p>
+
+  <h2>What we collect</h2>
+  <p>When you fill in our Get a Quote or Contact form, we collect your name, phone number, and anything else you choose to share: email address, business name, budget, the services you are interested in and your message. When you message us on WhatsApp, WhatsApp’s own privacy policy also applies.</p>
+  <p>Our website may also collect basic, anonymous usage data, such as pages visited, device type and approximate location, through Google Analytics. This helps us understand which pages are useful. It does not identify you personally.</p>
+
+  <h2>Why we use it</h2>
+  <ul>
+    <li>To reply to your enquiry and prepare a plan or quote.</li>
+    <li>To contact you about the project you asked about.</li>
+    <li>To improve our website and services.</li>
+  </ul>
+  <p>We do not sell your information, and we do not add you to a newsletter or marketing list without asking first.</p>
+
+  <h2>Your consent</h2>
+  <p>We only process the details you submit after you tick the consent box on our forms. You can withdraw consent at any time by emailing us, and we will stop contacting you.</p>
+
+  <h2>Who can see it</h2>
+  <p>Your enquiry is seen only by the Bayaan India team handling it. We use trusted service providers to run this website and our email, such as our web host, and they process data only on our instructions. We may disclose information if the law requires it.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We keep enquiry details for as long as needed to respond and, if you become a client, for the length of our working relationship plus any period required by law. Enquiries that do not lead to a project are deleted within 12 months.</p>
+
+  <h2>How we protect it</h2>
+  <p>The website uses an encrypted (HTTPS) connection, and access to enquiries is limited to our team. No system is perfectly secure, but we take reasonable steps to protect your information.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask us to show you the personal information we hold about you, correct it, or delete it. You can also raise a complaint with us, and if you are not satisfied, with the Data Protection Board of India.</p>
+
+  <h2>Cookies</h2>
+  <p>We use only the cookies needed for analytics. You can block or delete cookies in your browser settings; the website will still work.</p>
+
+  <h2>Contact</h2>
+  <p>For any privacy question or request, contact us at <a href={`mailto:${site.email}`}>{site.email}</a>, call {site.phone}, or write to {site.name}, {a.street}, {a.locality}, {a.region} {a.postalCode}.</p>
+  <p>We may update this policy from time to time. The date at the top shows when it last changed.</p>
+</Legal>

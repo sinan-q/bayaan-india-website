@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { allWork, disciplines } from '../../lib/work';
+const work = await allWork();
+const counts = Object.fromEntries(disciplines.map((d) => [d, work.filter((w) => w.data.discipline === d).length]));
+---
+
+<Base
+  title="Advertising Agency Portfolio | Bayaan India, Calicut"
+  description="Selected branding, packaging, real estate, video and social media work by Bayaan India, an advertising agency in Calicut, Kerala."
+>
+  <PageHero
+    eyebrow="Portfolio"
+    title="Work we are proud of"
+    lead="Our advertising agency portfolio: brand identities, packaging, real estate campaigns, reels and social content for businesses across Kerala and India. Pick a project to see the thinking behind it."
+  />
+
+  <section class="wrap pf" aria-label="Projects">
+    <div class="pf__bar">
+      <div class="pf__filters" role="group" aria-label="Filter projects">
+        <button data-filter="all" aria-pressed="true">All <sup data-work-count>{String(work.length).padStart(2, '0')}</sup></button>
+        {disciplines.filter((d) => counts[d]).map((d) => <button data-filter={d} aria-pressed="false">{d} <sup>{String(counts[d]).padStart(2, '0')}</sup></button>)}
+      </div>
+      <div class="pf__views" role="group" aria-label="Layout">
+        <button data-view="grid" aria-pressed="true" aria-label="Grid view"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="7" height="7" rx="1.5" /><rect x="11" y="2" width="7" height="7" rx="1.5" /><rect x="2" y="11" width="7" height="7" rx="1.5" /><rect x="11" y="11" width="7" height="7" rx="1.5" /></svg></button>
+        <button data-view="list" aria-pressed="false" aria-label="List view"><svg viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="2.5" rx="1" /><rect x="2" y="8.75" width="16" height="2.5" rx="1" /><rect x="2" y="14.5" width="16" height="2.5" rx="1" /></svg></button>
+      </div>
+    </div>
+
+    <div class="pf__list" data-work-list data-mode="grid">
+      {work.map((w, i) => <WorkCard entry={w} eager={i < 2} />)}
+    </div>
+    <div class="pf__preview" data-work-preview aria-hidden="true"><img alt="" /></div>
+  </section>
+</Base>
+
+<style>
+  .pf { padding-bottom: clamp(5rem, 10vw, 9rem); }
+  .pf__bar { position: sticky; top: 5.2rem; z-index: 20; display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 0.6rem; margin-bottom: 2.5rem; border-radius: 999px; background: rgb(26 20 36 / 0.78); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px var(--line); }
+  .pf__filters { display: flex; gap: 0.3rem; overflow-x: auto; scrollbar-width: none; }
+  .pf__filters button, .pf__views button { padding: 0.65rem 1.1rem; border-radius: 999px; white-space: nowrap; font-weight: 500; transition: 0.3s var(--ease); }
+  .pf__filters button[aria-pressed='true'], .pf__views button[aria-pressed='true'] { background: var(--yellow); color: var(--ink); }
+  .pf__filters button:hover:not([aria-pressed='true']) { background: rgb(255 255 255 / 0.08); }
+  .pf__filters sup { font-size: 0.65em; opacity: 0.6; margin-left: 0.15em; }
+  .pf__views { display: flex; gap: 0.2rem; flex: none; }
+  .pf__views button { padding: 0.6rem 0.75rem; }
+  .pf__views svg { width: 18px; height: 18px; fill: currentColor; }
+
+  .pf__list[data-mode='grid'] { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 2.5vw, 2rem); }
+  .pf__list[data-mode='grid'] > :global(:nth-child(4n + 1)), .pf__list[data-mode='grid'] > :global(:nth-child(4n + 4)) { transform: none; }
+  .pf__list[data-mode='grid'] > :global(:nth-child(even)) { margin-top: clamp(0rem, 8vw, 7rem); margin-bottom: calc(-1 * clamp(0rem, 8vw, 7rem)); }
+
+  /* List view: big rows, the preview image follows the cursor */
+  .pf__list[data-mode='list'] { display: grid; border-top: 1px solid var(--line); }
+  .pf__list[data-mode='list'] :global(.wc) { grid-template-columns: 1fr; padding-block: 1.6rem; border-bottom: 1px solid var(--line); transition: padding 0.5s var(--ease), background 0.4s; }
+  .pf__list[data-mode='list'] :global(.wc__media) { display: none; }
+  .pf__list[data-mode='list'] :global(.wc__body) { align-items: center; }
+  .pf__list[data-mode='list'] :global(.wc__title) { font-size: clamp(1.6rem, 3.6vw, 3.4rem); }
+  .pf__list[data-mode='list'] :global(.wc:hover) { padding-inline: 1.5rem; background: rgb(255 255 255 / 0.03); }
+  .pf__preview { position: fixed; left: 0; top: 0; z-index: 60; width: 340px; aspect-ratio: 4 / 3; margin: -130px 0 0 -170px; border-radius: 18px; overflow: hidden; pointer-events: none; opacity: 0; visibility: hidden; transform: scale(0.6); }
+  .pf__preview img { width: 100%; height: 100%; object-fit: cover; }
+
+  @media (max-width: 760px) {
+    .pf__bar { border-radius: 18px; top: 4.6rem; }
+    .pf__views { display: none; }
+    .pf__list[data-mode='grid'] { grid-template-columns: 1fr; }
+    .pf__list[data-mode='grid'] > :global(:nth-child(even)) { margin: 0; }
+  }
+</style>

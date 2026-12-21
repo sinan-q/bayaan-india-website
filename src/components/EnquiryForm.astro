@@ -1,0 +1,102 @@
+---
+import { services } from '../data/services';
+interface Props { variant?: 'quote' | 'contact' }
+const { variant = 'quote' } = Astro.props;
+const budgets = ['Under ₹50,000', '₹50,000 – ₹2 lakh', '₹2 lakh – ₹5 lakh', 'Above ₹5 lakh', 'Not sure yet'];
+---
+
+<form class="ef" action="/api/enquiry.php" method="post" novalidate data-form={variant}>
+  <input type="hidden" name="form" value={variant} />
+  <div class="ef__hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+  {variant === 'quote' && (
+    <fieldset class="ef__chips">
+      <legend>What do you need? <span>Pick any</span></legend>
+      {services.map((s) => (
+        <label class="chip"><input type="checkbox" name="services[]" value={s.name} /><span>{s.name}</span></label>
+      ))}
+    </fieldset>
+  )}
+
+  <div class="ef__grid">
+    <div class="field">
+      <label for={`${variant}-name`}>Your name</label>
+      <input id={`${variant}-name`} name="name" type="text" required autocomplete="name" />
+      <p class="field__err">Please tell us your name.</p>
+    </div>
+    <div class="field">
+      <label for={`${variant}-phone`}>Phone / WhatsApp</label>
+      <input id={`${variant}-phone`} name="phone" type="tel" required pattern="[0-9+()\- ]{8,}" autocomplete="tel" inputmode="tel" />
+      <p class="field__err">Please enter a valid phone number.</p>
+    </div>
+    <div class="field">
+      <label for={`${variant}-email`}>Email <span>(optional)</span></label>
+      <input id={`${variant}-email`} name="email" type="email" autocomplete="email" />
+      <p class="field__err">That email address does not look right.</p>
+    </div>
+    <div class="field">
+      <label for={`${variant}-company`}>Business name <span>(optional)</span></label>
+      <input id={`${variant}-company`} name="company" type="text" autocomplete="organization" />
+    </div>
+    {variant === 'quote' && (
+      <div class="field field--full">
+        <label for="quote-budget">Approximate budget</label>
+        <select id="quote-budget" name="budget">
+          <option value="">Choose a range</option>
+          {budgets.map((b) => <option>{b}</option>)}
+        </select>
+      </div>
+    )}
+    <div class="field field--full">
+      <label for={`${variant}-message`}>{variant === 'quote' ? 'Tell us about your project' : 'Your message'}</label>
+      <textarea id={`${variant}-message`} name="message" rows="4" required minlength="10"></textarea>
+      <p class="field__err">A sentence or two helps us reply with the right plan.</p>
+    </div>
+  </div>
+
+  <div class="field field--check">
+    <label><input type="checkbox" name="consent" value="yes" required /> <span>I agree that Bayaan India may contact me about this enquiry, as described in the <a href="/privacy-policy/">Privacy Policy</a>.</span></label>
+    <p class="field__err">Please tick to let us reply to you.</p>
+  </div>
+
+  <div class="ef__submit">
+    <button type="submit" class="btn" data-magnetic>{variant === 'quote' ? 'Send my quote request' : 'Send message'} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+    <p class="ef__status" role="status" aria-live="polite" data-form-status></p>
+  </div>
+</form>
+
+<style>
+  .ef { display: grid; gap: 2rem; }
+  .ef__hp { position: absolute; left: -9999px; }
+  fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  legend { font-weight: 600; margin-bottom: 1rem; }
+  legend span { color: var(--muted); font-weight: 400; margin-left: 0.4rem; }
+  .chip input { position: absolute; opacity: 0; }
+  .chip span { display: inline-block; padding: 0.75rem 1.1rem; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); transition: 0.3s var(--ease); cursor: pointer; }
+  .chip input:checked + span { background: var(--yellow); color: var(--ink); box-shadow: none; }
+  .chip input:focus-visible + span { outline: 2px solid var(--yellow); outline-offset: 3px; }
+  .chip:hover span { box-shadow: inset 0 0 0 1px var(--text); }
+  .ef__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1.4rem; }
+  .field { display: grid; gap: 0.5rem; }
+  .field--full { grid-column: 1 / -1; }
+  .field label { font-size: 0.9rem; font-weight: 500; }
+  .field label span { color: var(--muted); font-weight: 400; }
+  .field input:not([type='checkbox']), .field select, .field textarea {
+    width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 0.8rem 0; font-size: 1.1rem; border-radius: 0; transition: border-color 0.3s;
+  }
+  .field select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f3efe6' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") right center no-repeat; }
+  .field select option { background: var(--ink-2); }
+  .field textarea { resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--yellow); }
+  .field__err { display: none; color: #ff8a8a; font-size: 0.85rem; }
+  .field.is-invalid .field__err { display: block; }
+  .field.is-invalid input, .field.is-invalid textarea { border-color: #ff8a8a; }
+  .field--check label { display: flex; gap: 0.8rem; align-items: start; font-weight: 400; color: var(--muted); }
+  .field--check input { margin-top: 0.3rem; accent-color: var(--yellow); width: 18px; height: 18px; flex: none; }
+  .field--check a { color: var(--text); text-decoration: underline; }
+  .ef__submit { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
+  .ef__status { color: var(--muted); }
+  .ef__status :global(a) { color: var(--yellow); text-decoration: underline; }
+  .ef.is-sending button { opacity: 0.6; pointer-events: none; }
+  @media (max-width: 640px) { .ef__grid { grid-template-columns: 1fr; } }
+</style>

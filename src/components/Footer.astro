@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/bayaan-logo-white-yellow.png';
+import { site, whatsappLink } from '../data/site';
+import { services } from '../data/services';
+interface Props { cta?: boolean }
+const { cta = true } = Astro.props;
+const a = site.address;
+const year = new Date().getFullYear();
+---
+
+<footer class="ftr">
+  {cta && (
+    <section class="ftr__cta wrap" aria-labelledby="ftr-cta">
+      <p class="eyebrow">Start your project</p>
+      <h2 id="ftr-cta" class="ftr__big" data-split>
+        Got an idea? <br />Let’s make it <span class="script">clear.</span>
+      </h2>
+      <p class="lead" data-reveal>
+        Tell us what you want to achieve. We reply within {site.replyTime} with next steps and a quote.
+      </p>
+      <div class="ftr__btns" data-reveal>
+        <a class="btn" href="/get-a-quote/" data-magnetic>Get a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <a class="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noopener" data-wa data-magnetic>WhatsApp us</a>
+      </div>
+    </section>
+  )}
+
+  <div class="ftr__grid wrap">
+    <div>
+      <p class="ftr__h">Visit</p>
+      <address>
+        {a.street}<br />{a.locality} (Calicut), {a.region} {a.postalCode}
+      </address>
+      {site.hours.map((h) => <p class="ftr__muted">{h.days}: {h.time}</p>)}
+    </div>
+    <div>
+      <p class="ftr__h">Talk</p>
+      <a href={site.phoneHref}>{site.phone}</a><br />
+      <a href={`mailto:${site.email}`}>{site.email}</a><br />
+      <a href={whatsappLink()} target="_blank" rel="noopener" data-wa>WhatsApp</a>
+    </div>
+    <div>
+      <p class="ftr__h">Services</p>
+      <ul role="list">{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <p class="ftr__h">Studio</p>
+      <ul role="list">
+        <li><a href="/portfolio/">Portfolio</a></li>
+        <li><a href="/about-us/">About us</a></li>
+        <li><a href="/our-team/">Our team</a></li>
+        <li><a href="/contact-us/">Contact</a></li>
+        <li><a href="/get-a-quote/">Get a Quote</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr__h">Follow</p>
+      <ul role="list">
+        <li><a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href={site.social.facebook} target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href={site.social.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href={site.social.youtube} target="_blank" rel="noopener">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ftr__mark wrap" aria-hidden="true" data-footer-mark>
+    <Image src={logo} alt="" width={1400} height={436} loading="lazy" />
+  </div>
+
+  <div class="ftr__legal wrap">
+    <p>{site.legalName} © {year}</p>
+    <p><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
+    <p class="ftr__muted">Advertising & marketing agency in Kozhikode, Kerala</p>
+  </div>
+</footer>
+
+<style>
+  .ftr { position: relative; background: var(--ink); border-top: 1px solid var(--line); overflow: clip; }
+  .ftr__cta { padding-block: clamp(5rem, 12vw, 10rem) clamp(4rem, 8vw, 7rem); display: grid; gap: 1.6rem; justify-items: start; }
+  .ftr__big { font-size: var(--fs-mega); line-height: 0.88; letter-spacing: -0.05em; }
+  .ftr__big .script { font-size: 1.05em; line-height: 0.7; display: inline-block; transform: rotate(-4deg); }
+  .ftr__btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .ftr__grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 2rem; padding-block: 3rem; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .ftr__grid a:hover { color: var(--yellow); }
+  .ftr__grid ul { display: grid; gap: 0.3rem; }
+  .ftr__h { font: 500 0.78rem/1 var(--f-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+  address { font-style: normal; margin-bottom: 0.6rem; }
+  .ftr__muted { color: var(--muted); }
+  .ftr__mark { padding-block: 1rem 0; }
+  .ftr__mark img { width: 100%; height: auto; opacity: 0.95; }
+  .ftr__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem 6rem; font-size: 0.85rem; border-top: 1px solid var(--line); margin-top: 2rem; }
+  .ftr__legal a:hover { color: var(--yellow); }
+  @media (max-width: 960px) { .ftr__grid { grid-template-columns: 1fr 1fr; } .ftr__grid > :first-child { grid-column: 1 / -1; } }
+</style>

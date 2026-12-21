@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/bayaan-logo-white-yellow.png';
+import { nav, site, whatsappLink } from '../data/site';
+import { services } from '../data/services';
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="hdr" data-header>
+  <div class="hdr__bar wrap">
+    <a href="/" class="hdr__logo" aria-label="Bayaan India home">
+      <Image src={logo} alt="Bayaan India" width={140} height={44} loading="eager" />
+    </a>
+    <nav class="hdr__nav" aria-label="Main">
+      <ul role="list">
+        {nav.slice(1).map((item) => (
+          <li><a href={item.href} class:list={['hdr__link', { 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}><span data-text={item.label}>{item.label}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="hdr__actions">
+      <a href="/get-a-quote/" class="btn hdr__cta" data-magnetic>Get a Quote</a>
+      <button class="hdr__burger" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="sr-only">Menu</span><i></i><i></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-menu aria-hidden="true">
+  <div class="menu__bg"></div>
+  <div class="menu__inner wrap">
+    <nav aria-label="Mobile">
+      <ol role="list" class="menu__list">
+        {nav.map((item, i) => (
+          <li><a href={item.href} class="menu__link" tabindex="-1"><small>0{i + 1}</small><span>{item.label}</span></a></li>
+        ))}
+        <li><a href="/get-a-quote/" class="menu__link menu__link--cta" tabindex="-1"><small>→</small><span>Get a Quote</span></a></li>
+      </ol>
+    </nav>
+    <div class="menu__side">
+      <p class="eyebrow">Services</p>
+      <ul role="list">
+        {services.map((s) => <li><a href={`/services/${s.slug}/`} tabindex="-1">{s.name}</a></li>)}
+      </ul>
+      <p class="eyebrow">Say hello</p>
+      <a href={site.phoneHref} tabindex="-1">{site.phone}</a>
+      <a href={`mailto:${site.email}`} tabindex="-1">{site.email}</a>
+      <a href={whatsappLink()} tabindex="-1" target="_blank" rel="noopener" data-wa>WhatsApp us</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto; z-index: 80; padding-block: 1rem; transition: transform 0.6s var(--ease), background-color 0.4s, padding 0.4s var(--ease); }
+  .hdr.is-scrolled { background: rgb(14 10 20 / 0.72); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); padding-block: 0.6rem; box-shadow: 0 1px 0 var(--line); }
+  .hdr.is-hidden { transform: translateY(-110%); }
+  :global(html.menu-open) .hdr { background: transparent; box-shadow: none; backdrop-filter: none; transform: none; }
+  .hdr__bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .hdr__logo img { width: clamp(108px, 10vw, 136px); height: auto; }
+  .hdr__nav ul { display: flex; gap: clamp(1.2rem, 2.4vw, 2.6rem); }
+  .hdr__link { position: relative; display: block; overflow: hidden; font-weight: 500; font-size: 0.98rem; }
+  .hdr__link span { display: block; transition: transform 0.5s var(--ease); }
+  .hdr__link span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; color: var(--yellow); }
+  .hdr__link:hover span { transform: translateY(-100%); }
+  .hdr__link.is-active::before { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: var(--yellow); }
+  .hdr__actions { display: flex; align-items: center; gap: 0.9rem; }
+  .hdr__cta { padding: 0.85rem 1.3rem; font-size: 0.95rem; }
+  .hdr__burger { display: none; width: 48px; height: 48px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); position: relative; background: rgb(14 10 20 / 0.4); }
+  .hdr__burger i { position: absolute; left: 14px; right: 14px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 0.5s var(--ease), top 0.5s var(--ease); }
+  .hdr__burger i:first-of-type { top: 19px; }
+  .hdr__burger i:last-of-type { top: 27px; }
+  .hdr__burger[aria-expanded='true'] i:first-of-type { top: 23px; transform: rotate(45deg); }
+  .hdr__burger[aria-expanded='true'] i:last-of-type { top: 23px; transform: rotate(-45deg); }
+
+  .menu { position: fixed; inset: 0; z-index: 70; pointer-events: none; visibility: hidden; }
+  .menu.is-open { pointer-events: auto; visibility: visible; }
+  .menu__bg { position: absolute; inset: 0; background: var(--purple); clip-path: circle(0% at calc(100% - 3.5rem) 2.5rem); transition: clip-path 0.8s var(--ease-io); }
+  .menu.is-open .menu__bg { clip-path: circle(150% at calc(100% - 3.5rem) 2.5rem); }
+  .menu__inner { position: relative; height: 100%; display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 2rem; padding-top: 5rem; }
+  .menu__list { display: grid; gap: 0.2rem; }
+  .menu__link { display: flex; align-items: baseline; gap: 1rem; font: 700 clamp(2.4rem, 7vw, 5.5rem)/1 var(--f-display); letter-spacing: -0.04em; color: #fff; overflow: clip; padding-block: 0.05em; }
+  .menu__link small { font: 500 0.85rem/1 var(--f-body); letter-spacing: 0; opacity: 0.6; }
+  .menu__link span { display: inline-block; transform: translateY(110%); transition: transform 0.7s var(--ease), color 0.3s; }
+  .menu.is-open .menu__link span { transform: none; }
+  .menu__link:hover span { color: var(--yellow); }
+  .menu__link--cta span { color: var(--yellow); }
+  .menu__list li:nth-child(1) span { transition-delay: 0.15s; }
+  .menu__list li:nth-child(2) span { transition-delay: 0.2s; }
+  .menu__list li:nth-child(3) span { transition-delay: 0.25s; }
+  .menu__list li:nth-child(4) span { transition-delay: 0.3s; }
+  .menu__list li:nth-child(5) span { transition-delay: 0.35s; }
+  .menu__list li:nth-child(6) span { transition-delay: 0.4s; }
+  .menu__side { display: grid; gap: 0.6rem; align-content: center; color: #fff; opacity: 0; transform: translateY(20px); transition: 0.6s var(--ease) 0.35s; }
+  .menu.is-open .menu__side { opacity: 1; transform: none; }
+  .menu__side .eyebrow { color: rgb(255 255 255 / 0.7); margin-top: 1.4rem; }
+  .menu__side .eyebrow::before { background: var(--yellow); }
+  .menu__side a:hover { color: var(--yellow); }
+  .menu__side ul { display: grid; gap: 0.35rem; }
+
+  @media (max-width: 960px) {
+    .hdr__nav, .hdr__cta { display: none; }
+    .hdr__burger { display: block; }
+    .menu__inner { grid-template-columns: 1fr; align-content: center; }
+    .menu__side { font-size: 0.95rem; }
+    .menu__side ul { display: none; }
+  }
+  @media (min-width: 961px) {
+    .hdr__burger { display: none; }
+  }
+</style>
