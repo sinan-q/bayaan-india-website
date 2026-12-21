@@ -87,7 +87,8 @@ export function init(reduced: boolean) {
     mouse.y = mouse.ty = canvas.height * 0.5;
   };
   resize();
-  new ResizeObserver(resize).observe(canvas);
+  // Resizing clears the canvas. With reduced motion there is no loop to repaint it, so draw the still again.
+  new ResizeObserver(() => { resize(); if (reduced) frame(start + 8000); }).observe(canvas);
 
   addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
