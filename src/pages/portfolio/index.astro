@@ -12,16 +12,15 @@ const counts = Object.fromEntries(disciplines.map((d) => [d, work.filter((w) => 
   description="Selected branding, packaging, real estate, video and social media work by Bayaan India, an advertising agency in Calicut, Kerala."
 >
   <PageHero
-    eyebrow="Portfolio"
-    title="Work we are proud of"
+    title="Our work"
     lead="Our advertising agency portfolio: brand identities, packaging, real estate campaigns, reels and social content for businesses across Kerala and India. Pick a project to see the thinking behind it."
   />
 
   <section class="wrap pf" aria-label="Projects">
     <div class="pf__bar">
       <div class="pf__filters" role="group" aria-label="Filter projects">
-        <button data-filter="all" aria-pressed="true">All <sup data-work-count>{String(work.length).padStart(2, '0')}</sup></button>
-        {disciplines.filter((d) => counts[d]).map((d) => <button data-filter={d} aria-pressed="false">{d} <sup>{String(counts[d]).padStart(2, '0')}</sup></button>)}
+        <button data-filter="all" aria-pressed="true">All <sup data-work-count>{work.length}</sup></button>
+        {disciplines.filter((d) => counts[d]).map((d) => <button data-filter={d} aria-pressed="false">{d} <sup>{counts[d]}</sup></button>)}
       </div>
       <div class="pf__views" role="group" aria-label="Layout">
         <button data-view="grid" aria-pressed="true" aria-label="Grid view"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="7" height="7" rx="1.5" /><rect x="11" y="2" width="7" height="7" rx="1.5" /><rect x="2" y="11" width="7" height="7" rx="1.5" /><rect x="11" y="11" width="7" height="7" rx="1.5" /></svg></button>

@@ -4,6 +4,7 @@ import logo from '../assets/brand/bayaan-logo-white-yellow.png';
 import logoDark from '../assets/brand/bayaan-logo-dark-purple.png';
 import { nav, site, whatsappLink } from '../data/site';
 import { services } from '../data/services';
+import Icon from './Icon.astro';
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
@@ -22,7 +23,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       </ul>
     </nav>
     <div class="hdr__actions">
-      <a href="/get-a-quote/" class="btn hdr__cta" data-magnetic>Get a Quote</a>
+      <a href="/get-a-quote/" class="btn hdr__cta">Get a Quote</a>
       <button class="hdr__burger" aria-expanded="false" aria-controls="menu" data-menu-toggle>
         <span class="sr-only">Menu</span><i></i><i></i>
       </button>
@@ -35,10 +36,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <div class="menu__inner wrap">
     <nav aria-label="Mobile">
       <ol role="list" class="menu__list">
-        {nav.map((item, i) => (
-          <li><a href={item.href} class="menu__link" tabindex="-1"><small>0{i + 1}</small><span>{item.label}</span></a></li>
+        {nav.map((item) => (
+          <li><a href={item.href} class="menu__link" tabindex="-1"><span>{item.label}</span></a></li>
         ))}
-        <li><a href="/get-a-quote/" class="menu__link menu__link--cta" tabindex="-1"><small>→</small><span>Get a Quote</span></a></li>
+        <li><a href="/get-a-quote/" class="menu__link menu__link--cta" tabindex="-1"><span>Get a Quote <Icon name="arrow-right" class="menu__icon" /></span></a></li>
       </ol>
     </nav>
     <div class="menu__side">
@@ -46,7 +47,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       <ul role="list">
         {services.map((s) => <li><a href={`/services/${s.slug}/`} tabindex="-1">{s.name}</a></li>)}
       </ul>
-      <p class="eyebrow">Say hello</p>
+      <p class="eyebrow">Contact</p>
       <a href={site.phoneHref} tabindex="-1">{site.phone}</a>
       <a href={`mailto:${site.email}`} tabindex="-1">{site.email}</a>
       <a href={whatsappLink()} tabindex="-1" target="_blank" rel="noopener" data-wa>WhatsApp us</a>
@@ -98,7 +99,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .menu__inner { position: relative; height: 100%; display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 2rem; padding-top: 5rem; }
   .menu__list { display: grid; gap: 0.2rem; }
   .menu__link { display: flex; align-items: baseline; gap: 1rem; font: 700 clamp(2.4rem, 7vw, 5.5rem)/1 var(--f-display); letter-spacing: -0.04em; color: #fff; overflow: clip; padding-block: 0.05em; }
-  .menu__link small { font: 500 0.85rem/1 var(--f-body); letter-spacing: 0; opacity: 0.6; }
+  .menu__link :global(.menu__icon) { width: 0.6em; height: 0.6em; vertical-align: 0.05em; }
   .menu__link span { display: inline-block; transform: translateY(110%); transition: transform 0.7s var(--ease), color 0.3s; }
   .menu.is-open .menu__link span { transform: none; }
   .menu__link:hover span { color: var(--yellow); }
@@ -112,7 +113,6 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .menu__side { display: grid; gap: 0.6rem; align-content: center; color: #fff; opacity: 0; transform: translateY(20px); transition: 0.6s var(--ease) 0.35s; }
   .menu.is-open .menu__side { opacity: 1; transform: none; }
   .menu__side .eyebrow { color: rgb(255 255 255 / 0.7); margin-top: 1.4rem; }
-  .menu__side .eyebrow::before { background: var(--yellow); }
   .menu__side a:hover { color: var(--yellow); }
   .menu__side ul { display: grid; gap: 0.35rem; }
 

@@ -8,7 +8,7 @@ const cover = coverFor(entry);
 const video = entry.data.videos[0];
 ---
 
-<a href={`/portfolio/${entry.id}/`} class:list={['wc', `wc--${size}`]} data-work-item data-discipline={entry.data.discipline} data-cursor="View">
+<a href={`/portfolio/${entry.id}/`} class:list={['wc', `wc--${size}`]} data-work-item data-discipline={entry.data.discipline}>
   <div class="wc__media" data-curtain>
     {cover ? (
       <Image src={cover} alt={`${entry.data.client}: ${entry.data.summary}`} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} />

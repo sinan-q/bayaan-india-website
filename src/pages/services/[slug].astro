@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import Faq from '../../components/Faq.astro';
 import { services, type Service } from '../../data/services';
@@ -35,12 +36,12 @@ const schema = [
 ---
 
 <Base title={s.title} description={s.description} schema={schema}>
-  <PageHero eyebrow={`Service · ${s.name}`} title={s.h1} crumbs={[{ label: 'Services', href: '/services/' }, { label: s.name, href: `/services/${s.slug}/` }]}>
+  <PageHero title={s.h1} crumbs={[{ label: 'Services', href: '/services/' }, { label: s.name }]}>
     <div class="sv__intro" data-reveal data-delay="0.3">
       {s.intro.map((p, i) => <p class:list={[i === 0 ? 'lead' : 'sv__muted']}>{p}</p>)}
       <div class="sv__btns">
-        <a href="/get-a-quote/" class="btn" data-magnetic>Get a Quote</a>
-        <a href={whatsappLink(`Hi Bayaan India, I am interested in ${s.name}.`)} class="btn btn--ghost" target="_blank" rel="noopener" data-wa data-magnetic>WhatsApp us</a>
+        <a href="/get-a-quote/" class="btn">Get a Quote <Icon name="arrow-right" /></a>
+        <a href={whatsappLink(`Hi Bayaan India, I am interested in ${s.name}.`)} class="btn btn--ghost" target="_blank" rel="noopener" data-wa>WhatsApp us</a>
       </div>
     </div>
   </PageHero>
@@ -51,7 +52,6 @@ const schema = [
     <ul class="sv__deliver" role="list" data-stagger>
       {s.deliverables.map((d, i) => (
         <li class:list={['sv__card', { 'is-accent': i === 0 }]} data-accent={s.accent}>
-          <span class="sv__idx">0{i + 1}</span>
           <h3>{d.name}</h3>
           <p>{d.text}</p>
         </li>
@@ -62,7 +62,6 @@ const schema = [
   <!-- Process -->
   <section class="paper section" aria-labelledby="proc-title">
     <div class="wrap">
-      <p class="eyebrow">Our process</p>
       <h2 id="proc-title" class="sv__h2" data-split>From brief to delivery in five steps</h2>
       <ol class="sv__proc" role="list" data-stagger>
         {s.process.map((p, i) => (
@@ -76,8 +75,7 @@ const schema = [
   <section class="wrap section" aria-labelledby="for-title">
     <div class="sv__split">
       <div>
-        <p class="eyebrow">Who it is for</p>
-        <h2 id="for-title" class="sv__h2" data-split>Built for businesses like yours</h2>
+        <h2 id="for-title" class="sv__h2" data-split>Who it is for</h2>
       </div>
       <ul class="sv__aud" role="list" data-stagger>
         {s.audience.map((a) => <li><strong>{a.name}</strong> {a.text}</li>)}
@@ -96,7 +94,7 @@ const schema = [
     <section class="wrap section--tight" aria-labelledby="work-title">
       <div class="sv__workhead">
         <h2 id="work-title" class="sv__h2" data-split>Our work</h2>
-        <a href="/portfolio/" class="link-arrow">See the full portfolio →</a>
+        <a href="/portfolio/" class="link-arrow">See the full portfolio <Icon name="arrow-right" /></a>
       </div>
       {s.workNote && <p class="sv__muted sv__note">{s.workNote}</p>}
       {work.length > 0 && <div class="sv__work">{work.map((w) => <WorkCard entry={w} size="lg" />)}</div>}
@@ -105,7 +103,6 @@ const schema = [
 
   <!-- Why -->
   <section class="wrap section" aria-labelledby="why-title">
-    <p class="eyebrow">Why Bayaan India</p>
     <h2 id="why-title" class="sv__h2" data-split>Why choose Bayaan India for {s.name.toLowerCase()}</h2>
     <ul class="sv__why" role="list" data-stagger>
       {s.why.map((w) => <li><h3>{w.name}</h3><p>{w.text}</p></li>)}
@@ -125,16 +122,13 @@ const schema = [
   .sv__intro { display: grid; gap: 1.2rem; max-width: 62ch; }
   .sv__muted { color: var(--muted); }
   .sv__btns { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.6rem; }
-  .sv__h2 { font-size: clamp(2rem, 4.4vw, 4rem); max-width: 18ch; margin-block: 1.2rem clamp(2rem, 4vw, 3.5rem); }
+  .sv__h2 { font-size: clamp(2rem, 4.4vw, 4rem); max-width: 18ch; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
   .sv__deliver { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .sv__card { padding: 2rem 1.6rem; border-radius: var(--radius); background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 0.7rem; align-content: start; min-height: 240px; transition: transform 0.5s var(--ease); }
-  .sv__card:hover { transform: translateY(-6px); }
+  .sv__card { padding: 2rem 1.6rem; border-radius: var(--radius); background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 0.7rem; align-content: start; min-height: 200px; }
   .sv__card p { color: var(--muted); }
   .sv__card.is-accent[data-accent='yellow'] { background: var(--yellow); color: var(--ink); box-shadow: none; }
   .sv__card.is-accent[data-accent='purple'] { background: var(--purple); color: #fff; box-shadow: none; }
   .sv__card.is-accent p { color: inherit; opacity: 0.8; }
-  .sv__idx { font-weight: 600; color: var(--yellow); margin-bottom: 2.5rem; }
-  .sv__card.is-accent .sv__idx { color: inherit; }
   .sv__proc { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; counter-reset: p; }
   .sv__proc li { border-top: 2px solid var(--ink); padding-top: 1.2rem; display: grid; gap: 0.6rem; align-content: start; }
   .sv__pn { font: 700 2.6rem/1 var(--f-display); color: var(--purple); letter-spacing: -0.04em; }

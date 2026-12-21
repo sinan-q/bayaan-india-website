@@ -19,7 +19,7 @@ export function init(reduced: boolean, finePointer: boolean) {
       item.hidden = !show;
       if (show) n++;
     });
-    if (count) count.textContent = String(n).padStart(2, '0');
+    if (count) count.textContent = String(n);
     if (reduced) return;
     Flip.from(state, {
       duration: 0.8, ease: 'expo.inOut', scale: true, absolute: true, stagger: 0.02,

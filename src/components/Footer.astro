@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import logo from '../assets/brand/bayaan-logo-white-yellow.png';
 import { site, whatsappLink } from '../data/site';
 import { services } from '../data/services';
+import Icon from './Icon.astro';
 interface Props { cta?: boolean }
 const { cta = true } = Astro.props;
 const a = site.address;
@@ -15,11 +16,11 @@ const year = new Date().getFullYear();
       <p class="eyebrow">Start a project</p>
       <h2 id="ftr-cta" class="ftr__big" data-split>Tell us what you’re planning.</h2>
       <p class="lead" data-reveal>
-        Tell us what you want to achieve. We reply within {site.replyTime} with next steps and a quote.
+        Share your goal and budget. We reply within {site.replyTime} with next steps and a quote.
       </p>
       <div class="ftr__btns" data-reveal>
-        <a class="btn" href="/get-a-quote/" data-magnetic>Get a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-        <a class="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noopener" data-wa data-magnetic>WhatsApp us</a>
+        <a class="btn" href="/get-a-quote/">Get a Quote <Icon name="arrow-right" /></a>
+        <a class="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noopener" data-wa>WhatsApp us</a>
       </div>
     </section>
   )}
@@ -78,7 +79,6 @@ const year = new Date().getFullYear();
   .ftr { position: relative; background: var(--ink); border-top: 1px solid var(--line); overflow: clip; }
   .ftr__cta { padding-block: clamp(5rem, 12vw, 10rem) clamp(4rem, 8vw, 7rem); display: grid; gap: 1.6rem; justify-items: start; }
   .ftr__big { font-size: var(--fs-mega); line-height: 0.88; letter-spacing: -0.05em; }
-  .ftr__big .script { font-size: 1.05em; line-height: 0.7; display: inline-block; transform: rotate(-4deg); }
   .ftr__btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
   .ftr__grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 2rem; padding-block: 3rem; border-top: 1px solid var(--line); font-size: 0.95rem; }
   .ftr__grid a:hover { color: var(--yellow); }

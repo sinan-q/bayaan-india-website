@@ -25,15 +25,11 @@ export function init(reduced: boolean) {
           onUpdate: (self) => bar && gsap.set(bar, { scaleX: self.progress }),
         },
       });
-      // Cards tilt and their numbers drift as they travel through the viewport
+      // Cards rise slightly as they enter
       track.querySelectorAll<HTMLElement>('[data-hcard]').forEach((card) => {
-        gsap.fromTo(card.querySelector('[data-hcard-num]'), { xPercent: 40 }, {
-          xPercent: -40, ease: 'none',
-          scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true },
-        });
         gsap.from(card, {
-          rotate: 4, y: 60, ease: 'none',
-          scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'left 55%', scrub: true },
+          y: 40, ease: 'none',
+          scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'left 60%', scrub: true },
         });
       });
     });

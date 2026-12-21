@@ -2,15 +2,15 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
 import { services } from '../data/services';
 import { allWork, coverFor } from '../lib/work';
 const work = await allWork();
-const strip = work.filter((w) => coverFor(w)).slice(0, 8);
+const strip = work.filter((w) => coverFor(w)).slice(0, 4);
 const values = [
-  { name: 'Clarity over noise', text: 'Bayaan means a clear statement. Every logo, reel and ad we make has one job, and we make sure it does it.' },
-  { name: 'Plans in writing', text: 'You see the scope, timeline and cost on paper before any work begins. No surprise invoices.' },
-  { name: 'One team, end to end', text: 'Strategy, design, video, media and web sit under one roof, so nothing gets lost between vendors.' },
-  { name: 'Results you can read', text: 'We report leads, calls and sales in plain language, not dashboards full of jargon.' },
+  { name: 'We start with your customer', text: 'Before any design, we find out who buys from you and why. The logo, reel or ad is built around that answer.' },
+  { name: 'You talk to the people doing the work', text: 'The designer, editor or media buyer on your project is the person on the call, not an account manager passing notes.' },
+  { name: 'We know the local calendar', text: 'Malayalam copy, Onam and Vishu timing, and how Kerala audiences respond are part of the plan from the start.' },
 ];
 ---
 
@@ -19,23 +19,17 @@ const values = [
   description="Meet the team behind Bayaan India, a Calicut agency that plans, produces and runs marketing campaigns for businesses across Kerala and India."
 >
   <PageHero
-    eyebrow="About us"
     title="About Bayaan India"
     lead="Bayaan India is an advertising and marketing agency in Calicut. We plan, produce and run campaigns for businesses across Kerala and India: brand identities, packaging, videos, digital ads, hoardings and websites, all from one team."
     crumbs={[{ label: 'About', href: '/about-us/' }]}
   />
 
-  <section class="ab__strip" aria-hidden="true">
-    <div class="marquee" data-marquee>
-      <div class="marquee__track ab__row" data-marquee-track>
-        {strip.map((w) => <div class="ab__img"><Image src={coverFor(w)!} alt="" widths={[400, 700]} sizes="30vw" loading="lazy" /></div>)}
-      </div>
-    </div>
+  <section class="ab__strip wrap" aria-hidden="true">
+    {strip.map((w) => <div class="ab__img" data-curtain><Image src={coverFor(w)!} alt="" widths={[400, 700]} sizes="(max-width: 760px) 50vw, 25vw" loading="lazy" /></div>)}
   </section>
 
   <section class="wrap section ab__story">
     <div>
-      <p class="eyebrow">Our story</p>
       <h2 data-split>Why we are called Bayaan</h2>
     </div>
     <div class="prose" data-reveal>
@@ -47,25 +41,23 @@ const values = [
 
   <section class="paper section">
     <div class="wrap">
-      <p class="eyebrow">How we think</p>
       <h2 class="ab__h2" data-split>How we work with clients</h2>
       <ul class="ab__values" role="list" data-stagger>
-        {values.map((v, i) => <li><span>0{i + 1}</span><h3>{v.name}</h3><p>{v.text}</p></li>)}
+        {values.map((v) => <li><h3>{v.name}</h3><p>{v.text}</p></li>)}
       </ul>
     </div>
   </section>
 
   <section class="wrap section ab__story">
     <div>
-      <p class="eyebrow">What we do</p>
-      <h2 data-split>Six services, one team in Kozhikode</h2>
+      <h2 data-split>What we do</h2>
     </div>
     <div>
       <div class="prose" data-reveal>
         <p>Because every discipline sits in the same office, a brand we design can become a launch video, a hoarding across the city and an Instagram campaign within weeks, all consistent and all on one plan.</p>
       </div>
       <ul class="ab__svc" role="list" data-stagger>
-        {services.map((s) => <li><a href={`/services/${s.slug}/`}><span>{s.name}</span><span aria-hidden="true">→</span></a></li>)}
+        {services.map((s) => <li><a href={`/services/${s.slug}/`}><span>{s.name}</span><Icon name="arrow-right" /></a></li>)}
       </ul>
     </div>
   </section>
@@ -73,32 +65,28 @@ const values = [
   <section class="wrap section--tight ab__team">
     <div class="ab__team-card" data-reveal>
       <div>
-        <p class="eyebrow">The people</p>
         <h2 class="h2">Meet the team behind the work</h2>
       </div>
-      <a href="/our-team/" class="btn" data-magnetic>Our team →</a>
+      <a href="/our-team/" class="btn">Our team <Icon name="arrow-right" /></a>
     </div>
   </section>
 </Base>
 
 <style>
-  .ab__strip { padding-block: 1rem 2rem; }
-  .ab__row { gap: 1rem; padding-right: 1rem; }
-  .ab__img { width: clamp(220px, 24vw, 360px); aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; }
+  .ab__strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding-bottom: 2rem; }
+  .ab__img { aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: var(--ink-3); }
   .ab__img img { width: 100%; height: 100%; object-fit: cover; }
   .ab__story { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 6vw, 6rem); }
-  .ab__story h2 { margin-top: 1.4rem; font-size: clamp(2rem, 4.2vw, 3.8rem); }
+  .ab__story h2 { font-size: clamp(2rem, 4.2vw, 3.8rem); }
   .ab__story .prose p { font-size: 1.15rem; }
-  .ab__h2 { margin-block: 1.4rem 3rem; }
-  .ab__values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .ab__h2 { margin-bottom: 3rem; }
+  .ab__values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
   .ab__values li { display: grid; gap: 0.8rem; align-content: start; border-top: 2px solid var(--ink); padding-top: 1.2rem; }
-  .ab__values span { font: 700 2.4rem/1 var(--f-display); color: var(--purple); }
   .ab__values p { color: var(--muted); }
   .ab__svc { margin-top: 2rem; border-top: 1px solid var(--line); }
-  .ab__svc a { display: flex; justify-content: space-between; padding-block: 1.1rem; border-bottom: 1px solid var(--line); font: 600 clamp(1.2rem, 2vw, 1.6rem)/1.2 var(--f-display); transition: color 0.3s, padding 0.5s var(--ease); }
+  .ab__svc a { display: flex; justify-content: space-between; align-items: center; padding-block: 1.1rem; border-bottom: 1px solid var(--line); font: 600 clamp(1.2rem, 2vw, 1.6rem)/1.2 var(--f-display); transition: color 0.3s, padding 0.5s var(--ease); }
   .ab__svc a:hover { color: var(--yellow); padding-left: 0.8rem; }
   .ab__team-card { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 2rem; padding: clamp(2rem, 5vw, 4rem); border-radius: 28px; background: var(--purple); color: #fff; }
-  .ab__team-card h2 { margin-top: 1rem; }
-  @media (max-width: 960px) { .ab__story { grid-template-columns: 1fr; } .ab__values { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .ab__values { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .ab__story { grid-template-columns: 1fr; } .ab__values { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .ab__strip { grid-template-columns: 1fr 1fr; } }
 </style>

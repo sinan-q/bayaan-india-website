@@ -17,7 +17,6 @@ const team = [
   description="Meet Bayaan India’s marketing team in Calicut: strategists, designers, video makers and digital marketers who plan and run campaigns across Kerala."
 >
   <PageHero
-    eyebrow="Our team"
     title="The people behind Bayaan"
     lead="Our marketing team in Calicut brings strategists, designers, editors, writers and media buyers into one room. When you work with Bayaan India, you talk to the people doing the work."
     crumbs={[{ label: 'About', href: '/about-us/' }, { label: 'Our team', href: '/our-team/' }]}
@@ -45,8 +44,7 @@ const team = [
 <style>
   .tm { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
   .tm__card { display: grid; gap: 0.4rem; }
-  .tm__photo { aspect-ratio: 1; border-radius: var(--radius); background: linear-gradient(140deg, var(--purple), var(--ink-2)); display: grid; place-items: center; margin-bottom: 1rem; overflow: hidden; transition: transform 0.6s var(--ease), border-radius 0.6s var(--ease); }
-  .tm__card:hover .tm__photo { transform: rotate(-2deg) scale(1.02); border-radius: 50%; }
+  .tm__photo { aspect-ratio: 1; border-radius: var(--radius); background: linear-gradient(140deg, var(--purple), var(--ink-2)); display: grid; place-items: center; margin-bottom: 1rem; overflow: hidden; }
   .tm__photo span { font: 800 6rem/1 var(--f-display); color: var(--yellow); }
   .tm__name { font-size: 1.6rem; }
   .tm__role { color: var(--yellow); font-weight: 500; }

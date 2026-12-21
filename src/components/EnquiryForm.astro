@@ -1,5 +1,6 @@
 ---
 import { services } from '../data/services';
+import Icon from './Icon.astro';
 interface Props { variant?: 'quote' | 'contact' }
 const { variant = 'quote' } = Astro.props;
 const budgets = ['Under ₹50,000', '₹50,000 – ₹2 lakh', '₹2 lakh – ₹5 lakh', 'Above ₹5 lakh', 'Not sure yet'];
@@ -60,7 +61,7 @@ const budgets = ['Under ₹50,000', '₹50,000 – ₹2 lakh', '₹2 lakh – �
   </div>
 
   <div class="ef__submit">
-    <button type="submit" class="btn" data-magnetic>{variant === 'quote' ? 'Send my quote request' : 'Send message'} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+    <button type="submit" class="btn">{variant === 'quote' ? 'Send my quote request' : 'Send message'} <Icon name="arrow-right" /></button>
     <p class="ef__status" role="status" aria-live="polite" data-form-status></p>
   </div>
 </form>

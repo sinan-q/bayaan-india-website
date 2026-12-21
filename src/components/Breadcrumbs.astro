@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+interface Props { crumbs: { label: string; href?: string }[] }
+const { crumbs } = Astro.props;
+const all = [{ label: 'Home', href: '/' }, ...crumbs];
+---
+
+<nav aria-label="Breadcrumb" class="bc">
+  <ol role="list">
+    {all.map((c, i) => {
+      const last = i === all.length - 1;
+      return (
+        <li>
+          {i > 0 && <Icon name="chevron-right" class="bc__sep" />}
+          {last ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+
+<style>
+  .bc ol { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.85rem; color: var(--muted); }
+  .bc li { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .bc a { transition: color 0.3s; }
+  .bc a:hover { color: var(--yellow); }
+  .bc [aria-current] { color: var(--text); }
+  .bc :global(.bc__sep) { opacity: 0.6; }
+</style>

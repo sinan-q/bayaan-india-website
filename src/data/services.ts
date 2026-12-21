@@ -137,7 +137,7 @@ export const services: Service[] = [
     ],
     deliverables: [
       { name: 'Ad films', text: 'Short commercials for social media, YouTube and cinema screens.' },
-      { name: 'Scripted reels', text: 'Story-led reels written to stop the scroll and explain your offer fast.' },
+      { name: 'Scripted reels', text: 'Story-led reels that explain your offer in the first few seconds.' },
       { name: 'Corporate and brand videos', text: 'Your story, team and facilities presented with clarity.' },
       { name: 'Product and food shoots', text: 'Photography and video that make products look their best.' },
       { name: '3D walkthroughs', text: 'Architectural walkthroughs that let buyers see a project before it is built.' },

@@ -116,78 +116,24 @@ $$('[data-count]').forEach((el) => {
   gsap.to(obj, { v: end, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true }, onUpdate: () => (el.textContent = String(Math.round(obj.v))) });
 });
 
-/* ── Marquees: speed and direction follow scroll velocity ─ */
+/* ── Marquees: scrolling speeds them up a little ───────── */
 $$('[data-marquee]').forEach((el) => {
   const track = el.querySelector<HTMLElement>('[data-marquee-track]');
   if (!track || reduced) return;
   track.append(...[...track.children].map((c) => { const n = c.cloneNode(true) as HTMLElement; n.setAttribute('aria-hidden', 'true'); return n; }));
   const dir = el.dataset.marquee === 'right' ? 1 : -1;
-  let x = 0, boost = 0, skew = 0;
+  let x = 0, boost = 0;
   const setX = gsap.quickSetter(track, 'x', 'px');
-  const setSkew = gsap.quickSetter(track, 'skewX', 'deg');
-  ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onUpdate: (self) => { boost = gsap.utils.clamp(-25, 25, self.getVelocity() / 120); } });
+  ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onUpdate: (self) => { boost = gsap.utils.clamp(-4, 4, self.getVelocity() / 400); } });
   gsap.ticker.add((_, dt) => {
     const half = track.scrollWidth / 2;
     x += (dir * (0.06 * dt) * (1 + Math.abs(boost))) * (boost < 0 ? -1 : 1);
     if (x <= -half) x += half;
     if (x > 0) x -= half;
-    skew += (boost * 0.5 - skew) * 0.1;
     boost *= 0.92;
     setX(x);
-    setSkew(skew);
   });
 });
-
-/* ── Magnetic elements + custom cursor ────────────────── */
-if (finePointer && !reduced) {
-  $$('[data-magnetic]').forEach((el) => {
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      xTo((e.clientX - r.left - r.width / 2) * 0.3);
-      yTo((e.clientY - r.top - r.height / 2) * 0.4);
-    });
-    el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
-  });
-
-  const cursor = document.querySelector<HTMLElement>('.cursor');
-  if (cursor) {
-    const label = cursor.querySelector<HTMLElement>('.cursor__label')!;
-    // Start where the mouse was on the previous page, hidden until the mouse actually moves,
-    // so it never sits in the top-left corner after a page change.
-    const saved = JSON.parse(sessionStorage.getItem('cursor') ?? 'null') as { x: number; y: number } | null;
-    gsap.set(cursor, { x: saved?.x ?? innerWidth / 2, y: saved?.y ?? innerHeight / 2, autoAlpha: 0 });
-    const cx = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3' });
-    const cy = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3' });
-    let shown = false;
-    const show = (on: boolean) => {
-      if (on === shown) return;
-      shown = on;
-      html.classList.toggle('has-cursor', on); // native cursor stays visible until ours is on screen
-      gsap.to(cursor, { autoAlpha: on ? 1 : 0, duration: 0.2 });
-    };
-    addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      if (!shown) gsap.set(cursor, { x: e.clientX, y: e.clientY });
-      cx(e.clientX); cy(e.clientY);
-      show(true);
-    }, { passive: true });
-    // Hide when the mouse leaves the window instead of parking at the edge
-    document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) show(false); });
-    addEventListener('blur', () => show(false));
-    addEventListener('pagehide', () => {
-      sessionStorage.setItem('cursor', JSON.stringify({ x: gsap.getProperty(cursor, 'x'), y: gsap.getProperty(cursor, 'y') }));
-    });
-    document.addEventListener('pointerover', (e) => {
-      const t = e.target as HTMLElement;
-      const labelled = t.closest<HTMLElement>('[data-cursor]');
-      cursor.classList.toggle('is-label', !!labelled);
-      label.textContent = labelled?.dataset.cursor ?? '';
-      cursor.classList.toggle('is-hover', !labelled && !!t.closest('a, button, [role="button"], label, summary'));
-    });
-  }
-}
 
 /* ── Analytics hooks (GA4 picks these up once installed) ─ */
 document.addEventListener('click', (e) => {

@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { allWork, imagesFor, coverFor } from '../../lib/work';
 import { serviceBySlug } from '../../data/services';
 
@@ -31,7 +33,7 @@ const schema = [{
 <Base title={title} description={description} schema={schema} image={cover?.src}>
   <article>
     <header class="pj__head wrap">
-      <nav aria-label="Breadcrumb" class="pj__crumbs" data-reveal><a href="/">Home</a> / <a href="/portfolio/">Portfolio</a> / <span>{d.client}</span></nav>
+      <div data-reveal><Breadcrumbs crumbs={[{ label: 'Portfolio', href: '/portfolio/' }, { label: d.client }]} /></div>
       <p class="eyebrow" data-reveal>{d.client} · {d.discipline}</p>
       <h1 class="pj__title" data-split data-split-now>{d.title}</h1>
       <p class="lead" data-reveal data-delay="0.3">{d.summary}</p>
@@ -90,12 +92,12 @@ const schema = [{
     {d.links.length > 0 && (
       <section class="pj__links wrap" aria-label="More to watch">
         <p class="eyebrow">Watch more on Instagram</p>
-        <ul role="list">{d.links.map((l) => <li><a href={l.href} target="_blank" rel="noopener" class="link-arrow">{l.label} ↗</a></li>)}</ul>
+        <ul role="list">{d.links.map((l) => <li><a href={l.href} target="_blank" rel="noopener" class="link-arrow">{l.label} <Icon name="arrow-up-right" class="icon--out" /></a></li>)}</ul>
       </section>
     )}
   </article>
 
-  <a href={`/portfolio/${next.id}/`} class="pj__next" data-cursor="Next">
+  <a href={`/portfolio/${next.id}/`} class="pj__next">
     <div class="pj__next-media" aria-hidden="true">{nextCover && <Image src={nextCover} alt="" widths={[800, 1600]} sizes="100vw" loading="lazy" />}</div>
     <div class="wrap pj__next-inner">
       <p class="eyebrow">Next project</p>
@@ -107,8 +109,6 @@ const schema = [{
 
 <style>
   .pj__head { padding-top: clamp(9rem, 20vh, 13rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1.5rem; justify-items: start; }
-  .pj__crumbs { font-size: 0.85rem; color: var(--muted); }
-  .pj__crumbs a:hover { color: var(--yellow); }
   .pj__title { font-size: clamp(2.6rem, 7vw, 7.5rem); line-height: 0.9; letter-spacing: -0.05em; max-width: 18ch; }
   .pj__cover-media { aspect-ratio: 16 / 9; border-radius: 28px; }
   .pj__cover-media :global(.pj__cover-img) { height: 116%; margin-top: -8%; }
