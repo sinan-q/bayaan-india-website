@@ -1,6 +1,15 @@
-@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
 @import '@fontsource-variable/inter-tight';
-@import '@fontsource/caveat-brush';
+
+/* Subset to the three letters of بيان (public/fonts, OFL licence alongside) */
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/noto-kufi-arabic-bayaan.woff2) format('woff2');
+  unicode-range: U+0627, U+0628, U+0646, U+064A;
+}
 
 /* ── Tokens ───────────────────────────────────────────── */
 :root {
@@ -18,7 +27,7 @@
 
   --f-display: 'Bricolage Grotesque Variable', 'Arial Black', sans-serif;
   --f-body: 'Inter Tight Variable', system-ui, sans-serif;
-  --f-script: 'Caveat Brush', cursive;
+  --f-arabic: 'Noto Kufi Arabic', 'Noto Naskh Arabic', sans-serif;
 
   --fs-mega: clamp(3.4rem, 11.5vw, 13rem);
   --fs-h1: clamp(2.6rem, 7vw, 7rem);
@@ -87,8 +96,8 @@ h3, .h3 { font-size: var(--fs-h3); letter-spacing: -0.02em; line-height: 1.1; }
 .lead strong { color: var(--text); font-weight: 500; }
 .paper .lead strong { color: var(--ink); }
 .eyebrow { display: block; font: 500 0.8rem/1 var(--f-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
-.script { font-family: var(--f-script); font-weight: 400; letter-spacing: 0; color: var(--yellow); }
-.paper .script { color: var(--purple); }
+.accent { font-style: normal; color: var(--yellow); }
+.paper .accent { color: var(--purple); }
 .prose { max-width: 68ch; }
 .prose > * + * { margin-top: 1.1em; }
 .prose h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); margin-top: 2.2em; }
