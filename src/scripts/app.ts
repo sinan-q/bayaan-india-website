@@ -1,10 +1,10 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { initHeader } from './header';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const html = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
@@ -19,42 +19,8 @@ if (!reduced) {
 }
 (window as any).__lenis = lenis;
 
-/* ── Header: hide on scroll down, show on scroll up ───── */
-const header = document.querySelector<HTMLElement>('[data-header]');
-if (header) {
-  let last = 0;
-  const onScroll = () => {
-    const y = window.scrollY;
-    header.classList.toggle('is-scrolled', y > 40);
-    header.classList.toggle('is-hidden', y > 300 && y > last && !html.classList.contains('menu-open'));
-    last = y;
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-}
-
-/* Header switches to its light version (purple logo) over cream sections */
-if (header) {
-  $$('.paper').forEach((section) => {
-    ScrollTrigger.create({ trigger: section, start: 'top 40px', end: 'bottom 40px', onToggle: (self) => header.classList.toggle('is-light', self.isActive) });
-  });
-}
-
-/* ── Menu ─────────────────────────────────────────────── */
-const menu = document.querySelector<HTMLElement>('[data-menu]');
-const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-const setMenu = (open: boolean) => {
-  if (!menu || !toggle) return;
-  menu.classList.toggle('is-open', open);
-  menu.setAttribute('aria-hidden', String(!open));
-  toggle.setAttribute('aria-expanded', String(open));
-  html.classList.toggle('menu-open', open);
-  $$('a', menu).forEach((a) => (a.tabIndex = open ? 0 : -1));
-  open ? lenis?.stop() : lenis?.start();
-};
-toggle?.addEventListener('click', () => setMenu(!menu?.classList.contains('is-open')));
-addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
-menu?.addEventListener('click', (e) => (e.target as HTMLElement).closest('a') && setMenu(false));
+/* ── Header and menu ──────────────────────────────────── */
+initHeader(lenis, reduced);
 
 /* ── Reveals ──────────────────────────────────────────────
    Motion is kept for a few moments: page titles animate in with CSS on first paint,

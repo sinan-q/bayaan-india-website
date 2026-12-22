@@ -106,7 +106,7 @@ export function init() {
     cursor.classList.toggle('is-label', useLabel);
     if (useLabel) text.textContent = labelled!.dataset.cursor ?? '';
     cursor.classList.toggle('is-hover', !useLabel && !!t?.closest('a, button, [role="button"], label, summary'));
-    cursor.classList.toggle('is-paper', !!t?.closest('.paper'));
+    cursor.classList.toggle('is-paper', !!t?.closest('.paper, .hdr.is-light'));
   };
 
   addEventListener('pointermove', (e) => {
@@ -129,6 +129,7 @@ export function init() {
   const markDirty = () => { cacheDirty = true; };
   addEventListener('scroll', markDirty, { passive: true });
   addEventListener('resize', markDirty, { passive: true });
+  document.querySelector('[data-header]')?.addEventListener('transitionend', markDirty); // the bar changes width
   const refreshCache = () => {
     for (const m of magnets) {
       const r = m.el.getBoundingClientRect();
