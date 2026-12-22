@@ -1,0 +1,60 @@
+# Uploads the built site (artifact "dist" from deploy.yml) to Hostinger over SSH (rsync).
+# Called from deploy.yml; one call is one attempt on a fresh runner.
+name: Upload to Hostinger
+
+on:
+  workflow_call:
+    inputs:
+      target:
+        type: string
+        required: true
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: dist
+          path: dist
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Upload dist/ to Hostinger
+        env:
+          TARGET: ${{ inputs.target }}
+          SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+        run: |
+          if [ "$TARGET" = production ]; then DOMAIN=bayaan.co.in; else DOMAIN=stage.bayaan.co.in; fi
+          # --delete removes files that are no longer in the build; every file in public_html comes from dist/.
+          for try in 1 2; do
+            rsync -rlz --checksum --delete --chmod=D755,F644 --stats \
+              -e "ssh -p 65002 -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20" \
+              dist/ "$SSH_USER@$SSH_HOST:domains/$DOMAIN/public_html/" && break
+            [ "$try" = 2 ] && { echo "::warning::This runner cannot reach the server over SSH"; exit 1; }
+            echo "rsync failed, retrying in 10 s"; sleep 10
+          done
+          echo "Deployed ${GITHUB_SHA::7} to https://$DOMAIN" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the site serves this build
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          if [ "$TARGET" = production ]; then URL=https://bayaan.co.in/; else URL=https://stage.bayaan.co.in/; fi
+          curl -fsS "$URL?deploy=${GITHUB_SHA::7}" -o live.html
+          cmp -s live.html dist/index.html && echo "Live home page matches the build" \
+            || { echo "::error::Live home page at $URL does not match dist/index.html"; exit 1; }
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

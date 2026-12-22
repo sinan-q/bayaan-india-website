@@ -1,9 +1,12 @@
-# Builds the site and uploads dist/ to Hostinger over SSH (rsync).
+# Builds the site and uploads dist/ to Hostinger over SSH (rsync), see upload.yml.
 #   push to main          -> https://stage.bayaan.co.in
 #   Run workflow (manual) -> https://bayaan.co.in
 # Manual production deploy from a terminal:  gh workflow run deploy.yml -f target=production
 #
-# Repository secrets used:
+# Hostinger drops SSH from some of GitHub's runner IPs, so a failed upload is tried again
+# in a new job (a new runner, usually with another IP), up to three times.
+#
+# Repository secrets used by upload.yml:
 #   HOSTINGER_SSH_HOST, HOSTINGER_SSH_USER  server IPv4 and hosting account login
 #   HOSTINGER_SSH_KEY                       private key of the "github-actions-deploy" key on the account
 #   HOSTINGER_KNOWN_HOSTS                   pinned host keys of the server (ssh-keyscan -p 65002 <host>)
@@ -28,11 +31,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment: ${{ github.event.inputs.target || 'stage' }}
-    env:
-      TARGET: ${{ github.event.inputs.target || 'stage' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -44,40 +44,32 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      - name: Set up SSH
-        env:
-          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
-        run: |
-          install -d -m 700 ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          include-hidden-files: true
+          retention-days: 3
 
-      - name: Upload dist/ to Hostinger
-        env:
-          SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
-          SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
-        run: |
-          if [ "$TARGET" = production ]; then DOMAIN=bayaan.co.in; else DOMAIN=stage.bayaan.co.in; fi
-          # --delete removes files that are no longer in the build; every file in public_html comes from dist/.
-          # The SSH connection now and then times out from GitHub's runners, so retry a few times.
-          for try in 1 2 3; do
-            rsync -rlz --checksum --delete --chmod=D755,F644 --stats \
-              -e "ssh -p 65002 -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20" \
-              dist/ "$SSH_USER@$SSH_HOST:domains/$DOMAIN/public_html/" && break
-            [ "$try" = 3 ] && exit 1
-            echo "rsync failed (try $try), retrying in 15 s"; sleep 15
-          done
-          echo "Deployed ${GITHUB_SHA::7} to https://$DOMAIN" >> "$GITHUB_STEP_SUMMARY"
+  upload-1:
+    needs: build
+    uses: ./.github/workflows/upload.yml
+    with:
+      target: ${{ github.event.inputs.target || 'stage' }}
+    secrets: inherit
 
-      - name: Check the site serves this build
-        run: |
-          if [ "$TARGET" = production ]; then URL=https://bayaan.co.in/; else URL=https://stage.bayaan.co.in/; fi
-          curl -fsS "$URL?deploy=${GITHUB_SHA::7}" -o live.html
-          cmp -s live.html dist/index.html && echo "Live home page matches the build" \
-            || { echo "::error::Live home page at $URL does not match dist/index.html"; exit 1; }
+  upload-2:
+    needs: [build, upload-1]
+    if: always() && needs.build.result == 'success' && needs.upload-1.result == 'failure'
+    uses: ./.github/workflows/upload.yml
+    with:
+      target: ${{ github.event.inputs.target || 'stage' }}
+    secrets: inherit
 
-      - name: Remove SSH key
-        if: always()
-        run: rm -f ~/.ssh/deploy_key
+  upload-3:
+    needs: [build, upload-2]
+    if: always() && needs.build.result == 'success' && needs.upload-2.result == 'failure'
+    uses: ./.github/workflows/upload.yml
+    with:
+      target: ${{ github.event.inputs.target || 'stage' }}
+    secrets: inherit
