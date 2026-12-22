@@ -4,7 +4,7 @@
  * SVG there is shown as its name in text, so adding the file is all it takes to switch it to a logo.
  */
 type Brand = {
-  bg: string; // tile colour on hover
+  bg: string; // brand colour; the strip uses its hue in a deeper, muted tone for the tile
   fg: string; // logo colour on the tile
   scale?: number; // optical size correction, 1 = same area as the others
 };
@@ -17,7 +17,7 @@ export const brands: Record<string, Brand> = {
   'helora-coteria': { bg: '#7b937e', fg: '#ffffff', scale: 0.95 },
   'kims-academy': { bg: '#6346df', fg: '#ffffff', scale: 1.08 },
   luxeline: { bg: '#001f66', fg: '#ffffff', scale: 0.95 },
-  'mouzy-avil-milk': { bg: '#fff100', fg: '#06682d', scale: 1.1 },
+  'mouzy-avil-milk': { bg: '#06682d', fg: '#fff100', scale: 1.1 },
   'nims-cafe': { bg: '#2450a0', fg: '#ffffff' },
   qucurry: { bg: '#dd1f26', fg: '#ffffff', scale: 0.95 },
   'salty-fresh': { bg: '#2e4f3c', fg: '#ffffff' },
