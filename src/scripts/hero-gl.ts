@@ -30,6 +30,8 @@ void main(){
   // Cursor pushes the fluid
   float md=length(p-m);
   p+= (p-m)*.18*exp(-md*3.5);
+  // Sample a lively patch of the noise: around the origin the left half stays near black at any time
+  p+=vec2(3.,2.);
   // Domain-warped flow
   vec2 q=vec2(fbm(p*1.6+vec2(0.,t)),fbm(p*1.6+vec2(5.2,1.3)-t));
   vec2 r=vec2(fbm(p*1.4+3.*q+vec2(1.7,9.2)+t*1.4),fbm(p*1.4+3.*q+vec2(8.3,2.8)-t));
@@ -38,12 +40,18 @@ void main(){
   float bands=smoothstep(.35,.95,sin((f*6.+r.x*4.)+t*3.)*.5+.5);
   vec3 col=mix(INK,INK2,smoothstep(.2,.8,f));
   col=mix(col,PURPLE,smoothstep(.45,1.,f*r.y*1.9)*.85);
-  col+=YELLOW*pow(bands*smoothstep(.55,.95,f+q.x*.3),3.)*.55;
+  // Yellow stays faint behind the headline: on the left on wide screens, evenly on phones where text spans the width
+  float wide=smoothstep(.8,1.3,uRes.x/uRes.y);
+  float side=mix(.6,smoothstep(.1,.75,uv.x),wide);
+  col+=YELLOW*pow(bands*smoothstep(.55,.95,f+q.x*.3),3.)*mix(.12,.32,side);
   // Glow that follows the cursor
   col+=mix(PURPLE,YELLOW,.35)*exp(-md*5.)*.22;
-  // Vignette + keep the left side calmer for the headline
-  float vig=smoothstep(1.25,.25,length(uv-vec2(.62,.5))*1.2);
-  col=mix(INK,col,vig*(.55+.45*smoothstep(0.,.7,uv.x)));
+  // Wide, centred vignette so the ink reaches both edges, slightly calmer on the left
+  float vig=smoothstep(1.35,.3,length(uv-.5)*1.2);
+  col=mix(INK,col,vig*mix(.8,1.,side));
+  // Soft fade behind the lead text and buttons, strongest at the bottom left on wide screens
+  float fade=smoothstep(.5,.05,uv.y)*mix(1.,mix(.75,1.,smoothstep(.75,.1,uv.x)),wide);
+  col=mix(col,INK,fade*.7);
   // Film grain
   col+=(hash(gl_FragCoord.xy+fract(uTime))-.5)*.035;
   gl_FragColor=vec4(col,1.);
