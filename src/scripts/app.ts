@@ -145,7 +145,7 @@ $$('[data-marquee]').forEach((el) => {
   const track = el.querySelector<HTMLElement>('[data-marquee-track]');
   if (!track || reduced) return;
   const dir = el.dataset.marquee === 'right' ? 1 : -1;
-  let x = 0, boost = 0, half = 0, cloned = false, active = false;
+  let x = 0, boost = 0, pace = 1, paused = false, half = 0, cloned = false, active = false;
   const setX = gsap.quickSetter(track, 'x', 'px');
   const measure = () => { half = track.scrollWidth / 2; };
   const ro = new ResizeObserver(measure);
@@ -154,17 +154,46 @@ $$('[data-marquee]').forEach((el) => {
 
   const tick = (_: number, dt: number) => {
     if (!active || !half) return;
-    x += (dir * (0.06 * dt) * (1 + Math.abs(boost))) * (boost < 0 ? -1 : 1);
+    pace += ((paused ? 0 : 1) - pace) * (1 - Math.pow(0.9, dt / 16.7));
+    x += pace * (dir * (0.06 * dt) * (1 + Math.abs(boost))) * (boost < 0 ? -1 : 1);
     if (x <= -half) x += half;
     if (x > 0) x -= half;
     boost *= 0.92;
     setX(x);
   };
 
+  // [data-marquee-pause]: glide to a stop under the mouse or keyboard focus
+  if ('marqueePause' in el.dataset) {
+    let over = false, focused = false;
+    const update = () => { paused = over || focused; };
+    el.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; update(); });
+    el.addEventListener('pointerleave', () => { over = false; update(); });
+    el.addEventListener('focusin', (e) => {
+      const t = e.target as HTMLElement;
+      if (!t.matches(':focus-visible')) return;
+      focused = true;
+      update();
+      // The track moves by transform, so the browser cannot scroll a focused link into view itself
+      const r = t.getBoundingClientRect();
+      const left = r.left - track.getBoundingClientRect().left;
+      if (half) { x = Math.min(0, innerWidth / 2 - r.width / 2 - left); setX(x); }
+    });
+    el.addEventListener('focusout', () => { focused = false; update(); });
+  }
+
+  // [data-marquee-lit] on touch screens: light up whichever item is crossing the middle
+  const lightCentre = () => {
+    const items = el.querySelectorAll('[data-marquee-lit]');
+    if (!items.length || matchMedia('(hover: hover)').matches) return;
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-lit', e.isIntersecting)), { rootMargin: '0px -49.9% 0px -49.9%' });
+    items.forEach((i) => io.observe(i));
+  };
+
   new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting && !cloned) {
       cloned = true;
-      track.append(...[...track.children].map((c) => { const n = c.cloneNode(true) as HTMLElement; n.setAttribute('aria-hidden', 'true'); return n; }));
+      track.append(...[...track.children].map((c) => { const n = c.cloneNode(true) as HTMLElement; n.setAttribute('aria-hidden', 'true'); n.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; }); return n; }));
+      lightCentre();
       measure();
       ro.observe(track);
       gsap.ticker.add(tick);

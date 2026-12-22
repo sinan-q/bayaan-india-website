@@ -44,14 +44,16 @@ Forms don't send anything on localhost. The submission is logged to the browser 
 
 ## Deploy to Hostinger
 
-Both sites are plain static files plus `api/enquiry.php` on Hostinger web hosting (not Node.js: the PHP form and `.htaccess` need Apache/LiteSpeed). GitHub Actions builds the site (`.github/workflows/deploy.yml`) and publishes `dist/` to a deploy branch. Hostinger auto-deploys that branch.
+Both sites are plain static files plus `api/enquiry.php` on Hostinger web hosting (not Node.js: the PHP form and `.htaccess` need Apache/LiteSpeed). GitHub Actions builds the site (`.github/workflows/deploy.yml`) and uploads `dist/` to the site's `public_html` over SSH with rsync (`.github/workflows/upload.yml`). Files no longer in the build are deleted from the server. Each run ends by checking that the live home page matches the build.
 
-| Site | How it updates | Branch |
-|---|---|---|
-| https://stage.bayaan.co.in | every push to `main` | `deploy-stage` |
-| https://bayaan.co.in | manual: Actions → Deploy → Run workflow → `production`, or `gh workflow run deploy.yml -f target=production` | `deploy-production` |
+| Site | How it updates |
+|---|---|
+| https://stage.bayaan.co.in | every push to `main` |
+| https://bayaan.co.in | manual: Actions → Deploy → Run workflow → `production`, or `gh workflow run deploy.yml -f target=production` |
 
-A production deploy builds the latest `main`, so check it on staging first. Never commit to the `deploy-*` branches; each deploy overwrites them.
+A production deploy builds the latest `main`, so check it on staging first.
+
+Hostinger blocks SSH from some GitHub runner IPs, so a failed upload is tried again in a new job (`upload-2`, `upload-3`) on a fresh runner. If one of those succeeds the site is deployed, even though the run shows as failed. The SSH login is the `github-actions-deploy` key on the Hostinger account (hPanel → Advanced → SSH Access); its private key and the server details are repository secrets named `HOSTINGER_*`. To revoke access, delete that key in hPanel.
 
 Staging is kept out of search engines (an `X-Robots-Tag` header and `robots-stage.txt`, both set in `public/.htaccess`). Form emails sent from staging have `[STAGE]` in the subject.
 

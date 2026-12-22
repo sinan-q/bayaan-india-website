@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import ClientLogos from '../components/ClientLogos.astro';
 import Icon from '../components/Icon.astro';
 import { services } from '../data/services';
 import { whatsappLink } from '../data/site';
@@ -8,7 +9,7 @@ import { allWork, coverFor, focus, imagesFor } from '../lib/work';
 
 const work = await allWork();
 const featured = work.filter((w) => w.data.featured).slice(0, 3);
-const clients = work.filter((w) => w.data.client !== 'Various clients').map((w) => w.data.client.split(',')[0].replace(' & more', ''));
+const clients = work.filter((w) => w.data.client !== 'Various clients');
 const brandCount = Math.floor(clients.length / 5) * 5; // shown as "15+"
 
 // Two rows of images for the moving gallery
@@ -58,13 +59,7 @@ const reasons = [
   </section>
 
   <!-- ── Client marquee ───────────────────────────────── -->
-  <section class="clients" aria-label="Brands we have worked with">
-    <div class="marquee" data-marquee>
-      <ul class="marquee__track" role="list" data-marquee-track>
-        {clients.map((c) => <li class="marquee__item">{c}</li>)}
-      </ul>
-    </div>
-  </section>
+  <ClientLogos work={clients} />
 
   <!-- ── Intro: the name ──────────────────────────────── -->
   <section class="intro section" id="intro" aria-labelledby="intro-title">
@@ -241,9 +236,6 @@ const reasons = [
   .hero__services a:hover { color: var(--yellow); }
   @media (max-width: 760px) { .hero__services { justify-content: flex-start; gap: 1.5rem; } }
 
-  /* Marquees */
-  .clients { padding-block: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
-  .marquee__item { padding-right: clamp(2.5rem, 5vw, 5rem); font: 700 clamp(1.8rem, 3.6vw, 3.2rem)/1 var(--f-display); letter-spacing: -0.03em; white-space: nowrap; color: var(--muted); }
 
   /* Intro */
   .intro__grid { display: grid; grid-template-columns: 1fr 2.4fr; gap: clamp(2rem, 6vw, 6rem); }

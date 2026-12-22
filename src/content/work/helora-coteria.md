@@ -1,6 +1,6 @@
 ---
 title: "Emblem and identity for a sports club"
-client: "Helora Coteria"
+client: "Helora Coterie"
 sector: "Sports & recreation club"
 services: [branding]
 discipline: Branding
