@@ -1,7 +1,12 @@
-# Builds the site and publishes dist/ to a deploy branch that Hostinger auto-deploys.
-#   push to main         -> deploy-stage      -> https://stage.bayaan.co.in
-#   Run workflow (manual) -> deploy-production -> https://bayaan.co.in
+# Builds the site and uploads dist/ to Hostinger over SSH (rsync).
+#   push to main          -> https://stage.bayaan.co.in
+#   Run workflow (manual) -> https://bayaan.co.in
 # Manual production deploy from a terminal:  gh workflow run deploy.yml -f target=production
+#
+# Repository secrets used:
+#   HOSTINGER_SSH_HOST, HOSTINGER_SSH_USER  server IPv4 and hosting account login
+#   HOSTINGER_SSH_KEY                       private key of the "github-actions-deploy" key on the account
+#   HOSTINGER_KNOWN_HOSTS                   pinned host keys of the server (ssh-keyscan -p 65002 <host>)
 name: Deploy
 
 on:
@@ -16,7 +21,7 @@ on:
         default: production
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: deploy-${{ github.event.inputs.target || 'stage' }}
@@ -39,16 +44,35 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      - name: Publish dist/ to the deploy branch
+      - name: Set up SSH
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
         run: |
-          BRANCH="deploy-$TARGET"
-          cd dist
-          git init -q -b "$BRANCH"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Deploy ${GITHUB_SHA::7} to $TARGET" -m "Built from $GITHUB_REPOSITORY@$GITHUB_SHA"
-          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
-          echo "Published ${GITHUB_SHA::7} to $BRANCH" >> "$GITHUB_STEP_SUMMARY"
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Upload dist/ to Hostinger
+        env:
+          SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+        run: |
+          if [ "$TARGET" = production ]; then DOMAIN=bayaan.co.in; else DOMAIN=stage.bayaan.co.in; fi
+          # --delete removes files that are no longer in the build; every file in public_html comes from dist/.
+          rsync -rlz --checksum --delete --chmod=D755,F644 --stats \
+            -e "ssh -p 65002 -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            dist/ "$SSH_USER@$SSH_HOST:domains/$DOMAIN/public_html/"
+          echo "Deployed ${GITHUB_SHA::7} to https://$DOMAIN" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the site serves this build
+        run: |
+          if [ "$TARGET" = production ]; then URL=https://bayaan.co.in/; else URL=https://stage.bayaan.co.in/; fi
+          curl -fsS "$URL?deploy=${GITHUB_SHA::7}" -o live.html
+          cmp -s live.html dist/index.html && echo "Live home page matches the build" \
+            || { echo "::error::Live home page at $URL does not match dist/index.html"; exit 1; }
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
