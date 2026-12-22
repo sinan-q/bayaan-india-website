@@ -61,9 +61,14 @@ jobs:
         run: |
           if [ "$TARGET" = production ]; then DOMAIN=bayaan.co.in; else DOMAIN=stage.bayaan.co.in; fi
           # --delete removes files that are no longer in the build; every file in public_html comes from dist/.
-          rsync -rlz --checksum --delete --chmod=D755,F644 --stats \
-            -e "ssh -p 65002 -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
-            dist/ "$SSH_USER@$SSH_HOST:domains/$DOMAIN/public_html/"
+          # The SSH connection now and then times out from GitHub's runners, so retry a few times.
+          for try in 1 2 3; do
+            rsync -rlz --checksum --delete --chmod=D755,F644 --stats \
+              -e "ssh -p 65002 -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20" \
+              dist/ "$SSH_USER@$SSH_HOST:domains/$DOMAIN/public_html/" && break
+            [ "$try" = 3 ] && exit 1
+            echo "rsync failed (try $try), retrying in 15 s"; sleep 15
+          done
           echo "Deployed ${GITHUB_SHA::7} to https://$DOMAIN" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check the site serves this build
