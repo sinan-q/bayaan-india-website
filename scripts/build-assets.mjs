@@ -28,7 +28,7 @@ const PROJECTS = {
     ...pdf(`${BI}/Ayush_Brand.pdf`, [2, 3, 5, 7, 8, 9, 10, 11, 13, 15, 17]),
   ],
   snoozy: pdf(`${BI}/Snoozy_Brand.pdf`, [1, 3, 4, 5, 9, 10, 11, 12, 13, 14, 15, 16]),
-  quicurry: [
+  qucurry: [
     ...pdf(`${PK}/chickencurry.pdf`, [1, 4]),
     ...pdf(`${PK}/beef.pdf`, [5]),
     ...pdf(`${PK}/sambar.pdf`, [1, 4]),

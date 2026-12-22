@@ -14,7 +14,7 @@ const brandCount = Math.floor(clients.length / 5) * 5; // shown as "15+"
 
 // Two rows of images for the moving gallery
 const pick = (slug: string, idx: number[]) => idx.map((i) => imagesFor(slug)[i - 1]).filter(Boolean);
-const rowA = [...pick('snoozy', [10]), ...pick('nims-cafe', [4]), ...pick('quicurry', [2]), ...pick('mouzy-avil-milk', [6]), ...pick('avp-ayush', [4]), ...pick('togito', [1]), ...pick('clear-fresh', [1])];
+const rowA = [...pick('snoozy', [10]), ...pick('nims-cafe', [4]), ...pick('qucurry', [2]), ...pick('mouzy-avil-milk', [6]), ...pick('avp-ayush', [4]), ...pick('togito', [1]), ...pick('clear-fresh', [1])];
 const rowB = [...pick('tegfly', [5]), ...pick('salty-fresh', [2]), ...pick('avp-ayush', [13]), ...pick('astra', [6]), ...pick('social-creatives', [1]), ...pick('helora-coteria', [1]), ...pick('snoozy', [12])];
 
 const steps = [
