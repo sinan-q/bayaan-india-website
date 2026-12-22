@@ -46,6 +46,10 @@
   --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
   color-scheme: dark;
 }
+/* Laptops and up: about 8% of the screen each side, counting the space .wrap already leaves beyond --max */
+@media (min-width: 961px) {
+  :root { --gutter: max(4rem, 8vw - max(0px, (100vw - var(--max)) / 2)); }
+}
 
 /* ── Reset ────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
