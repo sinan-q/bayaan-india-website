@@ -13,17 +13,19 @@ const mapQuery = encodeURIComponent(`${a.street}, ${a.locality}, ${a.region} ${a
   footerCta={false}
 >
   <PageHero title="Contact Bayaan" lead="Call, WhatsApp or drop by our Kozhikode office. For project pricing, the quote form is the fastest way to a written plan." />
-  <section class="wrap section--tight ct">
-    <div class="ct__cards" data-stagger>
-      <a class="ct__card" href={whatsappLink()} target="_blank" rel="noopener" data-wa><span>WhatsApp</span><strong>{site.phone}</strong></a>
-      <a class="ct__card" href={site.phoneHref}><span>Call</span><strong>{site.phone}</strong></a>
-      <a class="ct__card" href={`mailto:${site.email}`}><span>Email</span><strong>{site.email}</strong></a>
-      <a class="ct__card" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener"><span>Visit</span><strong>{a.street}, {a.locality} (Calicut), {a.region} {a.postalCode}</strong></a>
-      <div class="ct__card"><span>Hours</span>{site.hours.map((h) => <strong>{h.days}<br />{h.time}</strong>)}</div>
-    </div>
-    <div>
-      <h2 class="h3 ct__h">Send us a message</h2>
-      <EnquiryForm variant="contact" />
+  <section class="paper">
+    <div class="wrap section--tight ct">
+      <div class="ct__cards" data-stagger>
+        <a class="ct__card" href={whatsappLink()} target="_blank" rel="noopener" data-wa><span>WhatsApp</span><strong>{site.phone}</strong></a>
+        <a class="ct__card" href={site.phoneHref}><span>Call</span><strong>{site.phone}</strong></a>
+        <a class="ct__card" href={`mailto:${site.email}`}><span>Email</span><strong>{site.email}</strong></a>
+        <a class="ct__card" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener"><span>Visit</span><strong>{a.street}, {a.locality} (Calicut), {a.region} {a.postalCode}</strong></a>
+        <div class="ct__card"><span>Hours</span>{site.hours.map((h) => <strong>{h.days}<br />{h.time}</strong>)}</div>
+      </div>
+      <div>
+        <h2 class="h3 ct__h">Send us a message</h2>
+        <EnquiryForm variant="contact" />
+      </div>
     </div>
   </section>
 </Base>
@@ -31,8 +33,8 @@ const mapQuery = encodeURIComponent(`${a.street}, ${a.locality}, ${a.region} ${a
 <style>
   .ct { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(2rem, 6vw, 6rem); padding-bottom: clamp(5rem, 10vw, 8rem); }
   .ct__cards { display: grid; gap: 0.8rem; align-content: start; }
-  .ct__card { display: grid; gap: 0.3rem; padding: 1.4rem 1.6rem; border-radius: var(--radius); background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); transition: transform 0.5s var(--ease), background 0.3s; }
-  a.ct__card:hover { transform: translateX(8px); background: var(--purple); }
+  .ct__card { display: grid; gap: 0.3rem; padding: 1.4rem 1.6rem; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: transform 0.5s var(--ease), background 0.3s; }
+  a.ct__card:hover { transform: translateX(8px); background: var(--purple); color: #fff; --muted: rgb(255 255 255 / 0.85); }
   .ct__card span { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
   .ct__card strong { font: 600 1.2rem/1.35 var(--f-display); }
   .ct__h { margin-bottom: 2rem; }

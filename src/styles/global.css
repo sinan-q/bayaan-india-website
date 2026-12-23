@@ -25,6 +25,11 @@
   --text: #f3efe6;
   --muted: rgb(243 239 230 / 0.64);
   --line: rgb(243 239 230 / 0.14);
+  /* Swap on cream (.paper): yellow is unreadable there, so purple takes over */
+  --accent: var(--yellow);
+  --on-accent: var(--ink);
+  --surface: var(--ink-2); /* cards */
+  --error: #ff8a8a;
 
   --f-display: 'Bricolage Grotesque Variable', 'Arial Black', sans-serif;
   --f-body: 'Inter Tight Variable', system-ui, sans-serif;
@@ -75,7 +80,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; padding: 0; }
 ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 ::selection { background: var(--yellow); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 
 /* Native cross-document page transitions */
 @view-transition { navigation: auto; }
@@ -88,7 +93,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: clamp(5rem, 12vw, 11rem); position: relative; }
 .section--tight { padding-block: clamp(3.5rem, 7vw, 6rem); }
-.paper { background: var(--paper); color: var(--ink); --muted: rgb(14 10 20 / 0.62); --line: rgb(14 10 20 / 0.14); color-scheme: light; }
+.paper { background: var(--paper); color: var(--ink); --text: var(--ink); --muted: rgb(14 10 20 / 0.66); --line: rgb(14 10 20 / 0.14); --accent: var(--purple); --on-accent: #fff; --surface: #fbf9f4; --error: #b3261e; color-scheme: light; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip { position: fixed; left: 1rem; top: -4rem; z-index: 200; background: var(--yellow); color: var(--ink); padding: 0.7rem 1rem; border-radius: 10px; font-weight: 600; }
 .skip:focus { top: 1rem; }

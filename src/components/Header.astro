@@ -119,7 +119,7 @@ const firstShown = Math.max(0, panel.findIndex((s) => isActive(`/services/${s.sl
      .is-scrolled: page has moved. .is-open: services panel showing. .is-light: over a cream section. */
   .hdr { --glass: rgb(20 15 29 / 0.74); --mark: var(--yellow); position: fixed; inset: 0 0 auto; z-index: 80; padding-top: 1rem; pointer-events: none; transition: transform 0.5s var(--ease), padding 0.5s var(--ease), color 0.3s; }
   .hdr.is-scrolled, .hdr.is-open { padding-top: 0.75rem; }
-  .hdr.is-hidden { transform: translateY(-110%); }
+  .hdr.is-hidden { transform: translateY(calc(-100% - 2.5rem)); /* clears its shadow too, which shows on cream */ }
   .hdr.is-open { --glass: rgb(20 15 29); }
   .hdr.is-light { --glass: rgb(243 239 230 / 0.84); --mark: var(--purple); --muted: rgb(14 10 20 / 0.66); --line: rgb(14 10 20 / 0.14); color: var(--ink); }
   .hdr.is-light.is-open { --glass: rgb(243 239 230); }
