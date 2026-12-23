@@ -113,6 +113,22 @@ const reasons = [
     <div class="svc__progress" aria-hidden="true"><span data-hscroll-bar></span></div>
   </section>
 
+  <!-- ── Why Bayaan ─────────────────────────────── -->
+  <section class="why paper section" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 data-wipe id="why-title" class="why__title">Why Bayaan</h2>
+      <ul class="why__grid" role="list" data-stagger>
+        {reasons.map((r) => (
+          <li class="why__card">
+            <h3>{r.name}</h3>
+            <p>{r.text}</p>
+          </li>
+        ))}
+      </ul>
+      <!-- TODO: add a "Client words" block with two real testimonials (30–50 words, with written permission). Hidden until they arrive, per the brief. -->
+    </div>
+  </section>
+
   <!-- ── Featured work: stacking cards ────────────────── -->
   <section class="work section" aria-labelledby="work-title">
     <div class="wrap work__head">
@@ -171,22 +187,6 @@ const reasons = [
         ))}
         <span class="process__line" aria-hidden="true"><span data-process-line></span></span>
       </ol>
-    </div>
-  </section>
-
-  <!-- ── Why Bayaan ─────────────────────────────── -->
-  <section class="why section" aria-labelledby="why-title">
-    <div class="wrap">
-      <h2 data-wipe id="why-title" class="why__title">Why Bayaan</h2>
-      <ul class="why__grid" role="list" data-stagger>
-        {reasons.map((r) => (
-          <li class="why__card">
-            <h3>{r.name}</h3>
-            <p>{r.text}</p>
-          </li>
-        ))}
-      </ul>
-      <!-- TODO: add a "Client words" block with two real testimonials (30–50 words, with written permission). Hidden until they arrive, per the brief. -->
     </div>
   </section>
 </Base>
@@ -323,7 +323,7 @@ const reasons = [
   /* Why */
   .why__title { margin-block: 1.4rem clamp(2.5rem, 5vw, 4rem); }
   .why__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-  .why__card { position: relative; padding: 2rem 1.6rem; border-radius: var(--radius); background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 0.8rem; }
+  .why__card { position: relative; padding: 2rem 1.6rem; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 0.8rem; }
   .why__card p { color: var(--muted); }
   @media (max-width: 960px) { .why__grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .why__grid { grid-template-columns: 1fr; } }
