@@ -1,0 +1,1030 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import qucurryPack from '../assets/work/qucurry/02.webp';
+import snoozySet from '../assets/work/snoozy/10.webp';
+import avpVilla from '../assets/work/avp-ayush/04.webp';
+---
+
+<Base
+  title="Clarity Scrubber Demo | Bayaan"
+  description="Interactive concept demo turning Bayaan's name — a clear statement — into a tactile drag experience from noisy ad briefs to clear creative output."
+  noindex
+>
+  <!-- ── 1. Hero prototype: Full-bleed Clarity Scrubber ───────────────────── -->
+  <section class="cd-hero" aria-labelledby="cd-hero-title" data-scrubber data-initial="66" data-intro-nudge>
+    <div class="cd-stage cd-stage--hero" data-scrubber-stage data-side="split">
+      <!-- Underneath layer: Intentionally cluttered "typical ad brief / agency noise" -->
+      <div class="cd-layer cd-layer--noise" aria-hidden="true">
+        <div class="noise-bg">
+          <div class="noise-grid"></div>
+
+          <!-- Top-left sticky chaos -->
+          <div class="noise-note noise-note--1">
+            <span class="noise-note__pin"></span>
+            <p><strong>Client feedback v9:</strong> “Can we make the logo 2× bigger?? And maybe add a gold ribbon?”</p>
+          </div>
+
+          <div class="noise-sticker noise-sticker--red">LIMITED TIME!!</div>
+          <div class="noise-sticker noise-sticker--gold">#1 BEST AGENCY</div>
+
+          <!-- Giant shouting buzzword pile -->
+          <div class="noise-shout">
+            <span class="noise-shout__top">SUPERCHARGE YOUR 360° SYNERGY</span>
+            <span class="noise-shout__mid">NEXT-GEN <em>VIRAL</em> GROWTH!!</span>
+            <span class="noise-shout__sub">Leverage AI-powered omnichannel touchpoints for 10x ROI &amp; seamless engagement paradigms across every funnel stage.</span>
+          </div>
+
+          <!-- Chaotic WhatsApp bubble stack on the right (where it peeks out by default!) -->
+          <div class="noise-chat">
+            <div class="noise-bubble noise-bubble--a">
+              <small>Voice note · 0:42 · Urgent</small>
+              <p>“Bro need post before 6pm, include 12 bullet points, offer price, map, QR code &amp; Malayalam line also”</p>
+            </div>
+            <div class="noise-bubble noise-bubble--b">
+              <small>Vendor 3 · Media</small>
+              <p>“Brochure team used old logo. Again.”</p>
+            </div>
+            <div class="noise-bubble noise-bubble--c">
+              <small>Client</small>
+              <p>“Make it pop! Clean but full! Minimal but loud!”</p>
+            </div>
+          </div>
+
+          <!-- Cluttered badge row -->
+          <div class="noise-chips">
+            <span>URGENT</span>
+            <span>ASAP</span>
+            <span>DISRUPT</span>
+            <span>FREE CONSULT</span>
+            <span>GUARANTEED</span>
+            <span>100% PREMIUM</span>
+            <span>FINAL_FINAL_v4.psd</span>
+            <span>TRENDING</span>
+          </div>
+
+          <!-- Red revision scribble ring -->
+          <svg class="noise-scribble" viewBox="0 0 280 120" fill="none">
+            <path d="M22 68C18 28 96 10 176 16c68 5 94 28 84 62-9 30-86 38-154 29-56-7-88-20-84-44Z" stroke="#d92b2b" stroke-width="3.5" stroke-linecap="round" />
+            <text x="58" y="66" fill="#d92b2b" font-size="18" font-weight="800" transform="rotate(-6 58 66)">MAKE THIS POP!</text>
+          </svg>
+
+          <!-- Messy floating KPI boxes -->
+          <div class="noise-kpi noise-kpi--1"><span>Impressions</span><strong>2.4M??</strong></div>
+          <div class="noise-kpi noise-kpi--2"><span>Likes</span><strong>+412%!!</strong></div>
+          <div class="noise-kpi noise-kpi--3"><span>Actual leads</span><strong>—</strong></div>
+
+          <span class="noise-corner noise-corner--r">Noisy brief · Typical agency chaos</span>
+        </div>
+      </div>
+
+      <!-- Top clipped layer: Bayaan clear statement -->
+      <div class="cd-layer cd-layer--clear">
+        <div class="clear-hero wrap">
+          <div class="clear-hero__grid" aria-hidden="true"></div>
+          <p class="clear-hero__arabic" aria-hidden="true">بيان</p>
+
+          <div class="clear-hero__top">
+            <p class="clear-hero__kicker">Advertising &amp; Marketing Agency · Calicut</p>
+            <h1 id="cd-hero-title" class="clear-hero__title">
+              Ideas, said<br />
+              <em class="script">clearly.</em>
+            </h1>
+          </div>
+
+          <div class="clear-hero__foot">
+            <p class="clear-hero__lead">
+              Bayaan turns messy marketing into one clear plan—bringing businesses enquiries, not just noise.
+            </p>
+            <div class="clear-hero__actions">
+              <a href="/get-a-quote/" class="btn">Get a Quote <Icon name="arrow-right" /></a>
+              <a href="/portfolio/" class="btn btn--ghost">View Our Work</a>
+            </div>
+          </div>
+
+          <span class="clear-corner">Bayaan · Clear statement</span>
+        </div>
+      </div>
+
+      <!-- Vertical wipe handle -->
+      <div class="cd-line" aria-hidden="true"></div>
+      <button
+        type="button"
+        class="cd-handle"
+        data-scrubber-handle
+        role="slider"
+        aria-label="Drag to wipe from noisy brief to Bayaan clear hero"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="64"
+        aria-valuetext="64% clear"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 7-5 5 5 5" />
+          <path d="m15 7 5 5-5 5" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Quiet control dock floating below the hero edge -->
+    <div class="cd-dock-wrap wrap">
+      <div class="cd-dock">
+        <div class="cd-dock__meta">
+          <span class="cd-dock__dot" aria-hidden="true"></span>
+          <span>Clarity</span>
+          <strong data-scrubber-pct>64%</strong>
+        </div>
+        <div class="cd-dock__presets" role="group" aria-label="Jump to clarity position">
+          <button type="button" data-scrubber-set="12" aria-pressed="false">Noisy brief</button>
+          <button type="button" data-scrubber-set="50" aria-pressed="false">Split</button>
+          <button type="button" data-scrubber-set="100" aria-pressed="false">Clear</button>
+        </div>
+        <button type="button" class="cd-dock__play" data-scrubber-play>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          <span>Play wipe</span>
+        </button>
+      </div>
+      <p class="cd-hint">Drag anywhere across the hero (or use arrow keys) to wipe away the noise.</p>
+    </div>
+  </section>
+
+  <!-- ── 2. Real Client Specimens (Cream .paper section) ──────────────────── -->
+  <section class="paper section cd-specimens" aria-labelledby="spec-title" data-specimen-tabs>
+    <div class="wrap">
+      <div class="cd-spec-head">
+        <div>
+          <p class="eyebrow">Specimen concept</p>
+          <h2 id="spec-title" class="cd-h2">Real briefs, stripped to what sells.</h2>
+        </div>
+        <div class="cd-tabs" role="tablist" aria-label="Choose a Bayaan project">
+          <button type="button" role="tab" id="tab-qucurry" aria-controls="panel-qucurry" aria-selected="true" data-specimen-tab="qucurry">Qucurry · Packaging</button>
+          <button type="button" role="tab" id="tab-snoozy" aria-controls="panel-snoozy" aria-selected="false" tabindex="-1" data-specimen-tab="snoozy">Snoozy · Branding</button>
+          <button type="button" role="tab" id="tab-avp" aria-controls="panel-avp" aria-selected="false" tabindex="-1" data-specimen-tab="avp">AVP Ayush · Real Estate</button>
+        </div>
+      </div>
+
+      <!-- Panel 1: Qucurry -->
+      <div id="panel-qucurry" role="tabpanel" aria-labelledby="tab-qucurry" data-specimen-panel="qucurry" data-scrubber data-initial="68">
+        <div class="cd-stage cd-stage--card" data-scrubber-stage data-side="split">
+          <!-- Noise: raw packaging spec pile -->
+          <div class="cd-layer spec-noise spec-noise--qucurry" aria-hidden="true">
+            <div class="spec-noise__inner">
+              <p class="spec-noise__label">Raw pack checklist · 14 mandatory lines</p>
+              <div class="spec-dump">
+                <span class="dump-pill dump-pill--hot">NEW!! BEST TASTE!!</span>
+                <span class="dump-pill">80g NET WT</span>
+                <span class="dump-pill dump-pill--yel">FEAST IN 10 MIN</span>
+                <span class="dump-pill">NO PRESERVATIVES</span>
+                <span class="dump-pill">NO GMO</span>
+                <span class="dump-pill">GLUTEN FREE</span>
+                <span class="dump-pill">100% REAL VEG</span>
+                <span class="dump-pill">GREEN DOT</span>
+                <span class="dump-pill dump-pill--hot">MALABAR CHICKEN</span>
+                <span class="dump-pill">ADD MALAYALAM</span>
+                <span class="dump-pill">ADD ARABIC</span>
+                <span class="dump-pill">8 SKUs SAME SYSTEM</span>
+                <span class="dump-pill">BIGGER LOGO!!</span>
+              </div>
+              <p class="spec-noise__quote">“Put every badge on the front so customers notice it on the supermarket shelf.”</p>
+            </div>
+          </div>
+          <!-- Clear: matte cream studio presentation of real Qucurry packaging -->
+          <div class="cd-layer spec-clear spec-clear--qucurry">
+            <div class="spec-clear__media spec-clear__media--qucurry">
+              <Image src={qucurryPack} alt="Qucurry Malabar Chicken Curry Paste packaging designed by Bayaan" widths={[640, 1400]} sizes="(max-width: 960px) 100vw, 1200px" loading="lazy" />
+            </div>
+            <div class="spec-clear__copy">
+              <p class="spec-clear__eyebrow">Qucurry · Packaging system</p>
+              <h3>One shelf hierarchy. Three languages.</h3>
+              <p>Every claim sits where the eye expects it—so shoppers grasp flavour, speed, and trust in a glance.</p>
+              <div class="spec-langs" aria-label="Supported languages">
+                <span>English</span>
+                <span>മലയാളം</span>
+                <span>العربية</span>
+              </div>
+            </div>
+          </div>
+          <div class="cd-line cd-line--purple" aria-hidden="true"></div>
+          <button type="button" class="cd-handle cd-handle--purple" data-scrubber-handle role="slider" aria-label="Wipe Qucurry raw brief to finished packaging" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5" /><path d="m15 7 5 5-5 5" /></svg>
+          </button>
+        </div>
+        <div class="cd-card-bar">
+          <span>Clarity <strong data-scrubber-pct>68%</strong></span>
+          <div class="cd-card-bar__btns">
+            <button type="button" data-scrubber-set="10">Raw checklist</button>
+            <button type="button" data-scrubber-set="50">50 / 50</button>
+            <button type="button" data-scrubber-set="100">Finished pack</button>
+          </div>
+          <a href="/portfolio/qucurry/" class="link-arrow">See case study <Icon name="arrow-right" /></a>
+        </div>
+      </div>
+
+      <!-- Panel 2: Snoozy -->
+      <div id="panel-snoozy" role="tabpanel" aria-labelledby="tab-snoozy" hidden data-specimen-panel="snoozy" data-scrubber data-initial="62">
+        <div class="cd-stage cd-stage--card" data-scrubber-stage data-side="split">
+          <div class="cd-layer spec-noise spec-noise--snoozy" aria-hidden="true">
+            <div class="spec-noise__inner">
+              <p class="spec-noise__label">Typical mattress banner</p>
+              <div class="snoozy-junk">
+                <span class="snoozy-junk__burst">50% OFF!!</span>
+                <p class="snoozy-junk__head">MEGA SLEEP BONANZA!</p>
+                <p class="snoozy-junk__sub">#1 Orthopedic Foam • Anti-Dust • Zero Motion • Call Today Only • Hurry Offer Ends</p>
+                <div class="snoozy-junk__bars">
+                  <span>BEST PRICE</span>
+                  <span>FREE PILLOW</span>
+                  <span>10 YR WARRANTY</span>
+                </div>
+              </div>
+              <p class="spec-noise__quote">“Just make it loud blue and put a smiling model on a bed.”</p>
+            </div>
+          </div>
+          <div class="cd-layer spec-clear spec-clear--snoozy">
+            <div class="spec-clear__media spec-clear__media--fill">
+              <Image src={snoozySet} alt="Snoozy stationery and brand identity system designed by Bayaan" widths={[640, 1400]} sizes="(max-width: 960px) 100vw, 1200px" loading="lazy" />
+            </div>
+            <div class="spec-clear__badge">
+              <p class="spec-clear__eyebrow">Snoozy · Brand identity</p>
+              <h3>Mattress + knot = cloud.</h3>
+              <div class="spec-swatches" aria-label="Brand palette">
+                <span><i style="background:#00006b"></i>#00006B</span>
+                <span><i style="background:#d7f2f9"></i>#D7F2F9</span>
+              </div>
+            </div>
+          </div>
+          <div class="cd-line cd-line--purple" aria-hidden="true"></div>
+          <button type="button" class="cd-handle cd-handle--purple" data-scrubber-handle role="slider" aria-label="Wipe Snoozy discount banner to calm brand identity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5" /><path d="m15 7 5 5-5 5" /></svg>
+          </button>
+        </div>
+        <div class="cd-card-bar">
+          <span>Clarity <strong data-scrubber-pct>62%</strong></span>
+          <div class="cd-card-bar__btns">
+            <button type="button" data-scrubber-set="10">Typical ad</button>
+            <button type="button" data-scrubber-set="50">50 / 50</button>
+            <button type="button" data-scrubber-set="100">Identity system</button>
+          </div>
+          <a href="/portfolio/snoozy/" class="link-arrow">See case study <Icon name="arrow-right" /></a>
+        </div>
+      </div>
+
+      <!-- Panel 3: AVP Ayush -->
+      <div id="panel-avp" role="tabpanel" aria-labelledby="tab-avp" hidden data-specimen-panel="avp" data-scrubber data-initial="62">
+        <div class="cd-stage cd-stage--card" data-scrubber-stage data-side="split">
+          <div class="cd-layer spec-noise spec-noise--avp" aria-hidden="true">
+            <div class="spec-noise__inner">
+              <p class="spec-noise__label">Typical real estate flyer</p>
+              <div class="avp-junk">
+                <p class="avp-junk__head">HURRY!! ONLY 2 VILLAS LEFT!!</p>
+                <p class="avp-junk__sub">GUARANTEED RETURNS • 9 ACRES • FREE SITE VISIT • NRI WELCOME • CALL NOW • BOOK WITH ₹50K</p>
+                <div class="avp-junk__boxes">
+                  <div><small>TYPE A–F</small><strong>6 OPTIONS?</strong></div>
+                  <div><small>LEASEBACK</small><strong>INCOME!</strong></div>
+                  <div><small>LOCATION</small><strong>KERALA</strong></div>
+                </div>
+              </div>
+              <p class="spec-noise__quote">“Investors don’t understand if it’s a hospital, a holiday home, or a plot.”</p>
+            </div>
+          </div>
+          <div class="cd-layer spec-clear spec-clear--avp">
+            <div class="spec-clear__media spec-clear__media--fill">
+              <Image src={avpVilla} alt="AVP Ayush Premium Villa B render and architectural floor plan" widths={[640, 1400]} sizes="(max-width: 960px) 100vw, 1200px" loading="lazy" />
+            </div>
+            <div class="spec-clear__badge spec-clear__badge--dark">
+              <p class="spec-clear__eyebrow">AVP Ayush · Valanchery</p>
+              <h3>9 acres. Six villa types. One clear brochure.</h3>
+            </div>
+          </div>
+          <div class="cd-line cd-line--purple" aria-hidden="true"></div>
+          <button type="button" class="cd-handle cd-handle--purple" data-scrubber-handle role="slider" aria-label="Wipe real estate flyer chaos to AVP Ayush villa brochure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5" /><path d="m15 7 5 5-5 5" /></svg>
+          </button>
+        </div>
+        <div class="cd-card-bar">
+          <span>Clarity <strong data-scrubber-pct>62%</strong></span>
+          <div class="cd-card-bar__btns">
+            <button type="button" data-scrubber-set="10">Noisy flyer</button>
+            <button type="button" data-scrubber-set="50">50 / 50</button>
+            <button type="button" data-scrubber-set="100">Sales brochure</button>
+          </div>
+          <a href="/portfolio/avp-ayush/" class="link-arrow">See case study <Icon name="arrow-right" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3. Quiet Editorial Intro Variant ─────────────────────────────────── -->
+  <section class="section cd-intro" aria-labelledby="intro-demo-title" data-scrubber data-initial="70">
+    <div class="wrap cd-intro__grid">
+      <div class="cd-intro__side">
+        <p class="eyebrow">Intro variant</p>
+        <p class="cd-intro__arabic" aria-hidden="true">بيان</p>
+        <p class="cd-intro__note">Bayaan (Arabic): a clear statement.</p>
+        <div class="cd-intro__ctrl">
+          <button type="button" data-scrubber-set="0" aria-pressed="false">Jargon</button>
+          <button type="button" data-scrubber-set="100" aria-pressed="false">Bayaan</button>
+        </div>
+      </div>
+
+      <div>
+        <h2 id="intro-demo-title" class="sr-only">Inline editorial clarity scrubber</h2>
+        <div class="cd-stage cd-stage--text" data-scrubber-stage data-side="split">
+          <div class="cd-layer cd-text-noise" aria-hidden="true">
+            <p>
+              We are a full-service 360° holistic brand transformation powerhouse leveraging synergistic omnichannel frameworks, hyper-targeted AI growth hacks, and disruptive narrative storytelling ecosystems to unlock exponential paradigm-shifting awareness across KPIs.
+            </p>
+          </div>
+          <div class="cd-layer cd-text-clear">
+            <p>
+              We turn messy marketing into one clear plan. Strategy, branding, video, web, digital, and outdoor—built by one team in Kozhikode for brands across Kerala and beyond.
+            </p>
+          </div>
+          <div class="cd-line cd-line--thin" aria-hidden="true"></div>
+          <button type="button" class="cd-handle cd-handle--mini" data-scrubber-handle role="slider" aria-label="Drag across paragraph to switch from agency jargon to plain English" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5" /><path d="m15 7 5 5-5 5" /></svg>
+          </button>
+        </div>
+        <p class="cd-intro__readout">Clarity <strong data-scrubber-pct>70%</strong> · Drag across the sentence to wipe away agency jargon.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 4. Where this could ship ─────────────────────────────────────────── -->
+  <section class="wrap section--tight cd-notes" aria-labelledby="notes-title">
+    <h2 id="notes-title" class="h3">Where this works best</h2>
+    <ul class="cd-notes__grid" role="list">
+      <li>
+        <strong>Option A · Hero</strong>
+        <p>Highest immediate “wow” against Calicut agencies. Replaces abstract ink wash with an instant interactive story.</p>
+      </li>
+      <li>
+        <strong>Option B · Intro section</strong>
+        <p>Keeps your existing WebGL hero intact and puts the playful wipe right beside <code>بيان</code> with zero extra heaviness.</p>
+      </li>
+      <li>
+        <strong>Option C · Portfolio cards</strong>
+        <p>Use the specimen scrubber inside individual case studies to show raw client brief → finished identity/pack.</p>
+      </li>
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import { initClarityScrubbers } from '../scripts/clarity-scrubber';
+  initClarityScrubbers();
+</script>
+
+<style>
+  /* Core scrubber mechanics */
+  .cd-stage {
+    --pos: 64%;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+  }
+  .cd-stage.is-dragging { cursor: grabbing; }
+  .cd-layer { position: absolute; inset: 0; }
+  .cd-layer--clear,
+  .spec-clear,
+  .cd-text-clear {
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+    will-change: clip-path;
+  }
+  .cd-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--yellow);
+    pointer-events: none;
+    z-index: 6;
+  }
+  .cd-line--purple { background: var(--purple); }
+  .cd-line--thin { width: 1.5px; margin-left: -0.75px; background: var(--yellow); }
+
+  .cd-handle {
+    position: absolute;
+    top: 50%;
+    left: var(--pos);
+    z-index: 7;
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.35);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    cursor: ew-resize;
+  }
+  .cd-handle:hover { transform: scale(1.06); }
+  .cd-stage.is-dragging .cd-handle { transform: scale(0.95); cursor: grabbing; }
+  .cd-handle:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .cd-handle--purple { background: var(--purple); color: #fff; width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+  .cd-handle--mini { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+
+  /* ── 1. Hero scrubber ───────────────────────────────── */
+  .cd-hero { position: relative; background: var(--ink); }
+  .cd-stage--hero {
+    min-height: min(92svh, 860px);
+    background: #f2ece0;
+  }
+
+  /* Left-underlay noisy brief */
+  .noise-bg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #efe6d5;
+    color: #261b12;
+  }
+  .noise-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(38 27 18 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(38 27 18 / 0.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .noise-shout {
+    position: absolute;
+    left: 6%;
+    top: 24%;
+    max-width: 78%;
+    display: grid;
+    gap: 0.4rem;
+    transform: rotate(-1.6deg);
+  }
+  .noise-shout__top {
+    font: 800 clamp(1.1rem, 2.2vw, 2rem)/1 var(--f-display);
+    color: #d92b2b;
+    letter-spacing: 0.06em;
+    background: #ffe94d;
+    display: inline-block;
+    width: fit-content;
+    padding: 0.35rem 0.7rem;
+    border: 2px solid #261b12;
+  }
+  .noise-shout__mid {
+    font: 800 clamp(2.8rem, 7.6vw, 7.4rem)/0.88 var(--f-display);
+    letter-spacing: -0.04em;
+    color: #1c1510;
+  }
+  .noise-shout__mid em {
+    font-style: normal;
+    color: #6b21a8;
+    text-decoration: underline wavy #d92b2b;
+    text-underline-offset: 6px;
+  }
+  .noise-shout__sub {
+    max-width: 52ch;
+    font: 500 clamp(0.95rem, 1.35vw, 1.2rem)/1.45 var(--f-body);
+    background: rgb(255 255 255 / 0.8);
+    padding: 0.65rem 0.85rem;
+    border: 1.5px dashed #8a7864;
+  }
+
+  .noise-note {
+    position: absolute;
+    top: 13%;
+    left: 7%;
+    width: min(290px, 42vw);
+    background: #fff394;
+    border: 1.5px solid #c2a700;
+    padding: 0.9rem 1rem;
+    font-size: 0.88rem;
+    line-height: 1.35;
+    transform: rotate(-4deg);
+    box-shadow: 0 8px 18px rgb(0 0 0 / 0.1);
+  }
+  .noise-note__pin {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: #d92b2b;
+  }
+
+  .noise-sticker {
+    position: absolute;
+    padding: 0.45rem 0.85rem;
+    font: 800 0.82rem/1 var(--f-display);
+    letter-spacing: 0.04em;
+    border: 2px solid #1c1510;
+    box-shadow: 3px 3px 0 #1c1510;
+  }
+  .noise-sticker--red { top: 15%; right: 20%; background: #ff3b30; color: #fff; transform: rotate(9deg); }
+  .noise-sticker--gold { top: 21%; right: 6%; background: #fedf22; color: #1c1510; transform: rotate(-7deg); }
+
+  .noise-chat {
+    position: absolute;
+    right: clamp(1rem, 4vw, 4rem);
+    top: 31%;
+    width: min(330px, 46vw);
+    display: grid;
+    gap: 0.7rem;
+  }
+  .noise-bubble {
+    background: #ffffff;
+    border: 1.5px solid #261b12;
+    border-radius: 14px;
+    padding: 0.75rem 0.95rem;
+    font-size: 0.88rem;
+    line-height: 1.35;
+    box-shadow: 4px 4px 0 rgb(38 27 18 / 0.14);
+  }
+  .noise-bubble small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #d92b2b;
+    margin-bottom: 0.2rem;
+  }
+  .noise-bubble--a { transform: rotate(2.5deg); background: #dcf8c6; }
+  .noise-bubble--b { transform: rotate(-2deg); justify-self: start; max-width: 82%; }
+  .noise-bubble--c { transform: rotate(1.5deg); background: #ffe4e6; }
+
+  .noise-chips {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 15%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .noise-chips span {
+    padding: 0.35rem 0.65rem;
+    font: 700 0.72rem/1 var(--f-body);
+    background: #fff;
+    border: 1.5px solid #261b12;
+    border-radius: 4px;
+  }
+  .noise-chips span:nth-child(odd) { transform: rotate(-2deg); background: #fedf22; }
+  .noise-chips span:nth-child(3n) { transform: rotate(2.5deg); background: #7b4e9f; color: #fff; }
+
+  .noise-scribble {
+    position: absolute;
+    left: 42%;
+    bottom: 28%;
+    width: clamp(180px, 22vw, 270px);
+    opacity: 0.9;
+    transform: rotate(-8deg);
+  }
+
+  .noise-kpi {
+    position: absolute;
+    bottom: 23%;
+    padding: 0.55rem 0.85rem;
+    background: #fff;
+    border: 2px solid #261b12;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .noise-kpi span { font-size: 0.7rem; font-weight: 600; color: #6e5c4a; }
+  .noise-kpi strong { font: 800 1.25rem/1 var(--f-display); font-variant-numeric: tabular-nums; }
+  .noise-kpi--1 { right: 24%; transform: rotate(-3deg); }
+  .noise-kpi--2 { right: 12%; transform: rotate(4deg); background: #ffe94d; }
+  .noise-kpi--3 { right: 3.5%; transform: rotate(-2deg); background: #ffd4d4; color: #b91c1c; }
+
+  .noise-corner,
+  .clear-corner {
+    position: absolute;
+    bottom: 1.5rem;
+    font: 500 0.78rem/1 var(--f-body);
+    letter-spacing: 0.04em;
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    transition: opacity 0.25s;
+  }
+  .noise-corner--r {
+    right: var(--gutter);
+    background: rgb(38 27 18 / 0.9);
+    color: #fff;
+  }
+  .clear-corner {
+    left: var(--gutter);
+    background: rgb(243 239 230 / 0.08);
+    color: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .cd-stage[data-side='noise'] .clear-corner { opacity: 0; }
+  .cd-stage[data-side='clear'] .noise-corner--r { opacity: 0; }
+
+  /* Top clipped clear Bayaan layer */
+  .cd-layer--clear {
+    background:
+      radial-gradient(60% 55% at 72% 28%, rgb(123 78 159 / 0.28), transparent 72%),
+      var(--ink);
+  }
+  .clear-hero {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: 8rem;
+    padding-bottom: clamp(4.5rem, 8vh, 6rem);
+  }
+  .clear-hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(243 239 230 / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(243 239 230 / 0.035) 1px, transparent 1px);
+    background-size: 96px 96px;
+    mask-image: radial-gradient(75% 75% at 40% 50%, #000, transparent);
+    pointer-events: none;
+  }
+  .clear-hero__arabic {
+    position: absolute;
+    right: max(var(--gutter), 12vw);
+    top: clamp(7rem, 18vh, 11rem);
+    font: 400 clamp(6rem, 16vw, 15rem)/1 var(--f-arabic);
+    color: rgb(254 223 34 / 0.14);
+    pointer-events: none;
+  }
+  .clear-hero__top { position: relative; display: grid; gap: 1.2rem; }
+  .clear-hero__kicker {
+    font: 500 clamp(0.95rem, 1.3vw, 1.15rem)/1.2 var(--f-body);
+    color: var(--muted);
+  }
+  .clear-hero__title {
+    font-size: clamp(3.6rem, 10.5vw, 10.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .clear-hero__title em {
+    font-style: normal;
+    display: inline-block;
+    transform: rotate(-2.5deg);
+    padding-right: 0.1em;
+    line-height: 0.85;
+  }
+  .clear-hero__foot {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+    max-width: 44ch;
+    margin-top: clamp(2rem, 4.5vh, 3.5rem);
+  }
+  .clear-hero__lead {
+    max-width: 40ch;
+    font-size: var(--fs-lead);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .clear-hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+  /* Hero dock */
+  .cd-dock-wrap {
+    padding-block: 1.5rem 3.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .cd-dock {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 0.55rem 0.65rem 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 0.9rem;
+  }
+  .cd-dock__meta { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--muted); }
+  .cd-dock__meta strong { color: var(--yellow); font-variant-numeric: tabular-nums; min-width: 3.1ch; }
+  .cd-dock__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); }
+  .cd-dock__presets { display: inline-flex; gap: 0.25rem; }
+  .cd-dock__presets button {
+    padding: 0.48rem 0.9rem;
+    border-radius: 999px;
+    color: var(--muted);
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .cd-dock__presets button:hover { color: var(--text); background: rgb(243 239 230 / 0.08); }
+  .cd-dock__presets button[aria-pressed='true'] { background: var(--yellow); color: var(--ink); }
+  .cd-dock__play {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.48rem 0.95rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .cd-dock__play:hover:not(:disabled) { background: var(--text); color: var(--ink); }
+  .cd-dock__play:disabled { opacity: 0.5; cursor: wait; }
+  .cd-hint { font-size: 0.9rem; color: var(--muted); }
+
+  /* ── 2. Specimens section (paper) ───────────────────── */
+  .cd-h2 { font-size: clamp(2rem, 4.4vw, 3.8rem); margin-top: 0.6rem; max-width: 18ch; }
+  .cd-spec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem 2rem;
+    margin-bottom: 2.25rem;
+  }
+  .cd-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.35rem;
+    border-radius: 999px;
+    background: var(--paper-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .cd-tabs button {
+    padding: 0.6rem 1.05rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .cd-tabs button[aria-selected='true'] { background: var(--ink); color: var(--paper); }
+  .cd-tabs button:hover:not([aria-selected='true']) { color: var(--ink); }
+
+  .cd-stage--card {
+    aspect-ratio: 16 / 9;
+    min-height: 440px;
+    border-radius: 28px;
+    box-shadow: 0 20px 60px -30px rgb(14 10 20 / 0.35), inset 0 0 0 1px var(--line);
+    background: #f8f2e6;
+  }
+
+  /* Specimen noise sides */
+  .spec-noise {
+    display: grid;
+    place-items: center;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    background: repeating-linear-gradient(-45deg, #f3e5cc, #f3e5cc 18px, #ecdbb9 18px, #ecdbb9 36px);
+    color: #1c1510;
+  }
+  .spec-noise--snoozy { background: #dbeafe; }
+  .spec-noise--avp { background: #f9e6d8; }
+  .spec-noise__inner {
+    width: min(640px, 92%);
+    margin-left: auto;
+    display: grid;
+    gap: 1.1rem;
+    justify-items: end;
+    text-align: right;
+  }
+  .spec-noise__label {
+    font: 700 0.78rem/1 var(--f-body);
+    color: #b91c1c;
+    background: #fff;
+    padding: 0.4rem 0.7rem;
+    border: 1.5px solid #1c1510;
+  }
+  .spec-dump { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.45rem; }
+  .dump-pill {
+    padding: 0.42rem 0.72rem;
+    font: 700 0.78rem/1 var(--f-body);
+    background: #fff;
+    border: 1.5px solid #1c1510;
+    transform: rotate(-1.5deg);
+  }
+  .dump-pill:nth-child(even) { transform: rotate(2deg); }
+  .dump-pill--hot { background: #dc2626; color: #fff; }
+  .dump-pill--yel { background: #fedf22; color: #1c1510; }
+  .spec-noise__quote {
+    max-width: 38ch;
+    font: 500 1rem/1.4 var(--f-body);
+    background: #fff8c5;
+    padding: 0.75rem 1rem;
+    border: 1.5px dashed #8a6d00;
+  }
+
+  .snoozy-junk, .avp-junk { display: grid; gap: 0.85rem; justify-items: end; }
+  .snoozy-junk__burst {
+    background: #dc2626;
+    color: #fff;
+    font: 800 1.25rem/1 var(--f-display);
+    padding: 0.55rem 0.9rem;
+    border: 2px solid #1c1510;
+    transform: rotate(5deg);
+  }
+  .snoozy-junk__head, .avp-junk__head {
+    font: 800 clamp(1.8rem, 3.8vw, 3.2rem)/0.95 var(--f-display);
+    color: #1e3a8a;
+  }
+  .avp-junk__head { color: #b91c1c; }
+  .snoozy-junk__sub, .avp-junk__sub { font: 600 0.92rem/1.4 var(--f-body); max-width: 36ch; }
+  .snoozy-junk__bars { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.45rem; }
+  .snoozy-junk__bars span {
+    background: #fedf22;
+    border: 1.5px solid #1c1510;
+    padding: 0.35rem 0.65rem;
+    font: 700 0.74rem/1 var(--f-body);
+  }
+  .avp-junk__boxes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+  .avp-junk__boxes div {
+    background: #fff;
+    border: 2px solid #1c1510;
+    padding: 0.55rem 0.8rem;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .avp-junk__boxes small { font-size: 0.68rem; color: #7c2d12; font-weight: 700; }
+  .avp-junk__boxes strong { font: 800 0.95rem/1 var(--f-display); }
+
+  /* Specimen clear sides */
+  .spec-clear--qucurry {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: clamp(1.75rem, 4vw, 3.5rem);
+    background: radial-gradient(65% 80% at 72% 50%, #fffaf2, #efe5d4);
+    color: var(--ink);
+  }
+  .spec-clear__media--qucurry {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+  .spec-clear__media--qucurry :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 50%;
+    mix-blend-mode: multiply;
+  }
+  .spec-clear__copy {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 0.9rem;
+    max-width: 30ch;
+  }
+  .spec-clear__eyebrow {
+    font: 500 0.82rem/1 var(--f-body);
+    color: var(--purple);
+  }
+  .spec-clear__copy h3 { font-size: clamp(1.7rem, 2.8vw, 2.6rem); line-height: 1.05; }
+  .spec-clear__copy p { color: rgb(14 10 20 / 0.72); font-size: 1rem; line-height: 1.5; }
+  .spec-langs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+  .spec-langs span {
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  .spec-clear--snoozy { background: #b8c9d4; }
+  .spec-clear--avp { background: #1e2421; }
+  .spec-clear__media--fill { position: absolute; inset: 0; }
+  .spec-clear__media--fill :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: normal;
+  }
+  .spec-clear__badge {
+    position: absolute;
+    left: clamp(1.25rem, 3vw, 2.5rem);
+    bottom: clamp(1.25rem, 3vw, 2.5rem);
+    background: rgb(243 239 230 / 0.92);
+    color: var(--ink);
+    padding: 1.1rem 1.35rem;
+    border-radius: 18px;
+    display: grid;
+    gap: 0.45rem;
+    max-width: 340px;
+    box-shadow: 0 12px 30px -16px rgb(0 0 0 / 0.35);
+  }
+  .spec-clear__badge h3 { font-size: 1.45rem; }
+  .spec-clear__badge--dark {
+    background: rgb(14 10 20 / 0.88);
+    color: var(--text);
+  }
+  .spec-clear__badge--dark .spec-clear__eyebrow { color: var(--yellow); }
+  .spec-swatches { display: flex; gap: 0.75rem; margin-top: 0.2rem; font: 500 0.78rem/1 var(--f-body); font-variant-numeric: tabular-nums; }
+  .spec-swatches span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .spec-swatches i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.15); }
+
+  .cd-card-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.15rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .cd-card-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cd-card-bar__btns { display: inline-flex; gap: 0.35rem; flex-wrap: wrap; }
+  .cd-card-bar__btns button {
+    padding: 0.42rem 0.8rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink);
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .cd-card-bar__btns button:hover { background: var(--paper-2); }
+  .cd-card-bar__btns button[aria-pressed='true'] { background: var(--purple); color: #fff; box-shadow: none; }
+
+  /* ── 3. Inline editorial intro variant ──────────────── */
+  .cd-intro__grid {
+    display: grid;
+    grid-template-columns: 1fr 2.2fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .cd-intro__arabic { font: 400 clamp(4rem, 8vw, 7rem)/1 var(--f-arabic); color: var(--yellow); margin-block: 1.25rem 0.5rem; }
+  .cd-intro__note { color: var(--muted); font-size: 0.95rem; }
+  .cd-intro__ctrl { display: inline-flex; gap: 0.35rem; margin-top: 1.5rem; padding: 0.3rem; border-radius: 999px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .cd-intro__ctrl button { padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.88rem; font-weight: 500; color: var(--muted); }
+  .cd-intro__ctrl button[aria-pressed='true'] { background: var(--yellow); color: var(--ink); }
+
+  .cd-stage--text {
+    min-height: clamp(210px, 28vw, 320px);
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    background: var(--ink-2);
+  }
+  .cd-text-noise,
+  .cd-text-clear {
+    display: flex;
+    align-items: center;
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+  .cd-text-noise {
+    background: #1d1522;
+    color: rgb(243 239 230 / 0.45);
+  }
+  .cd-text-noise p {
+    font: 500 clamp(1.1rem, 1.9vw, 1.65rem)/1.4 var(--f-body);
+    text-decoration: line-through;
+    text-decoration-color: rgb(217 43 43 / 0.55);
+    text-decoration-thickness: 1.5px;
+    max-width: 44ch;
+  }
+  .cd-text-clear { background: var(--ink); color: var(--text); }
+  .cd-text-clear p {
+    font: 600 clamp(1.5rem, 3vw, 2.65rem)/1.14 var(--f-display);
+    letter-spacing: -0.025em;
+    max-width: 26ch;
+  }
+  .cd-intro__readout { margin-top: 1rem; font-size: 0.92rem; color: var(--muted); }
+  .cd-intro__readout strong { color: var(--yellow); font-variant-numeric: tabular-nums; }
+
+  /* ── 4. Notes ───────────────────────────────────────── */
+  .cd-notes { padding-bottom: clamp(4rem, 8vw, 6rem); display: grid; gap: 1.75rem; border-top: 1px solid var(--line); padding-top: 3rem; }
+  .cd-notes__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .cd-notes__grid li {
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    display: grid;
+    gap: 0.55rem;
+  }
+  .cd-notes__grid strong { font: 600 1.05rem/1.2 var(--f-display); color: var(--yellow); }
+  .cd-notes__grid p { color: var(--muted); font-size: 0.95rem; }
+  .cd-notes__grid code { font-family: var(--f-arabic); color: var(--text); font-size: 1.15em; }
+
+  /* Mobile */
+  @media (max-width: 860px) {
+    .cd-stage--hero { min-height: 78svh; }
+    .noise-shout { left: 5%; top: 20%; max-width: 90%; }
+    .noise-chat { display: none; }
+    .noise-scribble { display: none; }
+    .noise-kpi { display: none; }
+    .spec-clear--qucurry { align-items: end; padding: 1.5rem; }
+    .spec-clear__media--qucurry :global(img) { object-position: 78% 18%; }
+    .spec-clear__copy { background: rgb(246 239 228 / 0.9); padding: 1rem 1.15rem; border-radius: 16px; max-width: 100%; }
+    .cd-stage--card { aspect-ratio: auto; min-height: 480px; }
+    .cd-intro__grid { grid-template-columns: 1fr; }
+    .cd-notes__grid { grid-template-columns: 1fr; }
+  }
+</style>

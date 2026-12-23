@@ -6,6 +6,6 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
-  integrations: [sitemap({ filter: (page) => !/\/(thank-you|404)\/?$/.test(page) })],
+  integrations: [sitemap({ filter: (page) => !/\/(thank-you|404|clarity-demo)\/?$/.test(page) })],
   image: { responsiveStyles: true },
 });
